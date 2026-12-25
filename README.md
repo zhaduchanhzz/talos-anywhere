@@ -50,9 +50,6 @@ To use your own image, build it, push it to your registry, and set it in the cha
 make image-omni REGISTRY=registry.example.com USERNAME=my-team PUSH=true
 ```
 
-The server does not start until you accept the [End User License Agreement](https://siderolabs.com/eula/) of Sidero Labs.
-Read [Licenses](#licenses) before you use it for more than testing.
-
 The server binary, its image, the Helm chart, the API and the `OMNI_*` environment variables keep the technical name `omni`.
 
 ## Command line
@@ -89,16 +86,3 @@ make unit-tests unit-tests-client unit-tests-frontend lint
 
 Do not report a security issue in public.
 See [SECURITY.md](SECURITY.md) for the contact.
-
-## Licenses
-
-Talos Anywhere is a modified version of [Omni](https://github.com/siderolabs/omni) by Sidero Labs, Inc.
-It is not made or supported by Sidero Labs.
-The code is under two licenses:
-
-- The server and the UI are licensed under the [Business Source License 1.1 (BSL-1.1)](https://github.com/siderolabs/omni/blob/main/LICENSE).
-  It allows non-production use, such as testing, evaluation and a personal home lab.
-  An environment which your development, operations or business depends on needs a commercial license from Sidero Labs, even if it is internal.
-- The [client library](client) is licensed under the [Mozilla Public License 2.0 (MPL-2.0)](client/LICENSE).
-
-The comment at the top of each file tells which license applies.
