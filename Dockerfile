@@ -31,9 +31,6 @@ WORKDIR /src
 RUN bun i markdownlint-cli@0.50.1 sentences-per-line@0.5.6
 COPY .markdownlint.json .
 COPY ./docs ./docs
-COPY ./AI_POLICY.md ./AI_POLICY.md
-COPY ./CHANGELOG.md ./CHANGELOG.md
-COPY ./CONTRIBUTING.md ./CONTRIBUTING.md
 COPY ./DEVELOPMENT.md ./DEVELOPMENT.md
 COPY ./README.md ./README.md
 COPY ./SECURITY.md ./SECURITY.md

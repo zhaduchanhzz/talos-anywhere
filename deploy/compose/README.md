@@ -1,7 +1,7 @@
 ## Talos Anywhere On-Prem Compose File
 
 > [!NOTE]
-> `compose.yaml` uses the image `ghcr.io/siderolabs/omni`, which is the original Talos Anywhere.
+> `compose.yaml` uses the image `ghcr.io/siderolabs/omni`, which is the original Omni.
 > To run Talos Anywhere, build the image with `make image-omni`, push it to your registry, and change `image` in `compose.yaml`.
 
 The template requires the following environment variables to be set (change these for your environment):
