@@ -29,18 +29,29 @@ Create a `values.yaml` file with your configuration. See the example below.
 
 ### 3. Install the Chart
 
-The default image, `ghcr.io/siderolabs/omni`, is the original Omni. To run Talos Anywhere, build the image with `make image-omni`, push it to your registry, and set it in `values.yaml`:
+The default image, `ghcr.io/zhaduchanhzz/omni`, is private and built for `linux/amd64`. Create a pull secret from a GitHub account that can read it, and a token with the `read:packages` scope:
+
+```bash
+kubectl create namespace omni
+kubectl create secret docker-registry ghcr -n omni \
+  --docker-server=ghcr.io \
+  --docker-username=<github-user> \
+  --docker-password=<token>
+```
+
+Set the secret in `values.yaml`:
 
 ```yaml
-image:
-  repository: registry.example.com/omni
-  tag: <your-tag>
+imagePullSecrets:
+  - name: ghcr
 ```
+
+The default tag is the `appVersion` of the chart. To use another image, set `image.repository` and `image.tag`.
 
 Then install the chart from this repository:
 
 ```bash
-helm install omni ./deploy/helm/omni -n omni --create-namespace -f values.yaml
+helm install omni ./deploy/helm/omni -n omni -f values.yaml
 ```
 
 To upgrade an existing installation:

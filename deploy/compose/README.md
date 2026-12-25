@@ -1,13 +1,14 @@
 ## Talos Anywhere On-Prem Compose File
 
 > [!NOTE]
-> `compose.yaml` uses the image `ghcr.io/siderolabs/omni`, which is the original Omni.
-> To run Talos Anywhere, build the image with `make image-omni`, push it to your registry, and change `image` in `compose.yaml`.
+> `compose.yaml` uses the image `ghcr.io/zhaduchanhzz/omni`, which is private and built for `linux/amd64`.
+> Sign in with a GitHub account that can read it, and a token with the `read:packages` scope: `docker login ghcr.io -u <github-user>`.
+> `OMNI_VERSION` is the tag of the image.
 
 The template requires the following environment variables to be set (change these for your environment):
 
 ```bash
-OMNI_VERSION=v1.4.7
+OMNI_VERSION=v1.15.0-beta.0-53-g4f241415
 OMNI_ACCOUNT_UUID=$(uuidgen)
 OMNI_DOMAIN_NAME=talos.example.com
 OMNI_WG_IP=10.10.1.100

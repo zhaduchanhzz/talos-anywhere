@@ -1,6 +1,6 @@
 # Talos Anywhere Helm Chart (v2)
 
-![Version: 2.1.1](https://img.shields.io/badge/Version-2.1.1-informational?style=flat) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat) ![AppVersion: v1.6.0-beta.2](https://img.shields.io/badge/AppVersion-v1.6.0--beta.2-informational?style=flat)
+![Version: 2.1.1](https://img.shields.io/badge/Version-2.1.1-informational?style=flat) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat) ![AppVersion: v1.15.0-beta.0-53-g4f241415](https://img.shields.io/badge/AppVersion-v1.15.0--beta.0--53--g4f241415-informational?style=flat)
 
 A Helm chart to deploy Talos Anywhere on a Kubernetes cluster.
 
@@ -29,18 +29,29 @@ Create a `values.yaml` file with your configuration. See the example below.
 
 ### 3. Install the Chart
 
-The default image, `ghcr.io/siderolabs/omni`, is the original Omni. To run Talos Anywhere, build the image with `make image-omni`, push it to your registry, and set it in `values.yaml`:
+The default image, `ghcr.io/zhaduchanhzz/omni`, is private and built for `linux/amd64`. Create a pull secret from a GitHub account that can read it, and a token with the `read:packages` scope:
+
+```bash
+kubectl create namespace omni
+kubectl create secret docker-registry ghcr -n omni \
+  --docker-server=ghcr.io \
+  --docker-username=<github-user> \
+  --docker-password=<token>
+```
+
+Set the secret in `values.yaml`:
 
 ```yaml
-image:
-  repository: registry.example.com/omni
-  tag: <your-tag>
+imagePullSecrets:
+  - name: ghcr
 ```
+
+The default tag is the `appVersion` of the chart. To use another image, set `image.repository` and `image.tag`.
 
 Then install the chart from this repository:
 
 ```bash
-helm install omni ./deploy/helm/omni -n omni --create-namespace -f values.yaml
+helm install omni ./deploy/helm/omni -n omni -f values.yaml
 ```
 
 To upgrade an existing installation:
@@ -322,7 +333,7 @@ Here are the configurable parameters of the Talos Anywhere chart and their defau
 | gatewayApi.ui.parentRefs | list | `[]` | The Gateway(s) to attach this route to. You MUST define at least one parentRef for the route to be active. |
 | hostNetwork | bool | `false` | Use host networking for the Talos Anywhere pod. This may be required in some environments (e.g., GKE with Container-Optimized OS) where the NET_ADMIN capability alone is not sufficient for creating the WireGuard interface. When enabled, dnsPolicy is automatically set to ClusterFirstWithHostNet (unless dnsPolicy is explicitly set). |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy for Talos Anywhere. |
-| image.repository | string | `"ghcr.io/siderolabs/omni"` | Repository to use for Talos Anywhere. |
+| image.repository | string | `"ghcr.io/zhaduchanhzz/omni"` | Repository to use for Talos Anywhere. |
 | image.tag | string | `""` | Tag to use for Talos Anywhere. |
 | imagePullSecrets | list | `[]` | Secrets with credentials to pull images from a private registry. |
 | ingress.kubernetesProxy.annotations | object | `{}` | Additional Annotations |

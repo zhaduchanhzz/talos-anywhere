@@ -40,15 +40,15 @@ Changes are not saved, and a page without sample data is empty.
 
 ## Install
 
-1. Build the server image and push it to your registry.
-   The image includes the UI and `tlsctl`.
+Deploy the server with the [Helm chart](deploy/helm/omni/README.md), which is recommended, or with [Docker Compose](deploy/compose/README.md).
+Both use the image `ghcr.io/zhaduchanhzz/omni`, which includes the UI and `tlsctl`.
+It is private and built for `linux/amd64`, so you need a GitHub account that can read it.
 
-   ```shell
-   make image-omni REGISTRY=registry.example.com USERNAME=my-team PUSH=true
-   ```
+To use your own image, build it, push it to your registry, and set it in the chart or the Compose file:
 
-2. Deploy it with the [Helm chart](deploy/helm/omni/README.md), which is recommended, or with [Docker Compose](deploy/compose/README.md).
-   Set the image to the one you built: the default is the original Omni.
+```shell
+make image-omni REGISTRY=registry.example.com USERNAME=my-team PUSH=true
+```
 
 The server does not start until you accept the [End User License Agreement](https://siderolabs.com/eula/) of Sidero Labs.
 Read [Licenses](#licenses) before you use it for more than testing.
