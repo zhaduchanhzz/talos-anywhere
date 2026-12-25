@@ -76,12 +76,13 @@ const options = computed(() => {
   // clusters on version contract 1.14+ (publicConfigurable), which always satisfy it.
   // Tooltips render with whitespace-pre (no auto-wrap), so the longer lines are broken by hand.
   const embeddedRequirement = publicConfigurable
-    ? 'Available only when the embedded discovery service is\nenabled on this Omni instance.'
+    ? 'Available only when the embedded discovery service is\nenabled on this Talos Anywhere instance.'
     : 'Available only when the embedded discovery service is\n' +
-      "enabled on this Omni instance and the cluster's Talos\n" +
+      "enabled on this Talos Anywhere instance and the cluster's Talos\n" +
       'version supports connecting to it (>= v1.5.0).'
 
-  const embeddedDescription = "Use Omni's embedded discovery service instead of the public one."
+  const embeddedDescription =
+    "Use Talos Anywhere's embedded discovery service instead of the public one."
 
   const bothDescription =
     'Run the embedded discovery service alongside the public one, so\n' +

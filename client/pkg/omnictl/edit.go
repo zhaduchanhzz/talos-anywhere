@@ -247,10 +247,10 @@ func addEditingComment(in string) string {
 // editCmd represents the edit command.
 var editCmd = &cobra.Command{
 	Use:   "edit <type> [<id>]",
-	Short: "Edit Omni resources with the default editor.",
+	Short: "Edit Talos Anywhere resources with the default editor.",
 	Args:  cobra.RangeArgs(1, 2),
 	Long: `The edit command allows you to directly edit the resources
-of an Omni instance using your preferred text editor.
+of a Talos Anywhere instance using your preferred text editor.
 
 It will open the editor defined by your OMNI_EDITOR, TALOS_EDITOR,
 or EDITOR environment variables, or fall back to 'vi' for Linux

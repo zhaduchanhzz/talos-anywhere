@@ -26,7 +26,7 @@ import (
 func TestNoFormatRendersControlCharacters(t *testing.T) {
 	t.Parallel()
 
-	// OSC 52 writes the operator's clipboard, the bare CR overwrites the line omnictl printed itself.
+	// OSC 52 writes the operator's clipboard, the bare CR overwrites the line tlsctl printed itself.
 	const payload = "machine\x1b]52;c;RjM=\x07\x1b[2Jjunk\rOVERWRITTEN"
 
 	for _, format := range []string{"table", "yaml", "json", "jsonpath={.metadata.id}"} {

@@ -7,6 +7,7 @@ included in the LICENSE file.
 <script setup lang="ts">
 import type { ClassValue } from 'vue'
 
+import { t } from '@/i18n'
 import { cn } from '@/methods/utils'
 
 defineProps<{
@@ -18,7 +19,7 @@ defineProps<{
 
 <template>
   <div :class="cn('flex w-full items-center justify-between gap-compact', $props.class)">
-    <div class="min-w-10 text-xs text-content-secondary">{{ name }}</div>
+    <div class="min-w-10 text-xs text-content-secondary">{{ t(name) }}</div>
     <div class="flex items-center gap-micro text-xs text-content-default">
       <span v-if="value" class="text-right break-all [&_svg]:text-right [&_svg]:break-all">
         {{ value }}

@@ -19,8 +19,8 @@ import (
 
 // RootCmd represents the base command when called without any subcommands.
 var RootCmd = &cobra.Command{
-	Use:               "omnictl",
-	Short:             "A CLI for accessing Omni API.",
+	Use:               "tlsctl",
+	Short:             "A CLI for accessing the Talos Anywhere API.",
 	Long:              ``,
 	SilenceUsage:      true,
 	DisableAutoGenTag: true,
@@ -47,7 +47,7 @@ func init() {
 
 	RootCmd.PersistentFlags().StringVar(&access.CmdFlags.Omniconfig, "omniconfig", "",
 		fmt.Sprintf(
-			"The path to the omni configuration file. Defaults to '%s' env variable if set, otherwise '%s'. "+
+			"The path to the client configuration file. Defaults to '%s' env variable if set, otherwise '%s'. "+
 				"'%s' is Deprecated and only used as a last resort for reading existing configuration file.",
 			config.OmniConfigEnvVar,
 			filepath.Join("$HOME", constants.TalosDir, config.OmniRelativePath),
@@ -56,7 +56,7 @@ func init() {
 	RootCmd.PersistentFlags().StringVar(&access.CmdFlags.Context, "context", "",
 		"The context to be used. Defaults to the selected context in the omniconfig file.")
 	RootCmd.PersistentFlags().BoolVar(&access.CmdFlags.InsecureSkipTLSVerify, "insecure-skip-tls-verify", false,
-		"Skip TLS verification for the Omni GRPC and HTTP API endpoints.")
+		"Skip TLS verification for the Talos Anywhere GRPC and HTTP API endpoints.")
 	RootCmd.PersistentFlags().StringVar(
 		&access.CmdFlags.SideroV1KeysDir,
 		"siderov1-keys-dir",

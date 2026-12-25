@@ -53,18 +53,18 @@ const { data: cluster } = useResourceWatch<ClusterSpec>(() => ({
         You can export the
         <a
           class="link-primary"
-          :href="getDocsLink('omni', '/reference/cluster-templates')"
+          :href="getDocsLink('platform', 'cluster-templates')"
           target="_blank"
           rel="noopener noreferrer"
         >
           cluster template
         </a>
         for this {{ kind.toLowerCase() }} using the following
-        <code>omnictl</code>
+        <code>tlsctl</code>
         command
       </p>
 
-      <CodeBlock :code="`omnictl cluster template export -c ${clusterId}`" />
+      <CodeBlock :code="`tlsctl cluster template export -c ${clusterId}`" />
     </div>
   </Modal>
 </template>

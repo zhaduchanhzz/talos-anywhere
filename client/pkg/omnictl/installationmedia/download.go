@@ -56,25 +56,25 @@ For SBC presets, a raw disk image is always produced.
 
 Examples:
     # Download from a preset (format is auto-detected from the preset type)
-    omnictl media download my-preset
+    tlsctl media download my-preset
 
     # Force raw disk image for a metal preset
-    omnictl media download my-preset --format raw
+    tlsctl media download my-preset --format raw
 
     # Get PXE boot URL for a metal preset
-    omnictl media download my-preset --format pxe
+    tlsctl media download my-preset --format pxe
 
     # Override extensions for a one-off download
-    omnictl media download my-preset --extensions qemu-guest-agent
+    tlsctl media download my-preset --extensions qemu-guest-agent
 
     # Download to a specific directory
-    omnictl media download my-preset --output /tmp/images/
+    tlsctl media download my-preset --output /tmp/images/
 `,
 	Args: cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		return access.WithClient(func(ctx context.Context, client *client.Client, info access.ServerInfo) error {
 			if !info.ServerSupports(1, 7) {
-				return fmt.Errorf("installation media presets require Omni v1.7.0 or newer (server is %s)", info.Version)
+				return fmt.Errorf("installation media presets require Talos Anywhere v1.7.0 or newer (server is %s)", info.Version)
 			}
 
 			output, err := filepath.Abs(downloadCmdFlags.output)
@@ -111,7 +111,7 @@ func init() {
 	downloadCmd.Flags().StringVar(&downloadCmdFlags.embeddedMachineConfigFile, flagEmbeddedMachineConfigFile, "",
 		"Override the embedded machine config, reading it from a file or \"-\" for stdin")
 	downloadCmd.Flags().BoolVar(&downloadCmdFlags.useSiderolinkGRPCTunnel, flagGRPCTunnel, false,
-		"Configure Talos to use the SideroLink (WireGuard) gRPC tunnel over HTTP/2 for Omni management traffic, instead of UDP."+
+		"Configure Talos to use the SideroLink (WireGuard) gRPC tunnel over HTTP/2 for Talos Anywhere management traffic, instead of UDP."+
 			" Only enable this if the network blocks UDP packets, as HTTP tunneling adds significant overhead for communications.")
 
 	cmd.AddCommand(downloadCmd)

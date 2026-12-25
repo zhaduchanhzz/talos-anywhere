@@ -6,6 +6,8 @@ import { milliseconds } from 'date-fns'
 import type { Component } from 'vue'
 import { type ExternalToast, toast } from 'vue-sonner'
 
+import { t } from '@/i18n'
+
 type TitleOrComponent = (() => string | Component) | string | Component
 
 export function showError(title: TitleOrComponent, descOrOpts?: string | ExternalToast) {
@@ -31,5 +33,5 @@ function showToast(
   const description = typeof descOrOpts === 'string' ? descOrOpts : undefined
   const options = typeof descOrOpts !== 'string' ? descOrOpts : undefined
 
-  toast[type](title, { description, duration, ...options })
+  toast[type](t(title), { description: t(description), duration, ...options })
 }

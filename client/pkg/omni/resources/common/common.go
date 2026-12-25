@@ -22,6 +22,7 @@ import (
 // whose mutations must go through ManagementService, or JoinToken whose create must go through
 // ManagementService.CreateJoinToken) do not belong here.
 var UserManagedResourceTypes = []resource.Type{
+	omni.AccountLimitsType,
 	authres.AccessPolicyType,
 	authres.IdentityLabelRuleType,
 	authres.RoleType,

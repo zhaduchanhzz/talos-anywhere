@@ -7,7 +7,7 @@ included in the LICENSE file.
 <script setup lang="ts">
 import { useTitle } from '@/methods/title'
 
-useTitle(['Resources', 'Omni'])
+useTitle(['Resources', 'Talos Anywhere'])
 </script>
 
 <template>

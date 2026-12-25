@@ -255,7 +255,9 @@ const doInstall = async () => {
               as="div"
               class="sticky top-0 w-full bg-surface-hover p-micro pl-section text-sm font-bold"
             >
-              {{ `${label}${group.unsupported ? ' - Not supported by this Omni release' : ''}` }}
+              {{
+                `${label}${group.unsupported ? ' - Not supported by this Talos Anywhere release' : ''}`
+              }}
             </RadioGroupLabel>
             <div class="flex flex-col gap-micro">
               <RadioGroupOption

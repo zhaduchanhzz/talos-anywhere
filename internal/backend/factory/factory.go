@@ -11,8 +11,8 @@ import (
 	"net/http"
 )
 
-const deprecatedDownloadMessage = "Omni no longer proxies Talos installation media downloads. " +
-	"Please upgrade omnictl to a recent version; newer omnictl downloads directly from the Talos image factory."
+const deprecatedDownloadMessage = "Talos Anywhere no longer proxies Talos installation media downloads. " +
+	"Please upgrade tlsctl to a recent version; newer tlsctl downloads directly from the Talos image factory."
 
 // Handler responds to deprecated image proxy requests.
 type Handler struct{}

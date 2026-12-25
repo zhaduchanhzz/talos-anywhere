@@ -31,7 +31,7 @@ Compile all validation checks here
     {{- $semverTag := $tag | trimPrefix "v" -}}
 
     {{- if not (semverCompare ">= 1.5.0-0" $semverTag) -}}
-      {{- fail (printf "Omni version [%s] is not supported by this chart due to known config merging issues. You should use v1.5.0 or above. Set 'skipVersionCheck: true' to bypass this check at your own risk." $tag) -}}
+      {{- fail (printf "Talos Anywhere version [%s] is not supported by this chart due to known config merging issues. You should use v1.5.0 or above. Set 'skipVersionCheck: true' to bypass this check at your own risk." $tag) -}}
     {{- end -}}
   {{- end -}}
 

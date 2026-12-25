@@ -59,7 +59,7 @@ func NewSchematicEnsurer(omniClient *client.Client) SchematicEnsurer {
 
 		resp, err := omniClient.Management().CreateSchematicFromRaw(ctx, raw, talosVersion)
 		if err != nil {
-			return "", fmt.Errorf("failed to create the schematic through Omni: %w", err)
+			return "", fmt.Errorf("failed to create the schematic through Talos Anywhere: %w", err)
 		}
 
 		return resp.GetSchematicId(), nil

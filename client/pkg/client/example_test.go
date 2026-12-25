@@ -24,7 +24,7 @@ func Example() {
 	// For this example we will use an Omni service account.
 	// You can create one in advance:
 	//
-	// omnictl serviceaccount create example.account
+	// tlsctl serviceaccount create example.account
 	// Created service account "example.account" with public key ID "<REDACTED>"
 	//
 	// Set the following environment variables to use the service account:

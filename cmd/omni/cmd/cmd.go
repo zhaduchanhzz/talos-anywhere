@@ -52,8 +52,8 @@ func buildRootCommand() (*cobra.Command, error) {
 
 	rootCmd := &cobra.Command{
 		Use:          "omni",
-		Short:        "Omni Kubernetes management platform service",
-		Long:         "This executable runs both Omni frontend and Omni backend",
+		Short:        "Talos Anywhere Kubernetes management platform service",
+		Long:         "This executable runs both Talos Anywhere frontend and Talos Anywhere backend",
 		SilenceUsage: true,
 		Version:      version.Tag,
 		RunE: func(*cobra.Command, []string) error {
@@ -97,7 +97,7 @@ func buildRootCommand() (*cobra.Command, error) {
 			panichandler.Go(func() {
 				s := <-signals
 
-				logger.Warn("signal received, stopping Omni", zap.String("signal", s.String()))
+				logger.Warn("signal received, stopping Talos Anywhere", zap.String("signal", s.String()))
 
 				cancel()
 			}, logger)
@@ -350,7 +350,7 @@ func defineRegistriesFlags(b *FlagBinder, flagConfig *config.Params) {
 	//nolint:staticcheck
 	b.StringVar("registries.talos", &flagConfig.Registries.Talos)
 	//nolint:errcheck
-	b.cmd.Flags().MarkDeprecated(b.mustFlagName("registries.talos"), "unused, Omni always installs from an image factory")
+	b.cmd.Flags().MarkDeprecated(b.mustFlagName("registries.talos"), "unused, Talos Anywhere always installs from an image factory")
 	b.StringVar("registries.kubernetes", &flagConfig.Registries.Kubernetes)
 
 	primary := &flagConfig.Registries.Factories.Primary

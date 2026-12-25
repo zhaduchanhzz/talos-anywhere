@@ -14,6 +14,7 @@ import {
   ControlPlaneStatusSpecConditionStatus,
 } from '@/api/omni/specs/omni.pb'
 import Tooltip from '@/components/Tooltip/Tooltip.vue'
+import { t } from '@/i18n'
 import OverviewRightPanelItem from '@/views/Overview/components/OverviewRightPanel/OverviewRightPanelItem.vue'
 
 const mapping: Record<ConditionType | number, string> = {}
@@ -70,7 +71,7 @@ const text = computed(() => {
   <OverviewRightPanelItem :name="getConditionName(condition?.type)">
     <Tooltip :description="condition.reason" placement="left">
       <span :class="textClass">
-        {{ text }}
+        {{ t(text) }}
       </span>
     </Tooltip>
   </OverviewRightPanelItem>

@@ -109,6 +109,36 @@ func TestMachineStatusMetricsController_RegistrationLimit(t *testing.T) {
 	}
 }
 
+func TestMachineStatusMetricsController_RegistrationLimitChangedAtRuntime(t *testing.T) {
+	t.Parallel()
+
+	ctx, cancel := context.WithTimeout(t.Context(), 45*time.Second)
+	t.Cleanup(cancel)
+
+	testutils.WithRuntime(
+		ctx, t, testutils.TestOptions{},
+		func(_ context.Context, tc testutils.TestContext) {
+			require.NoError(t, tc.Runtime.RegisterController(metrics.NewMachineStatusMetricsController(1, false)))
+		},
+		func(ctx context.Context, tc testutils.TestContext) {
+			require.NoError(t, tc.State.Create(ctx, omni.NewMachineStatus("m1")))
+
+			rtestutils.AssertResource(ctx, t, tc.State, omni.NotificationMachineRegistrationLimitID, func(res *omni.Notification, a *assert.Assertions) {
+				a.Contains(res.TypedSpec().Value.Body, "1/1 machines registered")
+			})
+
+			// Lift the limit of the config: the notification goes away.
+			require.NoError(t, tc.State.Create(ctx, omni.NewAccountLimits()))
+
+			rtestutils.AssertNoResource[*omni.Notification](ctx, t, tc.State, omni.NotificationMachineRegistrationLimitID)
+			rtestutils.AssertResource(ctx, t, tc.State, omni.MachineStatusMetricsID, func(res *omni.MachineStatusMetrics, a *assert.Assertions) {
+				a.Zero(res.TypedSpec().Value.RegisteredMachinesLimit)
+				a.False(res.TypedSpec().Value.RegistrationLimitReached)
+			})
+		},
+	)
+}
+
 func TestMachineStatusMetricsController_UnsupportedTalosVersion(t *testing.T) {
 	t.Parallel()
 
@@ -564,7 +594,7 @@ func TestMachineStatusMetricsController_TalosVersionBelowFloor(t *testing.T) {
 
 			rtestutils.AssertResource(ctx, t, tc.State, omni.NotificationTalosVersionBelowFloorID, func(res *omni.Notification, a *assert.Assertions) {
 				a.Contains(res.TypedSpec().Value.Body, "1 machine(s)")
-				a.Contains(res.TypedSpec().Value.Body, "will not be able to communicate with Omni")
+				a.Contains(res.TypedSpec().Value.Body, "will not be able to communicate with Talos Anywhere")
 				a.Equal(specs.NotificationSpec_ERROR, res.TypedSpec().Value.Type)
 				a.True(res.TypedSpec().Value.Undismissible)
 			})
@@ -602,7 +632,7 @@ func TestMachineStatusMetricsController_TalosVersionBelowFloorDisconnected(t *te
 
 			rtestutils.AssertResource(ctx, t, tc.State, omni.NotificationTalosVersionBelowFloorDisconnectedID, func(res *omni.Notification, a *assert.Assertions) {
 				a.Contains(res.TypedSpec().Value.Body, "2 machine(s)")
-				a.Contains(res.TypedSpec().Value.Body, "are disconnected from Omni")
+				a.Contains(res.TypedSpec().Value.Body, "are disconnected from Talos Anywhere")
 				a.Contains(res.TypedSpec().Value.Body, "reinstall them")
 				a.Equal(specs.NotificationSpec_WARNING, res.TypedSpec().Value.Type)
 				a.False(res.TypedSpec().Value.Undismissible)

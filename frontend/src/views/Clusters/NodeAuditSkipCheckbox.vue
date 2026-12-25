@@ -23,7 +23,7 @@ const checked = defineModel<boolean>({ default: false })
       <div class="flex flex-col gap-micro p-tight">
         <p>
           Allow the omni.sidero.dev/node-audit-skip annotation on Kubernetes nodes to exempt them
-          from Omni's node audit.
+          from Talos Anywhere's node audit.
         </p>
         <p>
           Use this for virtual nodes (e.g. VirtualKubelet) that have no corresponding ClusterMachine

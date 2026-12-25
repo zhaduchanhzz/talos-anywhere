@@ -1434,6 +1434,20 @@ message FeaturesConfigSpec {
 
   // SecondaryImageFactoryRequiresAuth defines whether the secondary image factory requires auth.
   bool secondary_image_factory_requires_auth = 16;
+
+  // DefaultAccountLimits are the limits from the config, in effect while there is no AccountLimits resource.
+  AccountLimitsSpec default_account_limits = 17;
+}
+
+// AccountLimitsSpec describes how many machines, users and service accounts the instance accepts.
+// A zero value means unlimited.
+message AccountLimitsSpec {
+  // MaxRegisteredMachines is the maximum number of registered machines.
+  uint32 max_registered_machines = 1;
+  // MaxUsers is the maximum number of users.
+  uint32 max_users = 2;
+  // MaxServiceAccounts is the maximum number of service accounts.
+  uint32 max_service_accounts = 3;
 }
 
 message UserPilotSettings {

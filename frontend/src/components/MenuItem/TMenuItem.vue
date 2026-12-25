@@ -11,6 +11,7 @@ import { type RouterLinkProps, useRoute } from 'vue-router'
 
 import type { IconType } from '@/components/Icon/TIcon.vue'
 import TIcon from '@/components/Icon/TIcon.vue'
+import { t } from '@/i18n'
 
 import Tooltip from '../Tooltip/Tooltip.vue'
 
@@ -111,7 +112,7 @@ const componentAttributes = computed(() => {
             :id="`sidebar-menu-${name.toLowerCase()}`"
             class="flex-1 truncate text-xs text-content-secondary transition-colors duration-200 group-hover/item:text-content-default group-aria-[current]/tree:text-content-default"
           >
-            {{ name }}
+            {{ t(name) }}
           </span>
           <div
             v-if="label"

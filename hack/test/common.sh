@@ -193,9 +193,9 @@ function prepare_artifacts() {
     echo "talosctl version:"
     "${ARTIFACTS}/talosctl" version --client
 
-    # Create omnictl downloads directory (required by the server) and copy the omnictl binaries in it.
-    mkdir -p omnictl
-    cp -p "${ARTIFACTS}"/omnictl-* omnictl/
+    # Create tlsctl downloads directory (required by the server) and copy the tlsctl binaries in it.
+    mkdir -p tlsctl
+    cp -p "${ARTIFACTS}"/tlsctl-* tlsctl/
 }
 
 VAULT_CONTAINER_NAME=vault-dev

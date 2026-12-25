@@ -24,6 +24,7 @@ import FormLabel from '@/components/FormLabel/FormLabel.vue'
 import TIcon from '@/components/Icon/TIcon.vue'
 import TInput from '@/components/TInput/TInput.vue'
 import Tooltip from '@/components/Tooltip/Tooltip.vue'
+import { t } from '@/i18n'
 
 import SelectContent from './components/SelectContent.vue'
 import SelectIcon from './components/SelectIcon.vue'
@@ -165,7 +166,7 @@ function labelFromValue(value?: T | null) {
 <template>
   <component :is="title && overheadTitle ? 'label' : 'div'" class="inline-block">
     <FormLabel v-if="title && overheadTitle" as="span" class="mb-compact">
-      {{ title }}
+      {{ t(title) }}
     </FormLabel>
 
     <SelectRoot v-model="selectedItem" :disabled @update:open="onOpen">
@@ -177,7 +178,7 @@ function labelFromValue(value?: T | null) {
             aria-hidden="true"
             :hide-selected-small-screens
           >
-            {{ title }}
+            {{ t(title) }}
           </SelectLabel>
           <span
             :class="{

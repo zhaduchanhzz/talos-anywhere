@@ -28,7 +28,7 @@ test('sets default value based on platform', async () => {
     props: { open: true },
   })
 
-  expect(await screen.findByLabelText('omnictl')).toHaveTextContent('omnictl-linux-amd64')
+  expect(await screen.findByLabelText('tlsctl')).toHaveTextContent('tlsctl-linux-amd64')
 })
 
 test('allows selecting other options', async () => {
@@ -39,15 +39,15 @@ test('allows selecting other options', async () => {
     props: { open: true },
   })
 
-  const trigger = await screen.findByLabelText('omnictl')
+  const trigger = await screen.findByLabelText('tlsctl')
 
   // Open dropdown
   await user.click(trigger)
 
-  const option = screen.getByRole('option', { name: 'omnictl-darwin-arm64' })
+  const option = screen.getByRole('option', { name: 'tlsctl-darwin-arm64' })
 
   // Select option
   await user.click(option)
 
-  expect(trigger).toHaveTextContent('omnictl-darwin-arm64')
+  expect(trigger).toHaveTextContent('tlsctl-darwin-arm64')
 })

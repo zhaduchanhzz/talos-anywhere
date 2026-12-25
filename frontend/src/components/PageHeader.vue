@@ -7,6 +7,7 @@ included in the LICENSE file.
 <script setup lang="ts">
 import type { ClassValue } from 'vue'
 
+import { t } from '@/i18n'
 import { cn } from '@/methods/utils'
 
 defineProps<{
@@ -23,12 +24,12 @@ defineProps<{
     :class="cn({ 'mb-base': !subtitle, 'mb-tight': subtitle }, $props.class)"
   >
     <div class="flex items-center gap-base">
-      <h3 class="text-xl font-medium text-content-emphasis">{{ title }}</h3>
+      <h3 class="text-xl font-medium text-content-emphasis">{{ t(title) }}</h3>
       <div class="flex items-center gap-base max-md:hidden">
         <slot />
       </div>
     </div>
-    <div v-if="subtitle" class="text-sm text-content-default">{{ subtitle }}</div>
-    <div v-if="notes" class="text-sm text-content-muted">{{ notes }}</div>
+    <div v-if="subtitle" class="text-sm text-content-default">{{ t(subtitle) }}</div>
+    <div v-if="notes" class="text-sm text-content-muted">{{ t(notes) }}</div>
   </div>
 </template>

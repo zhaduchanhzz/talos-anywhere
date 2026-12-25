@@ -21,7 +21,7 @@ const okResult: CompatResult = { ok: true, willAutoInstall: false, reason: null 
 const okWithInstall = (version: string): CompatResult => ({
   ok: true,
   willAutoInstall: true,
-  reason: `Omni will install Talos v${version} to this machine when it joins the cluster.`,
+  reason: `Talos Anywhere will install Talos v${version} to this machine when it joins the cluster.`,
 })
 
 function supportsMaintenanceInstall(v: SemVer): boolean {

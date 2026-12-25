@@ -324,7 +324,7 @@ func validateImportInitialVersions(res *omni.Cluster) error {
 
 	for _, annotation := range []string{omni.ClusterImportInitialTalosVersion, omni.ClusterImportInitialKubernetesVersion} {
 		if _, ok := omni.GetImportInitialVersion(res, annotation); !ok {
-			return fmt.Errorf("the %q annotation is required to import a cluster, make sure omnictl has the same version as Omni", annotation)
+			return fmt.Errorf("the %q annotation is required to import a cluster, make sure tlsctl has the same version as Talos Anywhere", annotation)
 		}
 	}
 

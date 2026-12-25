@@ -561,75 +561,75 @@ ARG SHA
 ARG TAG
 RUN --mount=type=cache,target=/root/.cache/go-build,id=omni/root/.cache/go-build --mount=type=cache,target=/go/pkg,id=omni/go/pkg GOARCH=arm64 GOOS=linux go build ${GO_BUILDFLAGS} -gcflags "${GO_GCFLAGS}" -ldflags "${GO_LDFLAGS} -X ${VERSION_PKG}.Name=omni -X ${VERSION_PKG}.SHA=${SHA} -X ${VERSION_PKG}.Tag=${TAG}" -o /omni-linux-arm64
 
-# builds omnictl-darwin-amd64
-FROM base AS omnictl-darwin-amd64-build
+# builds tlsctl-darwin-amd64
+FROM base AS tlsctl-darwin-amd64-build
 COPY --from=generate / /
 COPY --from=embed-generate / /
 COPY --from=frontend /internal/frontend/dist ./internal/frontend/dist
-WORKDIR /src/cmd/omnictl
+WORKDIR /src/cmd/tlsctl
 ARG GO_BUILDFLAGS
 ARG GO_GCFLAGS
 ARG GO_LDFLAGS
 ARG VERSION_PKG="internal/version"
 ARG SHA
 ARG TAG
-RUN --mount=type=cache,target=/root/.cache/go-build,id=omni/root/.cache/go-build --mount=type=cache,target=/go/pkg,id=omni/go/pkg GOARCH=amd64 GOOS=darwin go build ${GO_BUILDFLAGS} -gcflags "${GO_GCFLAGS}" -ldflags "${GO_LDFLAGS} -X ${VERSION_PKG}.Name=omnictl -X ${VERSION_PKG}.SHA=${SHA} -X ${VERSION_PKG}.Tag=${TAG}" -o /omnictl-darwin-amd64
+RUN --mount=type=cache,target=/root/.cache/go-build,id=omni/root/.cache/go-build --mount=type=cache,target=/go/pkg,id=omni/go/pkg GOARCH=amd64 GOOS=darwin go build ${GO_BUILDFLAGS} -gcflags "${GO_GCFLAGS}" -ldflags "${GO_LDFLAGS} -X ${VERSION_PKG}.Name=tlsctl -X ${VERSION_PKG}.SHA=${SHA} -X ${VERSION_PKG}.Tag=${TAG}" -o /tlsctl-darwin-amd64
 
-# builds omnictl-darwin-arm64
-FROM base AS omnictl-darwin-arm64-build
+# builds tlsctl-darwin-arm64
+FROM base AS tlsctl-darwin-arm64-build
 COPY --from=generate / /
 COPY --from=embed-generate / /
 COPY --from=frontend /internal/frontend/dist ./internal/frontend/dist
-WORKDIR /src/cmd/omnictl
+WORKDIR /src/cmd/tlsctl
 ARG GO_BUILDFLAGS
 ARG GO_GCFLAGS
 ARG GO_LDFLAGS
 ARG VERSION_PKG="internal/version"
 ARG SHA
 ARG TAG
-RUN --mount=type=cache,target=/root/.cache/go-build,id=omni/root/.cache/go-build --mount=type=cache,target=/go/pkg,id=omni/go/pkg GOARCH=arm64 GOOS=darwin go build ${GO_BUILDFLAGS} -gcflags "${GO_GCFLAGS}" -ldflags "${GO_LDFLAGS} -X ${VERSION_PKG}.Name=omnictl -X ${VERSION_PKG}.SHA=${SHA} -X ${VERSION_PKG}.Tag=${TAG}" -o /omnictl-darwin-arm64
+RUN --mount=type=cache,target=/root/.cache/go-build,id=omni/root/.cache/go-build --mount=type=cache,target=/go/pkg,id=omni/go/pkg GOARCH=arm64 GOOS=darwin go build ${GO_BUILDFLAGS} -gcflags "${GO_GCFLAGS}" -ldflags "${GO_LDFLAGS} -X ${VERSION_PKG}.Name=tlsctl -X ${VERSION_PKG}.SHA=${SHA} -X ${VERSION_PKG}.Tag=${TAG}" -o /tlsctl-darwin-arm64
 
-# builds omnictl-linux-amd64
-FROM base AS omnictl-linux-amd64-build
+# builds tlsctl-linux-amd64
+FROM base AS tlsctl-linux-amd64-build
 COPY --from=generate / /
 COPY --from=embed-generate / /
 COPY --from=frontend /internal/frontend/dist ./internal/frontend/dist
-WORKDIR /src/cmd/omnictl
+WORKDIR /src/cmd/tlsctl
 ARG GO_BUILDFLAGS
 ARG GO_GCFLAGS
 ARG GO_LDFLAGS
 ARG VERSION_PKG="internal/version"
 ARG SHA
 ARG TAG
-RUN --mount=type=cache,target=/root/.cache/go-build,id=omni/root/.cache/go-build --mount=type=cache,target=/go/pkg,id=omni/go/pkg GOARCH=amd64 GOOS=linux go build ${GO_BUILDFLAGS} -gcflags "${GO_GCFLAGS}" -ldflags "${GO_LDFLAGS} -X ${VERSION_PKG}.Name=omnictl -X ${VERSION_PKG}.SHA=${SHA} -X ${VERSION_PKG}.Tag=${TAG}" -o /omnictl-linux-amd64
+RUN --mount=type=cache,target=/root/.cache/go-build,id=omni/root/.cache/go-build --mount=type=cache,target=/go/pkg,id=omni/go/pkg GOARCH=amd64 GOOS=linux go build ${GO_BUILDFLAGS} -gcflags "${GO_GCFLAGS}" -ldflags "${GO_LDFLAGS} -X ${VERSION_PKG}.Name=tlsctl -X ${VERSION_PKG}.SHA=${SHA} -X ${VERSION_PKG}.Tag=${TAG}" -o /tlsctl-linux-amd64
 
-# builds omnictl-linux-arm64
-FROM base AS omnictl-linux-arm64-build
+# builds tlsctl-linux-arm64
+FROM base AS tlsctl-linux-arm64-build
 COPY --from=generate / /
 COPY --from=embed-generate / /
 COPY --from=frontend /internal/frontend/dist ./internal/frontend/dist
-WORKDIR /src/cmd/omnictl
+WORKDIR /src/cmd/tlsctl
 ARG GO_BUILDFLAGS
 ARG GO_GCFLAGS
 ARG GO_LDFLAGS
 ARG VERSION_PKG="internal/version"
 ARG SHA
 ARG TAG
-RUN --mount=type=cache,target=/root/.cache/go-build,id=omni/root/.cache/go-build --mount=type=cache,target=/go/pkg,id=omni/go/pkg GOARCH=arm64 GOOS=linux go build ${GO_BUILDFLAGS} -gcflags "${GO_GCFLAGS}" -ldflags "${GO_LDFLAGS} -X ${VERSION_PKG}.Name=omnictl -X ${VERSION_PKG}.SHA=${SHA} -X ${VERSION_PKG}.Tag=${TAG}" -o /omnictl-linux-arm64
+RUN --mount=type=cache,target=/root/.cache/go-build,id=omni/root/.cache/go-build --mount=type=cache,target=/go/pkg,id=omni/go/pkg GOARCH=arm64 GOOS=linux go build ${GO_BUILDFLAGS} -gcflags "${GO_GCFLAGS}" -ldflags "${GO_LDFLAGS} -X ${VERSION_PKG}.Name=tlsctl -X ${VERSION_PKG}.SHA=${SHA} -X ${VERSION_PKG}.Tag=${TAG}" -o /tlsctl-linux-arm64
 
-# builds omnictl-windows-amd64.exe
-FROM base AS omnictl-windows-amd64.exe-build
+# builds tlsctl-windows-amd64.exe
+FROM base AS tlsctl-windows-amd64.exe-build
 COPY --from=generate / /
 COPY --from=embed-generate / /
 COPY --from=frontend /internal/frontend/dist ./internal/frontend/dist
-WORKDIR /src/cmd/omnictl
+WORKDIR /src/cmd/tlsctl
 ARG GO_BUILDFLAGS
 ARG GO_GCFLAGS
 ARG GO_LDFLAGS
 ARG VERSION_PKG="internal/version"
 ARG SHA
 ARG TAG
-RUN --mount=type=cache,target=/root/.cache/go-build,id=omni/root/.cache/go-build --mount=type=cache,target=/go/pkg,id=omni/go/pkg GOARCH=amd64 GOOS=windows go build ${GO_BUILDFLAGS} -gcflags "${GO_GCFLAGS}" -ldflags "${GO_LDFLAGS} -X ${VERSION_PKG}.Name=omnictl -X ${VERSION_PKG}.SHA=${SHA} -X ${VERSION_PKG}.Tag=${TAG}" -o /omnictl-windows-amd64.exe
+RUN --mount=type=cache,target=/root/.cache/go-build,id=omni/root/.cache/go-build --mount=type=cache,target=/go/pkg,id=omni/go/pkg GOARCH=amd64 GOOS=windows go build ${GO_BUILDFLAGS} -gcflags "${GO_GCFLAGS}" -ldflags "${GO_LDFLAGS} -X ${VERSION_PKG}.Name=tlsctl -X ${VERSION_PKG}.SHA=${SHA} -X ${VERSION_PKG}.Tag=${TAG}" -o /tlsctl-windows-amd64.exe
 
 FROM scratch AS acompat-linux-amd64
 COPY --from=acompat-linux-amd64-build /acompat-linux-amd64 /acompat-linux-amd64
@@ -661,20 +661,20 @@ COPY --from=omni-linux-amd64-build /omni-linux-amd64 /omni-linux-amd64
 FROM scratch AS omni-linux-arm64
 COPY --from=omni-linux-arm64-build /omni-linux-arm64 /omni-linux-arm64
 
-FROM scratch AS omnictl-darwin-amd64
-COPY --from=omnictl-darwin-amd64-build /omnictl-darwin-amd64 /omnictl-darwin-amd64
+FROM scratch AS tlsctl-darwin-amd64
+COPY --from=tlsctl-darwin-amd64-build /tlsctl-darwin-amd64 /tlsctl-darwin-amd64
 
-FROM scratch AS omnictl-darwin-arm64
-COPY --from=omnictl-darwin-arm64-build /omnictl-darwin-arm64 /omnictl-darwin-arm64
+FROM scratch AS tlsctl-darwin-arm64
+COPY --from=tlsctl-darwin-arm64-build /tlsctl-darwin-arm64 /tlsctl-darwin-arm64
 
-FROM scratch AS omnictl-linux-amd64
-COPY --from=omnictl-linux-amd64-build /omnictl-linux-amd64 /omnictl-linux-amd64
+FROM scratch AS tlsctl-linux-amd64
+COPY --from=tlsctl-linux-amd64-build /tlsctl-linux-amd64 /tlsctl-linux-amd64
 
-FROM scratch AS omnictl-linux-arm64
-COPY --from=omnictl-linux-arm64-build /omnictl-linux-arm64 /omnictl-linux-arm64
+FROM scratch AS tlsctl-linux-arm64
+COPY --from=tlsctl-linux-arm64-build /tlsctl-linux-arm64 /tlsctl-linux-arm64
 
-FROM scratch AS omnictl-windows-amd64.exe
-COPY --from=omnictl-windows-amd64.exe-build /omnictl-windows-amd64.exe /omnictl-windows-amd64.exe
+FROM scratch AS tlsctl-windows-amd64.exe
+COPY --from=tlsctl-windows-amd64.exe-build /tlsctl-windows-amd64.exe /tlsctl-windows-amd64.exe
 
 FROM acompat-linux-${TARGETARCH} AS acompat
 
@@ -702,14 +702,14 @@ COPY --from=omni-darwin-arm64 / /
 COPY --from=omni-linux-amd64 / /
 COPY --from=omni-linux-arm64 / /
 
-FROM omnictl-linux-${TARGETARCH} AS omnictl
+FROM tlsctl-linux-${TARGETARCH} AS tlsctl
 
-FROM scratch AS omnictl-all
-COPY --from=omnictl-darwin-amd64 / /
-COPY --from=omnictl-darwin-arm64 / /
-COPY --from=omnictl-linux-amd64 / /
-COPY --from=omnictl-linux-arm64 / /
-COPY --from=omnictl-windows-amd64.exe / /
+FROM scratch AS tlsctl-all
+COPY --from=tlsctl-darwin-amd64 / /
+COPY --from=tlsctl-darwin-arm64 / /
+COPY --from=tlsctl-linux-amd64 / /
+COPY --from=tlsctl-linux-arm64 / /
+COPY --from=tlsctl-windows-amd64.exe / /
 
 FROM scratch AS image-omni-integration-test
 ARG TARGETARCH
@@ -725,7 +725,7 @@ COPY --from=omni omni-linux-${TARGETARCH} /omni
 COPY --from=omni omni-linux-${TARGETARCH} /omni
 COPY --from=image-fhs / /
 COPY --from=image-ca-certificates / /
-COPY --from=omnictl-all / /omnictl/
+COPY --from=tlsctl-all / /tlsctl/
 LABEL org.opencontainers.image.source=https://github.com/siderolabs/omni
 ENTRYPOINT ["/omni"]
 

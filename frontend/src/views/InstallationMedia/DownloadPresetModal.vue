@@ -151,7 +151,8 @@ const schematicId = computed(() => schematic.value?.id ?? '')
 const { schematic } = usePresetSchematic(resolvedPreset)
 const { links, loading, error, orphaned } = usePresetDownloadLinks(schematicId, resolvedPreset)
 
-const orphanedError = 'The factory used to create this preset is no longer configured with Omni'
+const orphanedError =
+  'The factory used to create this preset is no longer configured with Talos Anywhere'
 </script>
 
 <template>
@@ -164,9 +165,9 @@ const orphanedError = 'The factory used to create this preset is no longer confi
         class="rounded border border-l-3 border-status-danger-border border-l-status-danger-fill bg-status-danger-surface p-snug text-xs text-content-default"
         role="alert"
       >
-        The image factory this preset uses is no longer configured in Omni, so its images can no
-        longer be downloaded. Pick a Talos version served by a configured factory, or recreate the
-        preset.
+        The image factory this preset uses is no longer configured in Talos Anywhere, so its images
+        can no longer be downloaded. Pick a Talos version served by a configured factory, or
+        recreate the preset.
       </div>
 
       <div class="flex flex-wrap gap-compact">

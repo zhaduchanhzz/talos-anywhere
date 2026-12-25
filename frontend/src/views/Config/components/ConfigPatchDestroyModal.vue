@@ -57,6 +57,7 @@ async function destroyPatch() {
     v-model:open="open"
     title="Destroy Config Patch"
     action-label="Destroy"
+    destructive
     :loading="isDeleting"
     @confirm="destroyPatch"
   >

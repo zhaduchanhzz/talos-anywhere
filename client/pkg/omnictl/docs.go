@@ -54,7 +54,7 @@ var docsCmd = &cobra.Command{
 		//nolint:errcheck
 		defer f.Close()
 
-		if _, err = f.WriteString(frontmatter("omnictl CLI", "omnictl CLI tool reference.")); err != nil {
+		if _, err = f.WriteString(frontmatter("tlsctl CLI", "tlsctl CLI tool reference.")); err != nil {
 			return err
 		}
 

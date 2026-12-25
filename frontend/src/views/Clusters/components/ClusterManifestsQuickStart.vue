@@ -19,13 +19,13 @@ import { getDocsLink } from '@/methods'
       <h1 class="text-xl font-medium text-content-emphasis">No Manifest Groups</h1>
 
       <p class="max-w-xl text-sm text-content-secondary">
-        Omni tracks the Kubernetes bootstrap manifests it manages for this cluster — things like
-        CNI, CSI, and other add-ons — and reports whether the cluster's live state matches what was
-        applied. No manifest groups have been reported for this cluster yet.
+        Talos Anywhere tracks the Kubernetes bootstrap manifests it manages for this cluster —
+        things like CNI, CSI, and other add-ons — and reports whether the cluster's live state
+        matches what was applied. No manifest groups have been reported for this cluster yet.
       </p>
 
       <a
-        :href="getDocsLink('omni', '/cluster-management/sync-kubernetes-manifests')"
+        :href="getDocsLink('platform', 'manifests')"
         target="_blank"
         rel="noopener noreferrer"
         class="link-primary inline-flex items-center gap-micro text-sm"
@@ -53,8 +53,8 @@ import { getDocsLink } from '@/methods'
         <TIcon icon="check-circle" class="size-5 text-content-default" />
         <h3 class="text-sm font-medium text-content-emphasis">Sync tracking</h3>
         <p class="text-xs text-content-secondary">
-          Each object is compared against the cluster's live state to detect drift from what Omni
-          applied.
+          Each object is compared against the cluster's live state to detect drift from what Talos
+          Anywhere applied.
         </p>
       </div>
 

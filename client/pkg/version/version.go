@@ -10,7 +10,7 @@ import (
 )
 
 var (
-	// Upstream omnictl build copies these values from the parent project.
+	// Upstream tlsctl build copies these values from the parent project.
 
 	// Name is set at build time.
 	Name string

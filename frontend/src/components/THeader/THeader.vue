@@ -16,6 +16,7 @@ import TButton from '@/components/Button/TButton.vue'
 import HelpModal from '@/components/HelpModal/HelpModal.vue'
 import TIcon, { type IconType } from '@/components/Icon/TIcon.vue'
 import OngoingTasks from '@/components/OngoingTasks/OngoingTasks.vue'
+import LocaleMenu from '@/components/THeader/LocaleMenu.vue'
 import ThemeMenu from '@/components/THeader/ThemeMenu.vue'
 import Tooltip from '@/components/Tooltip/Tooltip.vue'
 import { useResourceWatch } from '@/methods/useResourceWatch'
@@ -97,8 +98,8 @@ function dismissNotification(id: string) {
           class="flex items-center gap-micro text-base text-content-default uppercase md:text-lg"
         >
           <TIcon class="t-header-icon size-6" icon="logo" />
-          <span class="font-bold">Sidero</span>
-          <span>Omni</span>
+          <span class="font-bold">Talos</span>
+          <span>Anywhere</span>
         </RouterLink>
       </div>
 
@@ -122,6 +123,8 @@ function dismissNotification(id: string) {
         />
 
         <OngoingTasks />
+
+        <LocaleMenu />
 
         <ThemeMenu />
       </div>

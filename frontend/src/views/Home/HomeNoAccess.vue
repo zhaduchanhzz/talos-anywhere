@@ -31,7 +31,7 @@ const { data: features } = useFeatures()
       </div>
     </div>
 
-    <p class="text-lg text-content-emphasis">You don't have access to Omni Web</p>
+    <p class="text-lg text-content-emphasis">You don't have access to Talos Anywhere Web</p>
     <p class="text-xs text-content-muted">At least Reader role is required</p>
 
     <div class="mt-snug flex gap-snug">
@@ -51,7 +51,7 @@ const { data: features } = useFeatures()
         icon-position="left"
         @click="downloadOmnictlModalOpen = true"
       >
-        Download omnictl
+        Download tlsctl
       </TButton>
     </div>
 

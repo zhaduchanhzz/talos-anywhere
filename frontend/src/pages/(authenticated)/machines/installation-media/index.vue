@@ -298,6 +298,7 @@ useTitle(['Machines', 'Installation Media'])
     <ConfirmModal
       v-if="presetIdToDelete"
       v-model:open="confirmDeleteModalOpen"
+      destructive
       @confirm="deleteItem(presetIdToDelete)"
     >
       Are you sure you want to delete preset "{{ presetIdToDelete }}"?

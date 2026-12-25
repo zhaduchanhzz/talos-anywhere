@@ -16,6 +16,7 @@ import type { AuthConfigSpec } from '@/api/omni/specs/auth.pb'
 import { AuthConfigID, AuthConfigType, DefaultNamespace } from '@/api/resources'
 import App from '@/App.vue'
 import AppUnavailable, { appUnavailableError } from '@/AppUnavailable.vue'
+import { localeReady } from '@/i18n'
 import { AuthType, authType, requireReauthForNewKeys, suspended } from '@/methods'
 import { registerPreloadListener } from '@/methods/registerPreloadListener'
 import router from '@/router'
@@ -23,6 +24,8 @@ import router from '@/router'
 import { withRuntime, withTimeout } from './api/options'
 
 async function setupApp() {
+  await localeReady
+
   let authConfig: Resource<AuthConfigSpec>
 
   try {
@@ -37,7 +40,7 @@ async function setupApp() {
     )
   } catch (e) {
     appUnavailableError.value = new Error(
-      `Failed to load Omni configuration: ${e instanceof Error ? e.message : String(e)}`,
+      `Failed to load Talos Anywhere configuration: ${e instanceof Error ? e.message : String(e)}`,
     )
     createApp(AppUnavailable).mount('#app')
     return

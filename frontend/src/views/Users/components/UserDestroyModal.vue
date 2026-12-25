@@ -63,6 +63,7 @@ const destroy = async () => {
     v-model:open="open"
     :title="`Delete ${object}`"
     action-label="Delete"
+    destructive
     :loading="isDestroying"
     @confirm="destroy"
   >

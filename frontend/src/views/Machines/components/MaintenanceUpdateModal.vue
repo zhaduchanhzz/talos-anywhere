@@ -134,7 +134,7 @@ const actionDisabledReason = computed(() => {
 
     <TrustedRootsVersionWarning
       :talos-version="selectedVersion !== currentVersion ? selectedVersion : undefined"
-      message="Talos below 1.12 cannot keep it in the installed image. If Omni's machine API uses a certificate signed by this CA, this machine cannot reconnect to Omni after the update."
+      message="Talos below 1.12 cannot keep it in the installed image. If Talos Anywhere's machine API uses a certificate signed by this CA, this machine cannot reconnect to Talos Anywhere after the update."
     />
 
     <template v-if="!talosVersionsLoading && machine">
@@ -149,7 +149,9 @@ const actionDisabledReason = computed(() => {
             as="div"
             class="sticky top-0 w-full bg-surface-hover p-micro pl-section text-sm font-bold"
           >
-            {{ `${label}${group.unsupported ? ' - Not supported by this Omni release' : ''}` }}
+            {{
+              `${label}${group.unsupported ? ' - Not supported by this Talos Anywhere release' : ''}`
+            }}
           </RadioGroupLabel>
           <div class="flex flex-col gap-micro">
             <RadioGroupOption

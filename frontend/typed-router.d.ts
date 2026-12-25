@@ -53,6 +53,7 @@ declare module 'vue-router/auto-routes' {
       | 'ClusterScale'
       | 'ClusterSecurity'
       | 'Clusters'
+      | 'Docs'
       | 'Home'
       | 'InfraProviders'
       | 'InstallationMedia'
@@ -74,6 +75,7 @@ declare module 'vue-router/auto-routes' {
       | 'InternalsTalosResources'
       | 'JoinTokens'
       | 'KubernetesManifestSync'
+      | 'Limits'
       | 'Machine'
       | 'MachineClassCreate'
       | 'MachineClassEdit'
@@ -367,6 +369,13 @@ declare module 'vue-router/auto-routes' {
       '/clusters/create',
       Record<never, never>,
       Record<never, never>,
+      | never
+    >,
+    'Docs': RouteRecordInfo<
+      'Docs',
+      '/docs/:topic?',
+      { topic?: ParamValueZeroOrOne<true> },
+      { topic?: ParamValueZeroOrOne<false> },
       | never
     >,
     'Internals': RouteRecordInfo<
@@ -669,6 +678,7 @@ declare module 'vue-router/auto-routes' {
       | 'AuditLogs'
       | 'BackupStorage'
       | 'InfraProviders'
+      | 'Limits'
       | 'ServiceAccounts'
       | 'Users'
     >,
@@ -689,6 +699,13 @@ declare module 'vue-router/auto-routes' {
     'InfraProviders': RouteRecordInfo<
       'InfraProviders',
       '/settings/infraproviders',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    'Limits': RouteRecordInfo<
+      'Limits',
+      '/settings/limits',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -782,6 +799,7 @@ declare module 'vue-router/auto-routes' {
         | 'ClusterScale'
         | 'ClusterSecurity'
         | 'Clusters'
+        | 'Docs'
         | 'Home'
         | 'InfraProviders'
         | 'InstallationMedia'
@@ -803,6 +821,7 @@ declare module 'vue-router/auto-routes' {
         | 'InternalsTalosResources'
         | 'JoinTokens'
         | 'KubernetesManifestSync'
+        | 'Limits'
         | 'Machine'
         | 'MachineClassCreate'
         | 'MachineClassEdit'
@@ -865,6 +884,7 @@ declare module 'vue-router/auto-routes' {
         | 'ClusterScale'
         | 'ClusterSecurity'
         | 'Clusters'
+        | 'Docs'
         | 'Home'
         | 'InfraProviders'
         | 'InstallationMedia'
@@ -886,6 +906,7 @@ declare module 'vue-router/auto-routes' {
         | 'InternalsTalosResources'
         | 'JoinTokens'
         | 'KubernetesManifestSync'
+        | 'Limits'
         | 'Machine'
         | 'MachineClassCreate'
         | 'MachineClassEdit'
@@ -1217,6 +1238,14 @@ declare module 'vue-router/auto-routes' {
         | never
       pathParamNames:
         | never
+    }
+    'src/pages/(authenticated)/docs/[[topic]].vue': {
+      routes:
+        | 'Docs'
+      views:
+        | never
+      pathParamNames:
+        | 'topic'
     }
     'src/pages/(authenticated)/internals.vue': {
       routes:
@@ -1559,6 +1588,7 @@ declare module 'vue-router/auto-routes' {
         | 'AuditLogs'
         | 'BackupStorage'
         | 'InfraProviders'
+        | 'Limits'
         | 'ServiceAccounts'
         | 'Settings'
         | 'Users'
@@ -1586,6 +1616,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/(authenticated)/settings/infraproviders.vue': {
       routes:
         | 'InfraProviders'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/(authenticated)/settings/limits.vue': {
+      routes:
+        | 'Limits'
       views:
         | never
       pathParamNames:

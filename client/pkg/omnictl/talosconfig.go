@@ -34,7 +34,7 @@ var talosconfigCmdFlags struct {
 var talosconfigCmd = &cobra.Command{
 	Use:   "talosconfig [local-path]",
 	Short: "Download an admin talosconfig.",
-	Long: `Download the generic admin talosconfig of the Omni instance or the admin talosconfig of a cluster.
+	Long: `Download the generic admin talosconfig of the Talos Anywhere instance or the admin talosconfig of a cluster.
 Generic talosconfig can be used with any machine, including those in maintenance mode.
 If merge flag is defined, config will be merged with ~/.talos/config or [local-path] if specified.
 Otherwise talosconfig will be written to PWD or [local-path] if specified.`,
@@ -159,10 +159,10 @@ func getLocalTalosconfigPath(args []string) (string, error) {
 }
 
 func init() {
-	talosconfigCmd.Flags().StringVarP(&talosconfigCmdFlags.cluster, "cluster", "c", "", "cluster to use. If omitted, download the generic talosconfig for the Omni instance.")
+	talosconfigCmd.Flags().StringVarP(&talosconfigCmdFlags.cluster, "cluster", "c", "", "cluster to use. If omitted, download the generic talosconfig for the Talos Anywhere instance.")
 	talosconfigCmd.Flags().BoolVarP(&talosconfigCmdFlags.force, "force", "f", false, "force overwrite of talosconfig if already present")
 	talosconfigCmd.Flags().BoolVarP(&talosconfigCmdFlags.merge, "merge", "m", true, "merge with existing talosconfig")
-	talosconfigCmd.Flags().BoolVar(&talosconfigCmdFlags.breakGlass, "break-glass", false, "get operator talosconfig that allows bypassing Omni (if enabled for the account)")
+	talosconfigCmd.Flags().BoolVar(&talosconfigCmdFlags.breakGlass, "break-glass", false, "get operator talosconfig that allows bypassing Talos Anywhere (if enabled for the account)")
 
 	RootCmd.AddCommand(talosconfigCmd)
 }

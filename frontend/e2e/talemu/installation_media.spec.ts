@@ -64,8 +64,10 @@ test(
       await page.getByRole('option', { name: 'initial token' }).click()
       await expect(page.getByRole('combobox', { name: 'Join Token' })).toHaveText('initial token')
 
-      await page.getByText('Tunnel Omni management').click()
-      await expect(page.getByRole('checkbox', { name: 'Tunnel Omni management' })).toBeChecked()
+      await page.getByText('Tunnel Talos Anywhere management').click()
+      await expect(
+        page.getByRole('checkbox', { name: 'Tunnel Talos Anywhere management' }),
+      ).toBeChecked()
 
       await page.getByRole('button', { name: 'new label' }).click()
       await page.getByRole('textbox').first().fill('foo:bar')

@@ -21,6 +21,7 @@ import {
   MetricsNamespace,
 } from '@/api/resources'
 import { NodesViewFilterOptions, TCommonStatuses } from '@/constants'
+import type { DocsTopicId } from '@/docs'
 import { useResourceWatch } from '@/methods/useResourceWatch'
 import { showError } from '@/notification'
 
@@ -211,16 +212,22 @@ export const downloadMachineJoinConfig = async (
   )
 }
 
-type DocsType = 'talos' | 'omni' | 'k8s'
+type DocsType = 'talos' | 'platform' | 'k8s'
 
+/** Links to the Talos and Kubernetes docs, or to a topic of the docs of the platform, which are part of the UI. */
 export function getDocsLink(
   type: 'talos',
   path?: string,
   options?: { talosVersion?: string },
 ): string
-export function getDocsLink(type: 'omni', path?: string): string
+export function getDocsLink(
+  type: 'platform',
+  path?: DocsTopicId | `${DocsTopicId}#${string}`,
+): string
 export function getDocsLink(type: 'k8s', path?: string): string
 export function getDocsLink(type: DocsType, path?: string, options?: { talosVersion?: string }) {
+  if (type === 'platform') return path ? `/docs/${path}` : '/docs'
+
   const parts = [getDocsBasePath(type)]
 
   if (type === 'talos') {
@@ -234,14 +241,12 @@ export function getDocsLink(type: DocsType, path?: string, options?: { talosVers
   return parts.join('/')
 }
 
-function getDocsBasePath(type: DocsType) {
+function getDocsBasePath(type: Exclude<DocsType, 'platform'>) {
   const docsDomain = 'docs.siderolabs.com'
 
   switch (type) {
     case 'talos':
       return `https://${docsDomain}/talos`
-    case 'omni':
-      return `https://${docsDomain}/omni`
     case 'k8s':
       return `https://${docsDomain}/kubernetes-guides`
   }

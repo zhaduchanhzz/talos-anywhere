@@ -340,6 +340,7 @@ const visibleRows = computed(() =>
       v-model:open="confirmation.open"
       :title="`${virtualMachineActionItems[confirmation.action].label} virtual machine`"
       :action-label="virtualMachineActionItems[confirmation.action].label"
+      :destructive="virtualMachineActionItems[confirmation.action].danger"
       :loading="requesting"
       @confirm="confirmAction"
     >

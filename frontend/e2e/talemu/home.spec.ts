@@ -14,7 +14,7 @@ test.describe.configure({ mode: 'parallel' })
 test('Has expected title', async ({ page }) => {
   await page.goto('/')
 
-  await expect(page).toHaveTitle('Home · default · Omni')
+  await expect(page).toHaveTitle('Home · default · Talos Anywhere')
 })
 
 test('Download machine join config', async ({ page }, testInfo) => {
@@ -143,10 +143,10 @@ test('Download talosctl', async ({ page }, testInfo) => {
   expect(size).toBeGreaterThan(5 * 1024 * 1024)
 })
 
-test('Download omnictl', async ({ page }, testInfo) => {
+test('Download tlsctl', async ({ page }, testInfo) => {
   await page.goto('/')
 
-  await page.getByRole('button', { name: 'Download omnictl' }).click()
+  await page.getByRole('button', { name: 'Download tlsctl' }).click()
 
   const [download] = await Promise.all([
     page.waitForEvent('download'),
@@ -211,6 +211,6 @@ test('Opens documentation', async ({ page }) => {
     page.getByRole('link', { name: 'Documentation' }).click(),
   ])
 
-  await expect(docsPage).toHaveURL(/^https:\/\/docs.siderolabs.com/)
-  await expect(docsPage.getByRole('heading', { name: 'Omni Documentation' })).toBeVisible()
+  await expect(docsPage).toHaveURL(/\/docs$/)
+  await expect(docsPage.getByRole('heading', { name: 'Documentation', exact: true })).toBeVisible()
 })

@@ -11,7 +11,8 @@ type Account struct {
 	Id *string `json:"id" yaml:"id"`
 
 	// MaxRegisteredMachines is the maximum number of registered machines allowed. 0
-	// means unlimited.
+	// means unlimited. Applies until the limits are changed at runtime through the
+	// AccountLimits resource.
 	MaxRegisteredMachines *uint32 `json:"maxRegisteredMachines,omitempty,omitzero" yaml:"maxRegisteredMachines,omitempty"`
 
 	// Name is the human-readable name of the account.
@@ -29,11 +30,11 @@ type Auth struct {
 	Auth0 Auth0 `json:"auth0" yaml:"auth0"`
 
 	// InitialServiceAccount contains configuration for the initial service account
-	// created when Omni is run for the first time.
+	// created when Talos Anywhere is run for the first time.
 	InitialServiceAccount InitialServiceAccount `json:"initialServiceAccount" yaml:"initialServiceAccount"`
 
-	// InitialUsers is a list of emails which should be created as admins when Omni is
-	// run for the first time.
+	// InitialUsers is a list of emails which should be created as admins when Talos
+	// Anywhere is run for the first time.
 	InitialUsers []string `json:"initialUsers,omitempty,omitzero" yaml:"initialUsers,omitempty"`
 
 	// KeyPruner contains configuration for the public keys pruner (cleanup of
@@ -46,24 +47,25 @@ type Auth struct {
 	// Oidc contains OIDC authentication provider configuration.
 	Oidc OIDC `json:"oidc" yaml:"oidc"`
 
-	// RecoveryAdmin is the email of a user raised to the Admin role on every Omni
-	// start. The user must already exist. Once configured, identity label rules never
-	// lower its role, for both SAML and OIDC logins. Intended as a break-glass path
-	// when a misconfigured rule removes admin access from everyone.
+	// RecoveryAdmin is the email of a user raised to the Admin role on every Talos
+	// Anywhere start. The user must already exist. Once configured, identity label
+	// rules never lower its role, for both SAML and OIDC logins. Intended as a
+	// break-glass path when a misconfigured rule removes admin access from everyone.
 	RecoveryAdmin *string `json:"recoveryAdmin,omitempty,omitzero" yaml:"recoveryAdmin,omitempty"`
 
 	// RequireReauthForNewKeys makes every new public key (for the UI, the CLI or the
 	// workload proxy) require a fresh login at the identity provider. When it is off,
 	// the identity provider may reuse its existing session, so its own session policy
-	// applies. After an Omni logout, the next login from the same browser asks the
-	// identity provider for a fresh login, so that switching users keeps working.
+	// applies. After a Talos Anywhere logout, the next login from the same browser
+	// asks the identity provider for a fresh login, so that switching users keeps
+	// working.
 	RequireReauthForNewKeys *bool `json:"requireReauthForNewKeys,omitempty,omitzero" yaml:"requireReauthForNewKeys,omitempty"`
 
 	// Saml contains SAML authentication provider configuration.
 	Saml SAML `json:"saml" yaml:"saml"`
 
-	// Suspended is whether the Omni account is suspended. If true, Omni will run on
-	// read-only mode with a warning banner displayed in the UI.
+	// Suspended is whether the Talos Anywhere account is suspended. If true, Talos
+	// Anywhere will run on read-only mode with a warning banner displayed in the UI.
 	Suspended *bool `json:"suspended,omitempty,omitzero" yaml:"suspended,omitempty"`
 
 	// Webauthn contains WebAuthn authentication configuration. It is NOT SUPPORTED as
@@ -90,10 +92,12 @@ type Auth0 struct {
 
 type AuthLimits struct {
 	// MaxServiceAccounts is the maximum number of service accounts allowed. 0 means
-	// unlimited.
+	// unlimited. Applies until the limits are changed at runtime through the
+	// AccountLimits resource.
 	MaxServiceAccounts *uint32 `json:"maxServiceAccounts,omitempty,omitzero" yaml:"maxServiceAccounts,omitempty"`
 
-	// MaxUsers is the maximum number of users allowed. 0 means unlimited.
+	// MaxUsers is the maximum number of users allowed. 0 means unlimited. Applies
+	// until the limits are changed at runtime through the AccountLimits resource.
 	MaxUsers *uint32 `json:"maxUsers,omitempty,omitzero" yaml:"maxUsers,omitempty"`
 }
 
@@ -228,7 +232,7 @@ type EtcdParams struct {
 
 	// EmbeddedCertFile is the path to the TLS certificate file for the embedded etcd
 	// server. When it is not set, the embedded etcd server does not listen on any
-	// address, Omni connects to it in-memory.
+	// address, Talos Anywhere connects to it in-memory.
 	EmbeddedCertFile *string `json:"embeddedCertFile,omitempty,omitzero" yaml:"embeddedCertFile,omitempty"`
 
 	// EmbeddedDBPath is the path where the embedded etcd database files are stored.
@@ -258,7 +262,7 @@ type EtcdParams struct {
 	PublicKeyFiles []string `json:"publicKeyFiles,omitempty,omitzero" yaml:"publicKeyFiles,omitempty" merge:"replace"`
 
 	// RunElections controls whether the embedded etcd server should run leader
-	// elections. Should be false for single-node Omni installations.
+	// elections. Should be false for single-node Talos Anywhere installations.
 	RunElections *bool `json:"runElections,omitempty,omitzero" yaml:"runElections,omitempty"`
 }
 
@@ -271,9 +275,9 @@ type EtcdWriteRateLimits struct {
 	InfraProvider EtcdClassWriteRateLimit `json:"infraProvider" yaml:"infraProvider"`
 
 	// Internal contains write-bytes throttle settings for operations performed by
-	// Omni's in-process controllers. Throttling internal callers naturally caps
-	// controller-driven write storms at the configured budget — see CLAUDE.md for the
-	// design rationale.
+	// Talos Anywhere's in-process controllers. Throttling internal callers naturally
+	// caps controller-driven write storms at the configured budget — see CLAUDE.md
+	// for the design rationale.
 	Internal EtcdClassWriteRateLimit `json:"internal" yaml:"internal"`
 
 	// MaxWait is the maximum time a single mutation will block waiting for tokens
@@ -291,13 +295,13 @@ type EtcdWriteRateLimits struct {
 
 type EulaAccept struct {
 	// Email is the email address of the person accepting the End User License
-	// Agreement (https://siderolabs.com/eula/) on behalf of this Omni instance. Omni
-	// does not start until the agreement is accepted.
+	// Agreement (https://siderolabs.com/eula/) on behalf of this Talos Anywhere
+	// instance. Talos Anywhere does not start until the agreement is accepted.
 	Email *string `json:"email,omitempty,omitzero" yaml:"email,omitempty"`
 
 	// Name is the full name of the person accepting the End User License Agreement
-	// (https://siderolabs.com/eula/) on behalf of this Omni instance. Omni does not
-	// start until the agreement is accepted.
+	// (https://siderolabs.com/eula/) on behalf of this Talos Anywhere instance. Talos
+	// Anywhere does not start until the agreement is accepted.
 	Name *string `json:"name,omitempty,omitzero" yaml:"name,omitempty"`
 }
 
@@ -310,12 +314,12 @@ type Factories struct {
 }
 
 type Factory struct {
-	// MachineTokenTTL is the lifetime of the tokens Omni creates for the machines to
-	// pull images from the Image Factory Enterprise service. When it is not set, the
-	// factory records the token, gives it the default lifetime and counts it against
-	// the token limit of the organization. When it is set, the token is short-lived
-	// and the factory does not record it. This is meant for test setups where Omni
-	// instances come and go.
+	// MachineTokenTTL is the lifetime of the tokens Talos Anywhere creates for the
+	// machines to pull images from the Image Factory Enterprise service. When it is
+	// not set, the factory records the token, gives it the default lifetime and
+	// counts it against the token limit of the organization. When it is set, the
+	// token is short-lived and the factory does not record it. This is meant for test
+	// setups where Talos Anywhere instances come and go.
 	MachineTokenTTL *time.Duration `json:"machineTokenTTL,omitempty,omitzero" yaml:"machineTokenTTL,omitempty"`
 
 	// Password is the password used to authenticate against the Image Factory
@@ -349,11 +353,11 @@ type Features struct {
 
 	// EnableBreakGlassConfigs controls whether break-glass machine configurations are
 	// enabled. Break-glass configs allow direct access to the machines without going
-	// through Omni. Recommended to be disabled.
+	// through Talos Anywhere. Recommended to be disabled.
 	EnableBreakGlassConfigs *bool `json:"enableBreakGlassConfigs,omitempty,omitzero" yaml:"enableBreakGlassConfigs,omitempty"`
 
 	// EnableClusterImport controls whether the cluster import feature is enabled.
-	// When enabled, users can import existing Talos clusters into Omni.
+	// When enabled, users can import existing Talos clusters into Talos Anywhere.
 	EnableClusterImport *bool `json:"enableClusterImport,omitempty,omitzero" yaml:"enableClusterImport,omitempty"`
 
 	// EnableConfigDataCompression controls whether machine configuration data stored
@@ -373,7 +377,7 @@ type Features struct {
 
 type InitialServiceAccount struct {
 	// Enabled controls whether the initial service account is created. This happens
-	// only on the first start of Omni.
+	// only on the first start of Talos Anywhere.
 	Enabled *bool `json:"enabled,omitempty,omitzero" yaml:"enabled,omitempty"`
 
 	// KeyPath is the path where the initial service account key is stored.
@@ -466,13 +470,13 @@ type Logs struct {
 	// Audit contains audit logs configuration.
 	Audit LogsAudit `json:"audit" yaml:"audit"`
 
-	// Format is the log format for the Omni application logger. text uses a
+	// Format is the log format for the Talos Anywhere application logger. text uses a
 	// human-readable colored format (development), json uses structured JSON output
 	// (production). Defaults to text for debug builds, json otherwise.
 	Format *LogsFormat `json:"format,omitempty,omitzero" yaml:"format,omitempty"`
 
-	// Level is the log level for the Omni application logger. Defaults to info, debug
-	// for debug builds.
+	// Level is the log level for the Talos Anywhere application logger. Defaults to
+	// info, debug for debug builds.
 	Level *LogsLevel `json:"level,omitempty,omitzero" yaml:"level,omitempty"`
 
 	// Machine contains machine logs configuration.
@@ -626,7 +630,7 @@ type OfficeHours struct {
 	Summary *string `json:"summary,omitempty,omitzero" yaml:"summary,omitempty"`
 }
 
-// Params is the Omni configuration root object.
+// Params is the Talos Anywhere configuration root object.
 type Params struct {
 	// Account contains account-related configuration.
 	Account Account `json:"account" yaml:"account"`
@@ -637,16 +641,18 @@ type Params struct {
 	// Debug contains debug-related configuration.
 	Debug Debug `json:"debug" yaml:"debug"`
 
-	// EtcdBackup contains etcd backup configuration for the clusters on Omni.
+	// EtcdBackup contains etcd backup configuration for the clusters on Talos
+	// Anywhere.
 	EtcdBackup EtcdBackup `json:"etcdBackup" yaml:"etcdBackup"`
 
 	// EulaAccept is used to accept the End User License Agreement
-	// (https://siderolabs.com/eula/) on behalf of this Omni instance. Omni does not
-	// start until the agreement is accepted. Once accepted, it stays accepted, so
-	// these values are only needed on the first start.
+	// (https://siderolabs.com/eula/) on behalf of this Talos Anywhere instance. Talos
+	// Anywhere does not start until the agreement is accepted. Once accepted, it
+	// stays accepted, so these values are only needed on the first start.
 	EulaAccept EulaAccept `json:"eulaAccept" yaml:"eulaAccept"`
 
-	// Features contains feature flags to enable/disable various Omni features.
+	// Features contains feature flags to enable/disable various Talos Anywhere
+	// features.
 	Features Features `json:"features" yaml:"features"`
 
 	// Logs contains logging-related configuration.
@@ -655,7 +661,7 @@ type Params struct {
 	// Registries contains container image registries configuration.
 	Registries Registries `json:"registries" yaml:"registries"`
 
-	// Services contains configuration for various services run by Omni.
+	// Services contains configuration for various services run by Talos Anywhere.
 	Services Services `json:"services" yaml:"services"`
 
 	// Storage contains persistent storage related configuration.
@@ -665,17 +671,18 @@ type Params struct {
 	Support Support `json:"support" yaml:"support"`
 
 	// TrustedRootsFile is the path of a PEM file with the certificates of the
-	// organization's own root and intermediate CAs. Omni adds them to the
-	// configuration of every machine, so that machines trust Omni, the Image Factory
-	// and other services serving certificates signed by these CAs. Boot media for
-	// Talos 1.12 and later carry them from the first boot. Boot media for older Talos
-	// versions cannot carry them, so machines booting from such media cannot connect
-	// to Omni while its machine API serves a certificate signed by these CAs. Put
-	// only the organization's CAs in the file, not a system CA bundle: Omni copies
-	// the whole file into every machine configuration. This setting does not make
-	// Omni itself trust these CAs. Add them to the trust store of the Omni container
-	// too, e.g., by mounting the file as a single file into /etc/ssl/certs/, which
-	// adds them to the public CAs instead of replacing them.
+	// organization's own root and intermediate CAs. Talos Anywhere adds them to the
+	// configuration of every machine, so that machines trust Talos Anywhere, the
+	// Image Factory and other services serving certificates signed by these CAs. Boot
+	// media for Talos 1.12 and later carry them from the first boot. Boot media for
+	// older Talos versions cannot carry them, so machines booting from such media
+	// cannot connect to Talos Anywhere while its machine API serves a certificate
+	// signed by these CAs. Put only the organization's CAs in the file, not a system
+	// CA bundle: Talos Anywhere copies the whole file into every machine
+	// configuration. This setting does not make Talos Anywhere itself trust these
+	// CAs. Add them to the trust store of the Talos Anywhere container too, e.g., by
+	// mounting the file as a single file into /etc/ssl/certs/, which adds them to the
+	// public CAs instead of replacing them.
 	TrustedRootsFile *string `json:"trustedRootsFile,omitempty,omitzero" yaml:"trustedRootsFile,omitempty"`
 }
 
@@ -709,7 +716,7 @@ type Registries struct {
 
 	// Talos is the Talos installer registry configuration.
 	//
-	// Deprecated: unused, Omni always installs from an image factory.
+	// Deprecated: unused, Talos Anywhere always installs from an image factory.
 	Talos *string `json:"talos" yaml:"talos"`
 }
 
@@ -724,20 +731,21 @@ type ResourceLoggerConfig struct {
 type SAML struct {
 	// AllowIDPInitiated accepts assertions the IdP sends without a matching
 	// AuthnRequest, as in logins started from an IdP app launcher. Turning it off
-	// makes Omni reject any response that does not answer a request it sent.
+	// makes Talos Anywhere reject any response that does not answer a request it
+	// sent.
 	AllowIdpInitiated *bool `json:"allowIdpInitiated,omitempty,omitzero" yaml:"allowIdpInitiated,omitempty"`
 
 	// AttributeRules defines additional identity, fullname, firstname and lastname
 	// mappings.
 	AttributeRules SAMLAttributeRules `json:"attributeRules" yaml:"attributeRules"`
 
-	// CertFile is the path to the PEM certificate Omni uses to sign SAML requests.
-	// When it is set together with the key (.keyFile), Omni signs both the
-	// AuthnRequest and the LogoutRequest, and advertises the certificate in its
-	// metadata at /saml/metadata. The certificate has to be registered at the IdP
+	// CertFile is the path to the PEM certificate Talos Anywhere uses to sign SAML
+	// requests. When it is set together with the key (.keyFile), Talos Anywhere signs
+	// both the AuthnRequest and the LogoutRequest, and advertises the certificate in
+	// its metadata at /saml/metadata. The certificate has to be registered at the IdP
 	// before it is set, otherwise the IdP rejects the login. Some IdPs start
-	// encrypting assertions once the metadata carries the certificate. Omni decrypts
-	// them with the key.
+	// encrypting assertions once the metadata carries the certificate. Talos Anywhere
+	// decrypts them with the key.
 	CertFile *string `json:"certFile,omitempty,omitzero" yaml:"certFile,omitempty"`
 
 	// Enabled controls whether the SAML authentication provider is enabled.
@@ -747,8 +755,8 @@ type SAML struct {
 	// (.certFile). Only RSA keys are supported.
 	KeyFile *string `json:"keyFile,omitempty,omitzero" yaml:"keyFile,omitempty"`
 
-	// LabelRules defines mapping of SAML assertion attributes into Omni identity
-	// labels.
+	// LabelRules defines mapping of SAML assertion attributes into Talos Anywhere
+	// identity labels.
 	LabelRules SAMLLabelRules `json:"labelRules" yaml:"labelRules"`
 
 	// Metadata is the SAML provider metadata URL. Mutually exclusive with URL (.url).
@@ -765,8 +773,8 @@ type SAML struct {
 // mappings.
 type SAMLAttributeRules map[string]string
 
-// LabelRules defines mapping of SAML assertion attributes into Omni identity
-// labels.
+// LabelRules defines mapping of SAML assertion attributes into Talos Anywhere
+// identity labels.
 type SAMLLabelRules map[string]string
 
 type SQLite struct {
@@ -833,8 +841,8 @@ type Services struct {
 	DevServerProxy DevServerProxyService `json:"devServerProxy" yaml:"devServerProxy"`
 
 	// EmbeddedDiscoveryService contains embedded discovery service configuration.
-	// Omni can run an embedded discovery service to allow nodes to discover each
-	// other, instead of them resorting to discovery.talos.dev.
+	// Talos Anywhere can run an embedded discovery service to allow nodes to discover
+	// each other, instead of them resorting to discovery.talos.dev.
 	EmbeddedDiscoveryService EmbeddedDiscoveryService `json:"embeddedDiscoveryService" yaml:"embeddedDiscoveryService"`
 
 	// KubernetesProxy contains Kubernetes proxy service configuration. It is the
@@ -859,11 +867,12 @@ type Services struct {
 	Metrics Service `json:"metrics" yaml:"metrics"`
 
 	// Siderolink contains SideroLink service configuration. It is the service
-	// responsible for node<>Omni connectivity via WireGuard.
+	// responsible for node<>Talos Anywhere connectivity via WireGuard.
 	Siderolink SiderolinkService `json:"siderolink" yaml:"siderolink"`
 
 	// WorkloadProxy contains workload proxy service configuration. It is responsible
-	// for exposing workloads run on the clusters via Omni to the outside world.
+	// for exposing workloads run on the clusters via Talos Anywhere to the outside
+	// world.
 	WorkloadProxy WorkloadProxy `json:"workloadProxy" yaml:"workloadProxy"`
 }
 
@@ -886,16 +895,16 @@ type SiderolinkService struct {
 	DisableLastEndpoint *bool `json:"disableLastEndpoint,omitempty,omitzero" yaml:"disableLastEndpoint,omitempty"`
 
 	// DisconnectTalosBelow confirms that the machines running Talos versions below
-	// this version can be disconnected from Omni. The value must be in the
+	// this version can be disconnected from Talos Anywhere. The value must be in the
 	// major.minor.0 format (e.g., 1.6.0) and cannot be higher than the Talos version
-	// floor (currently 1.6.0). When it is set, Omni disconnects the machines running
-	// Talos versions below the floor. When a future Omni release raises the floor,
-	// Omni will refuse to start if there are machines running Talos versions between
-	// this value and the new floor.
+	// floor (currently 1.6.0). When it is set, Talos Anywhere disconnects the
+	// machines running Talos versions below the floor. When a future Talos Anywhere
+	// release raises the floor, Talos Anywhere will refuse to start if there are
+	// machines running Talos versions between this value and the new floor.
 	DisconnectTalosBelow *string `json:"disconnectTalosBelow,omitempty,omitzero" yaml:"disconnectTalosBelow,omitempty"`
 
 	// EventSinkPort is the port to be used by the nodes to publish their events over
-	// SideroLink to Omni.
+	// SideroLink to Talos Anywhere.
 	EventSinkPort *int `json:"eventSinkPort,omitempty,omitzero" yaml:"eventSinkPort,omitempty"`
 
 	// JoinTokensMode configures how machine join tokens are generated and used. Set
@@ -903,7 +912,7 @@ type SiderolinkService struct {
 	JoinTokensMode *SiderolinkServiceJoinTokensMode `json:"joinTokensMode,omitempty,omitzero" yaml:"joinTokensMode,omitempty"`
 
 	// LogServerPort is the port to be used by the nodes to send their logs over
-	// SideroLink to Omni.
+	// SideroLink to Talos Anywhere.
 	LogServerPort *int `json:"logServerPort,omitempty,omitzero" yaml:"logServerPort,omitempty"`
 
 	// UseGRPCTunnel controls whether the SideroLink service should tunnel WireGuard
@@ -975,8 +984,8 @@ const StorageDefaultKindBoltdb StorageDefaultKind = "boltdb"
 const StorageDefaultKindEtcd StorageDefaultKind = "etcd"
 
 type Support struct {
-	// OfficeHours contains the configuration for the monthly office hours shown in
-	// the help modal.
+	// OfficeHours contains the configuration for the monthly office hours. The API
+	// returns them, the UI does not show them.
 	OfficeHours OfficeHours `json:"officeHours" yaml:"officeHours"`
 
 	// SupportEligibleProducts is the list of Stripe product name substrings that
@@ -1023,20 +1032,20 @@ type WorkloadProxy struct {
 	StopLBsAfter *time.Duration `json:"stopLBsAfter,omitempty,omitzero" yaml:"stopLBsAfter,omitempty"`
 
 	// Subdomain is the subdomain used by the workload proxy service to expose
-	// workloads. By default, it lives at the same level as Omni (e.g.,
-	// "omni-apps.example.com" for Omni at "omni.example.com"). When useOmniSubdomain
-	// is true, it is placed under Omni's domain instead (e.g.,
-	// "proxy.omni.example.com"). When useOmniSubdomain is true and subdomain is
-	// empty, services are exposed directly as subdomains of Omni (e.g.,
+	// workloads. By default, it lives at the same level as Talos Anywhere (e.g.,
+	// "omni-apps.example.com" for Talos Anywhere at "omni.example.com"). When
+	// useOmniSubdomain is true, it is placed under Talos Anywhere's domain instead
+	// (e.g., "proxy.omni.example.com"). When useOmniSubdomain is true and subdomain
+	// is empty, services are exposed directly as subdomains of Talos Anywhere (e.g.,
 	// "grafana.omni.example.com").
 	Subdomain *string `json:"subdomain,omitempty,omitzero" yaml:"subdomain,omitempty"`
 
 	// UseOmniSubdomain controls whether the workload proxy subdomain is placed under
-	// Omni's own domain (as a subdomain) rather than as a sibling. When true, the
-	// proxy domain becomes '<subdomain>.<omni-domain>' instead of
+	// Talos Anywhere's own domain (as a subdomain) rather than as a sibling. When
+	// true, the proxy domain becomes '<subdomain>.<omni-domain>' instead of
 	// '<subdomain>.<parent-of-omni-domain>'. This also simplifies exposed service
 	// URLs to '<alias>.<proxy-domain>' (without the instance name) and allows dashes
 	// in service aliases. When true and subdomain is empty, services are exposed
-	// directly as subdomains of Omni (e.g., '<alias>.<omni-domain>').
+	// directly as subdomains of Talos Anywhere (e.g., '<alias>.<omni-domain>').
 	UseOmniSubdomain *bool `json:"useOmniSubdomain,omitempty,omitzero" yaml:"useOmniSubdomain,omitempty"`
 }

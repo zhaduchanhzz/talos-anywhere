@@ -207,7 +207,7 @@ const {
         icon-position="left"
         @click="downloadOmnictlModalOpen = true"
       >
-        Download omnictl
+        Download tlsctl
       </TButton>
     </section>
 

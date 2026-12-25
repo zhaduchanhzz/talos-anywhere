@@ -8,6 +8,7 @@ included in the LICENSE file.
 import TButton from '@/components/Button/TButton.vue'
 import type { IconType } from '@/components/Icon/TIcon.vue'
 import TIcon from '@/components/Icon/TIcon.vue'
+import { t } from '@/i18n'
 
 export type AlertType = 'error' | 'info' | 'success' | 'warn'
 
@@ -67,7 +68,7 @@ const icons: Record<AlertType, IconType> = {
             'text-status-warning-text': type === 'warn',
           }"
         >
-          {{ title }}
+          {{ t(title) }}
         </h3>
         <div
           v-if="$slots.default"
@@ -81,7 +82,7 @@ const icons: Record<AlertType, IconType> = {
 
       <div v-if="dismiss" class="flex flex-1 justify-end pr-tight">
         <TButton size="sm" class="notification-right-button" @click="dismiss?.action">
-          {{ dismiss.name }}
+          {{ t(dismiss.name) }}
         </TButton>
       </div>
     </div>

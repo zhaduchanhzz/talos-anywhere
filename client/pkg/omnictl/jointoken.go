@@ -212,7 +212,7 @@ var (
 	joinTokenMachineConfigCmd = &cobra.Command{
 		Use:     "machine-config <id>",
 		Aliases: []string{"mc"},
-		Short:   "Get partial machine config to make a machine join Omni",
+		Short:   "Get partial machine config to make a machine join Talos Anywhere",
 		Args:    cobra.NoArgs,
 		RunE: func(_ *cobra.Command, args []string) error {
 			return access.WithClient(func(ctx context.Context, client *client.Client, _ access.ServerInfo) error {
@@ -245,7 +245,7 @@ var (
 	joinTokenKernelArgsCmd = &cobra.Command{
 		Use:     "kernel-args",
 		Aliases: []string{"ka"},
-		Short:   "Get Talos kernel args to make a machine join Omni",
+		Short:   "Get Talos kernel args to make a machine join Talos Anywhere",
 		Args:    cobra.NoArgs,
 		RunE: func(*cobra.Command, []string) error {
 			return access.WithClient(func(ctx context.Context, client *client.Client, _ access.ServerInfo) error {
@@ -326,7 +326,7 @@ var (
 	joinTokenOmniEndpointCmd = &cobra.Command{
 		Use:     "omni-endpoint",
 		Aliases: []string{"oe"},
-		Short:   "Get the Omni endpoint URL with the join token",
+		Short:   "Get the Talos Anywhere endpoint URL with the join token",
 		Args:    cobra.NoArgs,
 		RunE: func(*cobra.Command, []string) error {
 			return access.WithClient(func(ctx context.Context, client *client.Client, _ access.ServerInfo) error {

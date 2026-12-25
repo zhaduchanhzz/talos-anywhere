@@ -21,7 +21,7 @@ describe('useTitle', () => {
     const unmount = mountTitle(undefined)
     await nextTick()
 
-    expect(document.title).toBe('Omni')
+    expect(document.title).toBe('Talos Anywhere')
 
     unmount()
   })
@@ -31,7 +31,7 @@ describe('useTitle', () => {
     const unmountChild = mountTitle('Nodes')
     await nextTick()
 
-    expect(document.title).toBe('Nodes · talos-default · Clusters · Omni')
+    expect(document.title).toBe('Nodes · talos-default · Clusters · Talos Anywhere')
 
     unmountChild()
     unmountParent()
@@ -42,12 +42,12 @@ describe('useTitle', () => {
     const unmount = mountTitle(() => ['Machines', machine.value])
     await nextTick()
 
-    expect(document.title).toBe('Machines · Omni')
+    expect(document.title).toBe('Machines · Talos Anywhere')
 
     machine.value = 'my-machine'
     await nextTick()
 
-    expect(document.title).toBe('my-machine · Machines · Omni')
+    expect(document.title).toBe('my-machine · Machines · Talos Anywhere')
 
     unmount()
   })
@@ -60,12 +60,12 @@ describe('useTitle', () => {
     unmountChild()
     await nextTick()
 
-    expect(document.title).toBe('Clusters · Omni')
+    expect(document.title).toBe('Clusters · Talos Anywhere')
 
     unmountParent()
     await nextTick()
 
-    expect(document.title).toBe('Omni')
+    expect(document.title).toBe('Talos Anywhere')
   })
 
   test('keeps the entering page title when the leaving page unmounts late', async () => {
@@ -78,7 +78,7 @@ describe('useTitle', () => {
     unmountLeaving()
     await nextTick()
 
-    expect(document.title).toBe('Pods · Omni')
+    expect(document.title).toBe('Pods · Talos Anywhere')
 
     unmountEntering()
   })

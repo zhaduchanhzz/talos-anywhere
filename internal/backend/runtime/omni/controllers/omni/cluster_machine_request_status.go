@@ -86,7 +86,7 @@ func NewClusterMachineRequestStatusController() *ClusterMachineRequestStatusCont
 					case specs.MachineRequestStatusSpec_PROVISIONED:
 						clusterMachineRequestStatus.TypedSpec().Value.Stage = specs.ClusterMachineRequestStatusSpec_PROVISIONED
 
-						clusterMachineRequestStatus.TypedSpec().Value.Status = "Waiting for the machine to join Omni"
+						clusterMachineRequestStatus.TypedSpec().Value.Status = "Waiting for the machine to join Talos Anywhere"
 					case specs.MachineRequestStatusSpec_FAILED:
 						clusterMachineRequestStatus.TypedSpec().Value.Stage = specs.ClusterMachineRequestStatusSpec_FAILED
 

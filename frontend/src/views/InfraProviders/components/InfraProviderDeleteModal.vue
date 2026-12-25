@@ -56,6 +56,7 @@ async function deleteProvider() {
     v-model:open="open"
     title="Delete Infra Provider"
     action-label="Delete"
+    destructive
     :loading="isDeleting"
     @confirm="deleteProvider"
   >
@@ -65,8 +66,8 @@ async function deleteProvider() {
       <p class="text-xs">Please confirm the action.</p>
 
       <div class="text-xs text-status-warning-text">
-        The infra provider service will no longer be able to connect to Omni. And its service
-        account key will be removed.
+        The infra provider service will no longer be able to connect to Talos Anywhere. And its
+        service account key will be removed.
       </div>
     </div>
   </ConfirmModal>

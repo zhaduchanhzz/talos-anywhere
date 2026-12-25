@@ -5,79 +5,111 @@ Use of this software is governed by the Business Source License
 included in the LICENSE file.
 -->
 <template>
-  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 26 26">
-    <path fill="url(#a)" d="M12.05 0q-.57 0-1.14.05V25.9a13 13 0 0 0 2.28 0V.05Q12.64 0 12.05 0" />
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="172 172 680 680">
+    <rect width="680" height="680" x="172" y="172" fill="#04102b" rx="136" />
+    <path fill="url(#ta-tl)" d="M512 252 287 383l49 28 176-102z" />
+    <path fill="url(#ta-tr)" d="m512 252 225 131-49 28-176-102z" />
+    <path fill="url(#ta-side)" d="m287 383 49 28v202l-49 27zM737 383l-49 28v202l49 27z" />
+    <path fill="#2563e0" d="m287 640 49-27 176 101v58z" />
+    <path fill="#0a8cf2" d="m737 640-49-27-176 101v58z" />
     <path
-      fill="url(#b)"
-      d="M18.89 1.92q-1-.6-2.06-1.02l-.4 1.13c-1.5 4.4-2.26 8.08-2.26 10.95 0 3.86 1.41 8.62 2.65 12.07q1.08-.42 2.07-1.02c-1.16-3.27-2.44-7.62-2.44-11.05s1.28-7.79 2.44-11.06"
+      stroke="#4fe3f5"
+      stroke-width="6"
+      d="m512 252 225 131v257L512 772 287 640V383zM512 309l176 102v202L512 714 336 613V411z"
+    />
+    <path fill="url(#ta-bar)" d="M403 395h154l-45 46H408l-51-19z" />
+    <path fill="#fff" d="M557 395h65l45 27-51 19H512z" />
+    <path fill="#27b4f0" d="m357 422 51 19-12 46z" />
+    <path fill="#1c6be0" d="M408 441h104l-46 46h-70z" />
+    <path fill="#0c9fea" d="M512 441h104l12 46h-70z" />
+    <path fill="#35d6f2" d="m616 441 51-19-39 65z" />
+    <path fill="url(#ta-stem)" d="m512 441-46 46v163l46 46z" />
+    <path fill="url(#ta-stem-dark)" d="m512 441 46 46v163l-46 46z" />
+    <path
+      fill="url(#ta-ring)"
+      stroke="#04102b"
+      stroke-width="24"
+      paint-order="stroke"
+      d="M660 319c80-19 160-19 160 43 0 78-120 198-260 268-120 65-220 87-275 87-60 0-81-27-81-57 0-40 31-85 66-115-30 40-45 75-38 100 8 23 38 31 78 29 90-6 190-49 280-109 100-65 186-155 186-209 0-31-46-44-116-37"
     />
     <path
-      fill="url(#c)"
-      d="M9.93 12.98C9.93 9.1 8.53 4.35 7.28.9q-1.07.42-2.06 1.02C6.38 5.2 7.65 9.54 7.65 12.98c0 3.43-1.27 7.78-2.43 11.05q.98.6 2.06 1.02l.39-1.13c1.5-4.4 2.26-8.08 2.26-10.94"
-    />
-    <path
-      fill="url(#d)"
-      d="M23.34 17.37c-3.27-2.48-3.62-3.9-3.62-4.4 0-1.34 2.07-3.3 4.39-4.96A13 13 0 0 0 23.04 6q-.53.36-1.08.79c-3.05 2.3-4.53 4.33-4.53 6.2 0 1.86 1.48 3.89 4.53 6.2q.55.41 1.08.78.63-.96 1.08-2.03z"
-    />
-    <path
-      fill="url(#e)"
-      d="M6.67 12.98c0-1.85-1.45-3.88-4.44-6.19q-.58-.45-1.14-.85-.62.97-1.07 2.02c2.3 1.67 4.37 3.66 4.37 5.02S2.3 16.32.02 17.99q.45 1.05 1.07 2.02.56-.4 1.14-.85c2.99-2.3 4.44-4.33 4.44-6.18"
+      fill="url(#ta-ring-dark)"
+      d="M806 330c9 8 14 18 14 32 0 78-120 198-260 268-120 65-220 87-275 87-60 0-81-27-81-57 8 30 41 34 96 33 100-5 190-43 275-93 125-70 231-180 231-270"
     />
     <defs>
-      <linearGradient
-        id="a"
-        x1="12.08"
-        x2="12.08"
-        y1="25.96"
-        y2="-.01"
-        gradientUnits="userSpaceOnUse"
-      >
-        <stop stop-color="#e5152c" />
-        <stop offset="1" stop-color="#ffb200" />
+      <linearGradient id="ta-tl" x1="512" x2="300" y1="252" y2="400" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#00ffd5" />
+        <stop offset="1" stop-color="#45d8e6" />
+      </linearGradient>
+      <linearGradient id="ta-tr" x1="530" x2="720" y1="280" y2="400" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#ffffff" />
+        <stop offset="1" stop-color="#5ce9f2" />
       </linearGradient>
       <linearGradient
-        id="b"
-        x1="12.08"
-        x2="12.08"
-        y1="25.96"
-        y2="-.01"
+        id="ta-side"
+        x1="512"
+        x2="512"
+        y1="383"
+        y2="640"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stop-color="#e5152c" />
-        <stop offset="1" stop-color="#ffb200" />
+        <stop stop-color="#36e6e2" />
+        <stop offset="1" stop-color="#0a8cf2" />
       </linearGradient>
       <linearGradient
-        id="c"
-        x1="12.08"
-        x2="12.08"
-        y1="25.96"
-        y2="-.01"
+        id="ta-bar"
+        x1="357"
+        x2="540"
+        y1="420"
+        y2="400"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stop-color="#e5152c" />
-        <stop offset="1" stop-color="#ffb200" />
+        <stop stop-color="#12c8ee" />
+        <stop offset="1" stop-color="#7df0f7" />
       </linearGradient>
       <linearGradient
-        id="d"
-        x1="12.08"
-        x2="12.08"
-        y1="25.96"
-        y2="-.01"
+        id="ta-stem"
+        x1="512"
+        x2="512"
+        y1="480"
+        y2="690"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stop-color="#e5152c" />
-        <stop offset="1" stop-color="#ffb200" />
+        <stop stop-color="#ffffff" />
+        <stop offset="1" stop-color="#35dcf5" />
       </linearGradient>
       <linearGradient
-        id="e"
-        x1="12.08"
-        x2="12.08"
-        y1="25.96"
-        y2="-.01"
+        id="ta-stem-dark"
+        x1="512"
+        x2="512"
+        y1="441"
+        y2="696"
         gradientUnits="userSpaceOnUse"
       >
-        <stop stop-color="#e5152c" />
-        <stop offset="1" stop-color="#ffb200" />
+        <stop stop-color="#1557d6" />
+        <stop offset="1" stop-color="#12b5ee" />
+      </linearGradient>
+      <linearGradient
+        id="ta-ring"
+        x1="800"
+        x2="220"
+        y1="320"
+        y2="700"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stop-color="#8dfcf5" />
+        <stop offset="1" stop-color="#28b8fa" />
+      </linearGradient>
+      <linearGradient
+        id="ta-ring-dark"
+        x1="800"
+        x2="220"
+        y1="340"
+        y2="700"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stop-color="#12cdf0" />
+        <stop offset="1" stop-color="#0a78f0" />
       </linearGradient>
     </defs>
   </svg>

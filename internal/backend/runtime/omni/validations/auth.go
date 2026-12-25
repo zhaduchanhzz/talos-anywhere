@@ -20,10 +20,12 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"github.com/siderolabs/omni/client/api/omni/specs"
 	"github.com/siderolabs/omni/client/pkg/access/role"
 	"github.com/siderolabs/omni/client/pkg/cosi/labels"
 	authres "github.com/siderolabs/omni/client/pkg/omni/resources/auth"
 	"github.com/siderolabs/omni/internal/backend/runtime/omni/validated"
+	"github.com/siderolabs/omni/internal/pkg/accountlimits"
 	"github.com/siderolabs/omni/internal/pkg/auth"
 	"github.com/siderolabs/omni/internal/pkg/auth/accesspolicy"
 	"github.com/siderolabs/omni/internal/pkg/authz"
@@ -202,13 +204,23 @@ func identityValidationOptions(samlConfig config.SAML) []validated.StateOption {
 	}
 }
 
-func accountLimitsValidationOptions(st state.State, limits config.AuthLimits) []validated.StateOption {
+func accountLimitsValidationOptions(st state.State, configLimits config.AuthLimits) []validated.StateOption {
+	defaults := &specs.AccountLimitsSpec{
+		MaxUsers:           configLimits.GetMaxUsers(),
+		MaxServiceAccounts: configLimits.GetMaxServiceAccounts(),
+	}
+
 	return []validated.StateOption{
 		validated.WithCreateValidations(validated.NewCreateValidationForType(func(ctx context.Context, res *authres.Identity, _ ...state.CreateOption) error {
+			limits, err := accountlimits.Get(ctx, st, defaults)
+			if err != nil {
+				return err
+			}
+
 			_, isServiceAccount := res.Metadata().Labels().Get(authres.LabelIdentityTypeServiceAccount)
 
 			if isServiceAccount {
-				maxServiceAccounts := limits.GetMaxServiceAccounts()
+				maxServiceAccounts := limits.MaxServiceAccounts
 				if maxServiceAccounts == 0 {
 					return nil
 				}
@@ -228,7 +240,7 @@ func accountLimitsValidationOptions(st state.State, limits config.AuthLimits) []
 				return nil
 			}
 
-			maxUsers := limits.GetMaxUsers()
+			maxUsers := limits.MaxUsers
 			if maxUsers == 0 {
 				return nil
 			}

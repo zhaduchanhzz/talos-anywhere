@@ -1,4 +1,4 @@
-# Omni frontend
+# Talos Anywhere frontend
 
 ## Recommended IDE Setup
 
@@ -16,7 +16,7 @@ npm install
 npm run serve
 ```
 
-Open the UI through Omni (`services.devServerProxy.proxyTo`, set up by `hack/compose`), not on the dev server's own port: Omni sets the CSP and other headers.
+Open the UI through Talos Anywhere (`services.devServerProxy.proxyTo`, set up by `hack/compose`), not on the dev server's own port: Talos Anywhere sets the CSP and other headers.
 
 #### Customizing the dev server
 
@@ -36,7 +36,7 @@ __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS="my.custom.omni"
 
 ### Run [Storybook](storybook.js.org/)
 
-The latest storybook from `main` will always be available at [https://main--68d664245076e2bb623d98f3.chromatic.com/](https://main--68d664245076e2bb623d98f3.chromatic.com/). To run storybook locally, you can use the command:
+To run storybook locally, you can use the command:
 
 > [!WARNING]
 > Vue dev tools are not compatible with storybook, so remember to disable them before trying to run storybook if you use them. See the relevant [issue](https://github.com/storybookjs/storybook/issues/32462).
@@ -45,7 +45,7 @@ The latest storybook from `main` will always be available at [https://main--68d6
 npm run storybook
 ```
 
-If you want to publish to storybook's chromatic service manually you may use do so with the following command but it requires the `CHROMATIC_PROJECT_TOKEN` environment variable to be set to our project's token.
+If you want to publish to storybook's chromatic service manually you may use do so with the following command but it requires the `CHROMATIC_PROJECT_TOKEN` environment variable to be set to your project's token.
 
 ```sh
 npm run chromatic
@@ -74,15 +74,15 @@ npm run test
 The E2E tests depend on environment variables to function. Create a `.env` file in the frontend root and add at least these three:
 
 ```sh
-AUTH_USERNAME=test-user@siderolabs.com
+AUTH_USERNAME=test-user@example.com
 AUTH_PASSWORD=123
 BASE_URL=https://my-instance.omni.localhost/
 ```
 
 - `AUTH_*` should be a username/password that already exists in your auth0 configuration
-- `BASE_URL` should point to the omni instance under test
+- `BASE_URL` should point to the Talos Anywhere instance under test
 
-Note that `omnictl` related tests may fail if the config downloaded from omni has a different user or URL than the ones configured your environment variables. Make sure these are correctly in sync with in your [docker-compose.override.yml](../hack/compose/docker-compose.override.yml).
+Note that `tlsctl` related tests may fail if the config downloaded from Talos Anywhere has a different user or URL than the ones configured your environment variables. Make sure these are correctly in sync with in your [docker-compose.override.yml](../hack/compose/docker-compose.override.yml).
 
 Tests can then be run with the `test:e2e` script.
 

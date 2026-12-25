@@ -171,7 +171,7 @@ func (context *Context[T]) EnsureInstallationMedia(ctx context.Context, logger *
 	// The resolver goes through Omni, which owns the schematic upload as well as naming and locating the
 	// medium. A provider given only a COSI state has no way to reach it and has to supply its own.
 	if context.installationMediaResolver == nil {
-		return imagefactory.InstallationMedia{}, errors.New("provision context has no installation media resolver, the infra provider needs an Omni API client")
+		return imagefactory.InstallationMedia{}, errors.New("provision context has no installation media resolver, the infra provider needs a Talos Anywhere API client")
 	}
 
 	return context.installationMediaResolver(ctx, context.GetTalosVersion(), schematic, spec)

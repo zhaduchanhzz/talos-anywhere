@@ -40,6 +40,7 @@ func deleteImpl(clusterName string) func(ctx context.Context, client *client.Cli
 func init() {
 	deleteCmd.PersistentFlags().BoolVarP(&deleteCmdFlags.options.Verbose, "verbose", "v", false, "verbose output (show diff for each resource)")
 	deleteCmd.PersistentFlags().BoolVarP(&deleteCmdFlags.options.DryRun, "dry-run", "d", false, "dry run")
-	deleteCmd.PersistentFlags().BoolVar(&deleteCmdFlags.options.DestroyMachines, "destroy-disconnected-machines", false, "removes all disconnected machines which are part of the cluster from Omni")
+	deleteCmd.PersistentFlags().BoolVar(&deleteCmdFlags.options.DestroyMachines, "destroy-disconnected-machines", false,
+		"removes all disconnected machines which are part of the cluster from Talos Anywhere")
 	clusterCmd.AddCommand(deleteCmd)
 }

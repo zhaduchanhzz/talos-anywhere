@@ -108,8 +108,8 @@ const kubectlLogs = (spec: KubernetesHealthCheckStatusSpec) =>
       content-class="flex max-w-3xl flex-col gap-compact overflow-hidden"
     >
       <template #description>
-        Output of the last failed run. Omni captures it before deleting the runner job, so it stays
-        available after the job's pod is gone.
+        Output of the last failed run. Talos Anywhere captures it before deleting the runner job, so
+        it stays available after the job's pod is gone.
       </template>
 
       <div v-if="openedCheck?.spec.state === State.RUNNING" class="flex flex-col gap-micro">

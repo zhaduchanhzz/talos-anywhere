@@ -1,29 +1,25 @@
-# Omni Helm Chart (v2)
+# Talos Anywhere Helm Chart (v2)
 
 {{ template "chart.versionBadge" . }}{{ template "chart.typeBadge" . }}{{ template "chart.appVersionBadge" . }}
 
-A Helm chart to deploy [Omni](https://omni.siderolabs.com) on a Kubernetes cluster.
+A Helm chart to deploy Talos Anywhere on a Kubernetes cluster.
 
 > [!WARNING]
 > **This chart is for new installations only.** Upgrading or migrating from the deprecated v1 chart is not supported.
-> All new Omni installations should use this chart. Only Omni **1.5.0** and above is supported.
+> All new Talos Anywhere installations should use this chart. Only Talos Anywhere **1.5.0** and above is supported.
 
 For all available configuration options, see the [`values.yaml`](values.yaml) file and the [Values](#values) section below.
-
-{{ template "chart.homepageLine" . }}
-
-{{ template "chart.maintainersSection" . }}
 
 ## Installation
 
 ### 1. Generate an etcd Encryption Key
 
-Omni requires a GPG private key to encrypt its database. If you don't have one, generate one with:
+Talos Anywhere requires a GPG private key to encrypt its database. If you don't have one, generate one with:
 
 ```bash
 export GNUPGHOME=$(mktemp -d)
-gpg --batch --passphrase '' --quick-gen-key "Omni" default default never
-gpg --batch --passphrase '' --armor --export-secret-keys "Omni" > omni.asc
+gpg --batch --passphrase '' --quick-gen-key "Talos Anywhere" default default never
+gpg --batch --passphrase '' --armor --export-secret-keys "Talos Anywhere" > omni.asc
 rm -rf "$GNUPGHOME"
 ```
 
@@ -33,17 +29,24 @@ Create a `values.yaml` file with your configuration. See the example below.
 
 ### 3. Install the Chart
 
-The chart version corresponds to the Omni release version, but with a major version of `2` instead of `1`.
-For example, Omni `v1.7.2` maps to chart version `2.7.2`.
+The default image, `ghcr.io/siderolabs/omni`, is the original Omni. To run Talos Anywhere, build the image with `make image-omni`, push it to your registry, and set it in `values.yaml`:
+
+```yaml
+image:
+  repository: registry.example.com/omni
+  tag: <your-tag>
+```
+
+Then install the chart from this repository:
 
 ```bash
-helm install omni oci://ghcr.io/siderolabs/charts/omni --version 2.7.2 -n omni --create-namespace -f values.yaml
+helm install omni ./deploy/helm/omni -n omni --create-namespace -f values.yaml
 ```
 
 To upgrade an existing installation:
 
 ```bash
-helm upgrade omni oci://ghcr.io/siderolabs/charts/omni --version 2.7.2 -n omni -f values.yaml
+helm upgrade omni ./deploy/helm/omni -n omni -f values.yaml
 ```
 
 ## Authentication
@@ -58,11 +61,11 @@ Additionally, at least one initial admin user must be specified in `config.auth.
 
 ## End User License Agreement
 
-Omni does not start until the [End User License Agreement](https://siderolabs.com/eula/) is accepted. Set `config.eulaAccept.name` and `config.eulaAccept.email` to accept it on behalf of your Omni instance. Once accepted, it stays accepted, so they are only required on the first start.
+Talos Anywhere does not start until the [End User License Agreement](https://siderolabs.com/eula/) is accepted. Set `config.eulaAccept.name` and `config.eulaAccept.email` to accept it on behalf of your Talos Anywhere instance. Once accepted, it stays accepted, so they are only required on the first start.
 
 ## Custom Certificate Authority (Optional)
 
-When Omni or the Image Factory serve certificates signed by your organization's CA, give Omni that CA with `config.trustedRootsFile`, so that it delivers it to the machines. Mount the file as a single file under `/etc/ssl/certs/`, so that Omni itself trusts it too, next to the public CAs:
+When Talos Anywhere or the Image Factory serve certificates signed by your organization's CA, give Talos Anywhere that CA with `config.trustedRootsFile`, so that it delivers it to the machines. Mount the file as a single file under `/etc/ssl/certs/`, so that Talos Anywhere itself trusts it too, next to the public CAs:
 
 ```yaml
 config:
@@ -82,7 +85,7 @@ extraVolumeMounts:
 
 ## Example
 
-For Omni configuration reference, see the [Omni config schema](https://github.com/siderolabs/omni/blob/main/internal/pkg/config/schema.json).
+For Talos Anywhere configuration reference, see the [Talos Anywhere config schema](../../../internal/pkg/config/schema.json).
 
 This example uses the [Traefik](https://traefik.io/traefik/) ingress controller and [cert-manager](https://cert-manager.io/) for TLS certificates (with a wildcard certificate for `*.example.com`).
 
@@ -95,7 +98,7 @@ The example assumes three DNS entries pointing to your ingress controller:
 | `omni-siderolink.example.com`  | SideroLink Machine API           |
 
 > [!NOTE]
-> The main service serves both the web UI and all gRPC APIs (Omni API and Talos API proxy) from the same port using h2c (HTTP/2 cleartext).
+> The main service serves both the web UI and all gRPC APIs (Talos Anywhere API and Talos API proxy) from the same port using h2c (HTTP/2 cleartext).
 > The backend demuxes traffic by `Content-Type` header, so no separate gRPC ingress is needed.
 
 ```yaml
@@ -160,15 +163,13 @@ config:
 
 ## Workload Proxy (Optional)
 
-Workload Proxy allows you to expose HTTP services running in your managed clusters through Omni. Once configured, you can annotate Kubernetes Services to make them accessible, protected by Omni's authentication.
-
-For details on exposing services, see [Expose an HTTP Service from a Cluster](https://omni.siderolabs.com/docs/how-to-guides/self-hosted/how-to-expose-http-service-from-a-cluster/).
+Workload Proxy allows you to expose HTTP services running in your managed clusters through Talos Anywhere. Once configured, you can annotate Kubernetes Services to make them accessible, protected by Talos Anywhere's authentication.
 
 ### Domain Structure
 
-The workload proxy domain is a **subdomain of Omni**. For example:
+The workload proxy domain is a **subdomain of Talos Anywhere**. For example:
 
-- Omni: `omni.example.com`
+- Talos Anywhere: `omni.example.com`
 - Workload Proxy (with subdomain `proxy`): `*.proxy.omni.example.com`
 - Workload Proxy (with empty subdomain): `*.omni.example.com`
 
@@ -185,10 +186,10 @@ For example:
 Where:
 - `<prefix>` is randomly generated, or user-specified via a Service annotation (dashes are allowed, e.g., `my-grafana`)
 - `<subdomain>` is the value of `config.services.workloadProxy.subdomain` (can be empty for the simplest setup)
-- `<omni-domain>` is the full domain of your Omni installation
+- `<omni-domain>` is the full domain of your Talos Anywhere installation
 
 > [!NOTE]
-> Without `useOmniSubdomain: true`, the proxy domain is placed as a sibling of Omni (e.g., `*.omni-workload.example.com`) with a different URL format. This is not recommended for new installations.
+> Without `useOmniSubdomain: true`, the proxy domain is placed as a sibling of Talos Anywhere (e.g., `*.omni-workload.example.com`) with a different URL format. This is not recommended for new installations.
 
 ### Requirements
 
@@ -208,7 +209,7 @@ To set up workload proxy, you need:
 
 3. **Wildcard DNS record** pointing `*.<subdomain>.<omni-domain>` to your ingress controller IP address.
 
-4. **Ingress/routing rule** to route traffic matching `*.<subdomain>.<omni-domain>` to the Omni service. Standard Kubernetes Ingress does not support wildcard hostnames well, so you may need to use ingress controller-specific resources.
+4. **Ingress/routing rule** to route traffic matching `*.<subdomain>.<omni-domain>` to the Talos Anywhere service. Standard Kubernetes Ingress does not support wildcard hostnames well, so you may need to use ingress controller-specific resources.
 
 ### Traefik Example
 
@@ -260,11 +261,11 @@ extraObjects:
 
 {{ template "chart.valuesHeader" . }}
 
-Here are the configurable parameters of the Omni chart and their default values.
+Here are the configurable parameters of the Talos Anywhere chart and their default values.
 
 > [!NOTE]
 > Some configuration options are not listed here, as they are commented out in `values.yaml`.
 >
-> For the full list, refer to the [`values.yaml`](values.yaml) file and the [Omni config schema](https://github.com/siderolabs/omni/blob/main/internal/pkg/config/schema.json).
+> For the full list, refer to the [`values.yaml`](values.yaml) file and the [Talos Anywhere config schema](../../../internal/pkg/config/schema.json).
 
 {{ template "chart.valuesTable" . }}

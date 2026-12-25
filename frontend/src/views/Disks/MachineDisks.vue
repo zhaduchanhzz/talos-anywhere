@@ -47,6 +47,7 @@ import type {
 import PageContainer from '@/components/PageContainer/PageContainer.vue'
 import TSpinner from '@/components/Spinner/TSpinner.vue'
 import TAlert from '@/components/TAlert.vue'
+import { t } from '@/i18n'
 import { useResourceWatch } from '@/methods/useResourceWatch'
 import DiskCard from '@/views/Disks/components/DiskCard.vue'
 import { provideDeviceNavigation } from '@/views/Disks/lib/deviceNavigation'
@@ -412,7 +413,7 @@ const arraysWithoutDevice = computed(() =>
     <template v-for="section in sections" v-else :key="section.title">
       <!-- Headings only help to tell the sections apart when there are two. -->
       <h2 v-if="sections.length > 1" class="pt-tight text-sm font-medium text-content-emphasis">
-        {{ section.title }}
+        {{ t(section.title) }}
       </h2>
 
       <DiskCard v-for="node in section.nodes" :key="node.id" :node :name-of />

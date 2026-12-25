@@ -325,6 +325,11 @@ const rootItems = computed(() => {
         route: getRoute('InfraProviders', '/settings/infraproviders'),
         icon: 'machines-autoprovisioned',
       },
+      {
+        name: 'Limits',
+        route: getRoute('Limits', '/settings/limits'),
+        icon: 'chart-bar',
+      },
     )
   }
 
@@ -374,7 +379,7 @@ const rootItems = computed(() => {
         icon: 'circle-stack',
         subItems: [
           {
-            name: 'Omni',
+            name: 'Talos Anywhere',
             route: '/internals/resources/omni',
             icon: 'sidero-monochrome',
           },

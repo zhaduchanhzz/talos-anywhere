@@ -37,6 +37,7 @@ import SelectTrigger from '@/components/SelectList/components/SelectTrigger.vue'
 import SelectValue from '@/components/SelectList/components/SelectValue.vue'
 import SelectViewport from '@/components/SelectList/components/SelectViewport.vue'
 import Tooltip from '@/components/Tooltip/Tooltip.vue'
+import { t } from '@/i18n'
 import { useResourceList } from '@/methods/useResourceList'
 import { AUTOMATIC_VERSION } from '@/views/InstallationMedia/useFormState'
 
@@ -121,7 +122,9 @@ const selectItems = computed(() => {
         label: version!,
         value: version!,
         disabled: unsupported,
-        tooltip: unsupported ? `This Omni release does not support Talos ${version}.` : undefined,
+        tooltip: unsupported
+          ? `This Talos Anywhere release does not support Talos ${version}.`
+          : undefined,
       }))
       .sort((a, b) => compare(b.value, a.value)),
   )
@@ -169,14 +172,14 @@ function isItemEnterprise(item?: string) {
 <template>
   <component :is="title && overheadTitle ? 'label' : 'div'" class="inline-block">
     <FormLabel v-if="title && overheadTitle" as="span" class="mb-compact">
-      {{ title }}
+      {{ t(title) }}
     </FormLabel>
 
     <SelectRoot v-model="selectedItem" :disabled="talosVersionsLoading || quirksLoading">
       <SelectTrigger :id="triggerId">
         <SelectValue>
           <SelectLabel v-if="title && !overheadTitle" :for="triggerId" aria-hidden="true">
-            {{ title }}
+            {{ t(title) }}
           </SelectLabel>
 
           <span class="inline-flex items-center gap-tight">

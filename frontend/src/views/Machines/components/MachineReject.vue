@@ -53,6 +53,7 @@ const confirm = async () => {
     v-model:open="open"
     :title="`Reject ${pluralize('Machine', machines.length, true)}`"
     action-label="Reject"
+    destructive
     :loading="loading"
     @confirm="confirm"
   >
@@ -65,7 +66,7 @@ const confirm = async () => {
     <p class="py-tight text-xs">Please confirm the action.</p>
     <p class="py-tight text-xs text-accent-hover">
       Rejected machines will be removed from the pending machines list. You can use the rejected
-      machines list or omnictl to accept them again.
+      machines list or tlsctl to accept them again.
     </p>
   </ConfirmModal>
 </template>

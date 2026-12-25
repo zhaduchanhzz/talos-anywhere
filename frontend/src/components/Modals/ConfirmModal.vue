@@ -22,6 +22,7 @@ import {
 import TButton from '@/components/Button/TButton.vue'
 import TSpinner from '@/components/Spinner/TSpinner.vue'
 import Tooltip from '@/components/Tooltip/Tooltip.vue'
+import { t } from '@/i18n'
 import { cn } from '@/methods/utils'
 
 const props = withDefaults(
@@ -29,6 +30,8 @@ const props = withDefaults(
     AlertDialogProps & {
       title?: string
       actionLabel?: string
+      /** Set when confirming removes or interrupts something, to make the action button red. */
+      destructive?: boolean
       loading?: boolean
       disabled?: boolean
       disabledReason?: string
@@ -47,6 +50,7 @@ const alertDialogRootProps = reactiveOmit(
   props,
   'title',
   'actionLabel',
+  'destructive',
   'loading',
   'disabled',
   'disabledReason',
@@ -66,7 +70,9 @@ const forwarded = useForwardPropsEmits(alertDialogRootProps, emit)
         class="fixed inset-0 z-30 m-auto flex h-max max-h-dvh w-max max-w-screen flex-col rounded-sm bg-surface-raised p-section zoom-in-75 zoom-out-75 fade-in fade-out data-[state=closed]:animate-out data-[state=open]:animate-in"
       >
         <div class="mb-base flex shrink-0 flex-col">
-          <AlertDialogTitle class="font-medium text-content-emphasis">{{ title }}</AlertDialogTitle>
+          <AlertDialogTitle class="font-medium text-content-emphasis">
+            {{ t(title) }}
+          </AlertDialogTitle>
           <AlertDialogDescription v-if="$slots.description" class="text-sm">
             <slot name="description"></slot>
           </AlertDialogDescription>
@@ -84,11 +90,11 @@ const forwarded = useForwardPropsEmits(alertDialogRootProps, emit)
           <Tooltip :disabled="!disabled" :description="disabledReason">
             <TButton
               :disabled="loading || disabled"
-              variant="highlighted"
+              :variant="destructive ? 'danger' : 'highlighted'"
               @click="$emit('confirm')"
             >
               <TSpinner v-if="loading" class="size-5" />
-              <template v-else>{{ actionLabel }}</template>
+              <template v-else>{{ t(actionLabel) }}</template>
             </TButton>
           </Tooltip>
         </div>

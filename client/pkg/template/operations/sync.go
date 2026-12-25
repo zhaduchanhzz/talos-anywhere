@@ -147,7 +147,7 @@ func releasesFromTemplate(p template.UpdateChange) bool {
 }
 
 // isRefused reports whether Omni refused the write because the caller has no access.
-// The state client of omnictl returns such a refusal as an owner conflict.
+// The state client of tlsctl returns such a refusal as an owner conflict.
 func isRefused(err error) bool {
 	return status.Code(err) == codes.PermissionDenied || state.IsOwnerConflictError(err)
 }

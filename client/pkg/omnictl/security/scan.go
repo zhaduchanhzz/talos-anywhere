@@ -72,16 +72,16 @@ don't share - pass -o json/yaml to fetch a report in another format.
 
 Examples:
     # Scan a specific schematic build
-    omnictl security scan --schematic <schematic-id> --talos-version 1.9.0 --arch amd64
+    tlsctl security scan --schematic <schematic-id> --talos-version 1.9.0 --arch amd64
 
     # Scan every schematic a cluster's machines are running, including upgrade targets
-    omnictl security scan --cluster-id my-cluster --upgrade-paths
+    tlsctl security scan --cluster-id my-cluster --upgrade-paths
 
     # Print the full reports as JSON instead of the severity table
-    omnictl security scan --cluster-id my-cluster -o json
+    tlsctl security scan --cluster-id my-cluster -o json
 
     # Print SARIF reports instead of Grype's native JSON
-    omnictl security scan --cluster-id my-cluster -o json --format sarif
+    tlsctl security scan --cluster-id my-cluster -o json --format sarif
 `,
 	Args: cobra.NoArgs,
 	RunE: func(_ *cobra.Command, _ []string) error {
@@ -104,7 +104,7 @@ Examples:
 
 		return access.WithClient(func(ctx context.Context, c *client.Client, info access.ServerInfo) error {
 			if !info.ServerSupports(minServerMajor, minServerMinor) {
-				return fmt.Errorf("security commands require Omni v%d.%d.0 or newer (server is %s)", minServerMajor, minServerMinor, info.Version)
+				return fmt.Errorf("security commands require Talos Anywhere v%d.%d.0 or newer (server is %s)", minServerMajor, minServerMinor, info.Version)
 			}
 
 			targets, err := resolveTargets(ctx, c.ImageFactory(), scanCmdFlags.targetFlags)

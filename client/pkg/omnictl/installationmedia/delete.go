@@ -26,7 +26,7 @@ var deleteCmd = &cobra.Command{
 	RunE: func(_ *cobra.Command, args []string) error {
 		return access.WithClient(func(ctx context.Context, client *client.Client, info access.ServerInfo) error {
 			if !info.ServerSupports(1, 7) {
-				return fmt.Errorf("installation media presets require Omni v1.7.0 or newer (server is %s)", info.Version)
+				return fmt.Errorf("installation media presets require Talos Anywhere v1.7.0 or newer (server is %s)", info.Version)
 			}
 
 			return deletePreset(ctx, client, args[0])

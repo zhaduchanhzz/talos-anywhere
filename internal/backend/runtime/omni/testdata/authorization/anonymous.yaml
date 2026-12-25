@@ -13,6 +13,7 @@
 resources:
   - types:
       - AccessPolicies.omni.sidero.dev # all calls unauthenticated
+      - AccountLimits.omni.sidero.dev # all calls unauthenticated
       - BackupDatas.omni.sidero.dev # all calls unauthenticated
       - CertRefreshTicks.system.sidero.dev # all calls unauthenticated
       - ClusterBootstrapStatuses.omni.sidero.dev # all calls unauthenticated

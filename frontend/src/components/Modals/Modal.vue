@@ -23,6 +23,7 @@ import TButton from '@/components/Button/TButton.vue'
 import TIcon from '@/components/Icon/TIcon.vue'
 import TSpinner from '@/components/Spinner/TSpinner.vue'
 import Tooltip from '@/components/Tooltip/Tooltip.vue'
+import { t } from '@/i18n'
 import { cn } from '@/methods/utils'
 
 const props = withDefaults(
@@ -76,7 +77,7 @@ const forwarded = useForwardPropsEmits(dialogRootProps, emit)
       >
         <div class="mb-base flex shrink-0 items-start justify-between gap-compact">
           <div class="flex flex-col">
-            <DialogTitle class="font-medium text-content-emphasis">{{ title }}</DialogTitle>
+            <DialogTitle class="font-medium text-content-emphasis">{{ t(title) }}</DialogTitle>
             <DialogDescription v-if="$slots.description" class="text-sm">
               <slot name="description"></slot>
             </DialogDescription>
@@ -104,7 +105,7 @@ const forwarded = useForwardPropsEmits(dialogRootProps, emit)
 
         <div class="mt-section flex shrink-0 items-center justify-end gap-tight">
           <DialogClose as-child>
-            <TButton variant="secondary">{{ cancelLabel }}</TButton>
+            <TButton variant="secondary">{{ t(cancelLabel) }}</TButton>
           </DialogClose>
 
           <Tooltip
@@ -119,7 +120,7 @@ const forwarded = useForwardPropsEmits(dialogRootProps, emit)
               @click="$emit('confirm')"
             >
               <TSpinner v-if="loading" class="size-5" />
-              <template v-else>{{ actionLabel }}</template>
+              <template v-else>{{ t(actionLabel) }}</template>
             </TButton>
           </Tooltip>
         </div>

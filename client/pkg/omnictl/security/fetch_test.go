@@ -115,7 +115,7 @@ func TestSkipMissingToleratesNotFound(t *testing.T) {
 func TestSkipMissingPropagatesOtherCodes(t *testing.T) {
 	fetch := security.SkipMissing(func(_ context.Context, i int) (int, error) {
 		if i == 2 {
-			return 0, status.Error(codes.Unavailable, "image factory rejected Omni's credentials")
+			return 0, status.Error(codes.Unavailable, "image factory rejected Talos Anywhere's credentials")
 		}
 
 		return i, nil

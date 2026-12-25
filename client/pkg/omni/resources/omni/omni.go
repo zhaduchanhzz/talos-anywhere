@@ -8,6 +8,7 @@ package omni
 import "github.com/siderolabs/omni/client/pkg/omni/resources/registry"
 
 func init() {
+	registry.MustRegisterResource(AccountLimitsType, &AccountLimits{})
 	registry.MustRegisterResource(ClusterBootstrapStatusType, &ClusterBootstrapStatus{})
 	registry.MustRegisterResource(ClusterConfigVersionType, &ClusterConfigVersion{})
 	registry.MustRegisterResource(ClusterConfigVersionContractType, &ClusterConfigVersionContract{})

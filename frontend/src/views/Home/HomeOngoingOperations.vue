@@ -7,6 +7,7 @@ included in the LICENSE file.
 <script setup lang="ts">
 import Card from '@/components/Card/Card.vue'
 import StatusGlyph from '@/components/Status/StatusGlyph.vue'
+import { t } from '@/i18n'
 import { useOngoingTasks } from '@/methods/ongoingTasks'
 import { formatISO } from '@/methods/time'
 
@@ -32,7 +33,7 @@ const { data } = useOngoingTasks()
       />
 
       <span class="min-w-0 grow truncate font-medium text-content-emphasis">
-        {{ item.spec.title }}
+        {{ t(item.spec.title) }}
       </span>
 
       <span class="min-w-0 truncate text-content-secondary">{{ summary }}</span>

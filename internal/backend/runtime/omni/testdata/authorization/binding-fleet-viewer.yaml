@@ -13,6 +13,7 @@
 resources:
   - types:
       - AccessPolicies.omni.sidero.dev # all calls denied
+      - AccountLimits.omni.sidero.dev # all calls denied
       - BackupDatas.omni.sidero.dev # all calls denied
       - CertRefreshTicks.system.sidero.dev # all calls denied
       - ClusterBootstrapStatuses.omni.sidero.dev # all calls denied

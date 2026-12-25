@@ -75,7 +75,7 @@ const (
 	EncryptionConfigName = "disk encryption config"
 
 	// EncryptionConfigDescription description of the encryption config patch.
-	EncryptionConfigDescription = "Makes machine encrypt disks using Omni as a KMS server"
+	EncryptionConfigDescription = "Makes machine encrypt disks using Talos Anywhere as a KMS server"
 )
 
 // CertificateValidityTime is the default validity time for certificates.

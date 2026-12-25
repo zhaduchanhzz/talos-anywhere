@@ -35,10 +35,10 @@ vex}, one entry per version fetched.
 
 Examples:
     # Fetch the VEX document for a specific Talos version
-    omnictl security vex --talos-version 1.9.0
+    tlsctl security vex --talos-version 1.9.0
 
     # Fetch the VEX documents for a cluster's current and upgrade-target versions
-    omnictl security vex --cluster-id my-cluster --upgrade-paths
+    tlsctl security vex --cluster-id my-cluster --upgrade-paths
 `,
 	Args: cobra.NoArgs,
 	RunE: func(_ *cobra.Command, _ []string) error {
@@ -52,7 +52,7 @@ Examples:
 
 		return access.WithClient(func(ctx context.Context, c *client.Client, info access.ServerInfo) error {
 			if !info.ServerSupports(minServerMajor, minServerMinor) {
-				return fmt.Errorf("security commands require Omni v%d.%d.0 or newer (server is %s)", minServerMajor, minServerMinor, info.Version)
+				return fmt.Errorf("security commands require Talos Anywhere v%d.%d.0 or newer (server is %s)", minServerMajor, minServerMinor, info.Version)
 			}
 
 			versions, err := resolveVersions(ctx, c.ImageFactory(), vexCmdFlags.versionFlags)

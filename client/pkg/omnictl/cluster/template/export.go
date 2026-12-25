@@ -28,8 +28,8 @@ var exportCmdFlags struct {
 // exportCmd represents the template export command.
 var exportCmd = &cobra.Command{
 	Use:   "export cluster-name",
-	Short: "Export a cluster template from an existing cluster on Omni.",
-	Long:  `Export a cluster template from an existing cluster on Omni. This command requires API access.`,
+	Short: "Export a cluster template from an existing cluster on Talos Anywhere.",
+	Long:  `Export a cluster template from an existing cluster on Talos Anywhere. This command requires API access.`,
 	Args:  cobra.NoArgs,
 	RunE: func(*cobra.Command, []string) error {
 		return access.WithClient(export)

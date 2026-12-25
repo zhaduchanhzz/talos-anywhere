@@ -1,33 +1,25 @@
-# Omni Helm Chart (v2)
+# Talos Anywhere Helm Chart (v2)
 
 ![Version: 2.1.1](https://img.shields.io/badge/Version-2.1.1-informational?style=flat) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat) ![AppVersion: v1.6.0-beta.2](https://img.shields.io/badge/AppVersion-v1.6.0--beta.2-informational?style=flat)
 
-A Helm chart to deploy [Omni](https://omni.siderolabs.com) on a Kubernetes cluster.
+A Helm chart to deploy Talos Anywhere on a Kubernetes cluster.
 
 > [!WARNING]
 > **This chart is for new installations only.** Upgrading or migrating from the deprecated v1 chart is not supported.
-> All new Omni installations should use this chart. Only Omni **1.5.0** and above is supported.
+> All new Talos Anywhere installations should use this chart. Only Talos Anywhere **1.5.0** and above is supported.
 
 For all available configuration options, see the [`values.yaml`](values.yaml) file and the [Values](#values) section below.
-
-**Homepage:** <https://www.siderolabs.com/omni/>
-
-## Maintainers
-
-| Name | Email | URL |
-| ---- | ------ | --- |
-| Sidero Labs | <info@siderolabs.com> | <https://www.siderolabs.com> |
 
 ## Installation
 
 ### 1. Generate an etcd Encryption Key
 
-Omni requires a GPG private key to encrypt its database. If you don't have one, generate one with:
+Talos Anywhere requires a GPG private key to encrypt its database. If you don't have one, generate one with:
 
 ```bash
 export GNUPGHOME=$(mktemp -d)
-gpg --batch --passphrase '' --quick-gen-key "Omni" default default never
-gpg --batch --passphrase '' --armor --export-secret-keys "Omni" > omni.asc
+gpg --batch --passphrase '' --quick-gen-key "Talos Anywhere" default default never
+gpg --batch --passphrase '' --armor --export-secret-keys "Talos Anywhere" > omni.asc
 rm -rf "$GNUPGHOME"
 ```
 
@@ -37,17 +29,24 @@ Create a `values.yaml` file with your configuration. See the example below.
 
 ### 3. Install the Chart
 
-The chart version corresponds to the Omni release version, but with a major version of `2` instead of `1`.
-For example, Omni `v1.7.2` maps to chart version `2.7.2`.
+The default image, `ghcr.io/siderolabs/omni`, is the original Omni. To run Talos Anywhere, build the image with `make image-omni`, push it to your registry, and set it in `values.yaml`:
+
+```yaml
+image:
+  repository: registry.example.com/omni
+  tag: <your-tag>
+```
+
+Then install the chart from this repository:
 
 ```bash
-helm install omni oci://ghcr.io/siderolabs/charts/omni --version 2.7.2 -n omni --create-namespace -f values.yaml
+helm install omni ./deploy/helm/omni -n omni --create-namespace -f values.yaml
 ```
 
 To upgrade an existing installation:
 
 ```bash
-helm upgrade omni oci://ghcr.io/siderolabs/charts/omni --version 2.7.2 -n omni -f values.yaml
+helm upgrade omni ./deploy/helm/omni -n omni -f values.yaml
 ```
 
 ## Authentication
@@ -62,11 +61,11 @@ Additionally, at least one initial admin user must be specified in `config.auth.
 
 ## End User License Agreement
 
-Omni does not start until the [End User License Agreement](https://siderolabs.com/eula/) is accepted. Set `config.eulaAccept.name` and `config.eulaAccept.email` to accept it on behalf of your Omni instance. Once accepted, it stays accepted, so they are only required on the first start.
+Talos Anywhere does not start until the [End User License Agreement](https://siderolabs.com/eula/) is accepted. Set `config.eulaAccept.name` and `config.eulaAccept.email` to accept it on behalf of your Talos Anywhere instance. Once accepted, it stays accepted, so they are only required on the first start.
 
 ## Custom Certificate Authority (Optional)
 
-When Omni or the Image Factory serve certificates signed by your organization's CA, give Omni that CA with `config.trustedRootsFile`, so that it delivers it to the machines. Mount the file as a single file under `/etc/ssl/certs/`, so that Omni itself trusts it too, next to the public CAs:
+When Talos Anywhere or the Image Factory serve certificates signed by your organization's CA, give Talos Anywhere that CA with `config.trustedRootsFile`, so that it delivers it to the machines. Mount the file as a single file under `/etc/ssl/certs/`, so that Talos Anywhere itself trusts it too, next to the public CAs:
 
 ```yaml
 config:
@@ -86,7 +85,7 @@ extraVolumeMounts:
 
 ## Example
 
-For Omni configuration reference, see the [Omni config schema](https://github.com/siderolabs/omni/blob/main/internal/pkg/config/schema.json).
+For Talos Anywhere configuration reference, see the [Talos Anywhere config schema](../../../internal/pkg/config/schema.json).
 
 This example uses the [Traefik](https://traefik.io/traefik/) ingress controller and [cert-manager](https://cert-manager.io/) for TLS certificates (with a wildcard certificate for `*.example.com`).
 
@@ -99,7 +98,7 @@ The example assumes three DNS entries pointing to your ingress controller:
 | `omni-siderolink.example.com`  | SideroLink Machine API           |
 
 > [!NOTE]
-> The main service serves both the web UI and all gRPC APIs (Omni API and Talos API proxy) from the same port using h2c (HTTP/2 cleartext).
+> The main service serves both the web UI and all gRPC APIs (Talos Anywhere API and Talos API proxy) from the same port using h2c (HTTP/2 cleartext).
 > The backend demuxes traffic by `Content-Type` header, so no separate gRPC ingress is needed.
 
 ```yaml
@@ -164,15 +163,13 @@ config:
 
 ## Workload Proxy (Optional)
 
-Workload Proxy allows you to expose HTTP services running in your managed clusters through Omni. Once configured, you can annotate Kubernetes Services to make them accessible, protected by Omni's authentication.
-
-For details on exposing services, see [Expose an HTTP Service from a Cluster](https://omni.siderolabs.com/docs/how-to-guides/self-hosted/how-to-expose-http-service-from-a-cluster/).
+Workload Proxy allows you to expose HTTP services running in your managed clusters through Talos Anywhere. Once configured, you can annotate Kubernetes Services to make them accessible, protected by Talos Anywhere's authentication.
 
 ### Domain Structure
 
-The workload proxy domain is a **subdomain of Omni**. For example:
+The workload proxy domain is a **subdomain of Talos Anywhere**. For example:
 
-- Omni: `omni.example.com`
+- Talos Anywhere: `omni.example.com`
 - Workload Proxy (with subdomain `proxy`): `*.proxy.omni.example.com`
 - Workload Proxy (with empty subdomain): `*.omni.example.com`
 
@@ -189,10 +186,10 @@ For example:
 Where:
 - `<prefix>` is randomly generated, or user-specified via a Service annotation (dashes are allowed, e.g., `my-grafana`)
 - `<subdomain>` is the value of `config.services.workloadProxy.subdomain` (can be empty for the simplest setup)
-- `<omni-domain>` is the full domain of your Omni installation
+- `<omni-domain>` is the full domain of your Talos Anywhere installation
 
 > [!NOTE]
-> Without `useOmniSubdomain: true`, the proxy domain is placed as a sibling of Omni (e.g., `*.omni-workload.example.com`) with a different URL format. This is not recommended for new installations.
+> Without `useOmniSubdomain: true`, the proxy domain is placed as a sibling of Talos Anywhere (e.g., `*.omni-workload.example.com`) with a different URL format. This is not recommended for new installations.
 
 ### Requirements
 
@@ -212,7 +209,7 @@ To set up workload proxy, you need:
 
 3. **Wildcard DNS record** pointing `*.<subdomain>.<omni-domain>` to your ingress controller IP address.
 
-4. **Ingress/routing rule** to route traffic matching `*.<subdomain>.<omni-domain>` to the Omni service. Standard Kubernetes Ingress does not support wildcard hostnames well, so you may need to use ingress controller-specific resources.
+4. **Ingress/routing rule** to route traffic matching `*.<subdomain>.<omni-domain>` to the Talos Anywhere service. Standard Kubernetes Ingress does not support wildcard hostnames well, so you may need to use ingress controller-specific resources.
 
 ### Traefik Example
 
@@ -264,32 +261,32 @@ extraObjects:
 
 ## Values
 
-Here are the configurable parameters of the Omni chart and their default values.
+Here are the configurable parameters of the Talos Anywhere chart and their default values.
 
 > [!NOTE]
 > Some configuration options are not listed here, as they are commented out in `values.yaml`.
 >
-> For the full list, refer to the [`values.yaml`](values.yaml) file and the [Omni config schema](https://github.com/siderolabs/omni/blob/main/internal/pkg/config/schema.json).
+> For the full list, refer to the [`values.yaml`](values.yaml) file and the [Talos Anywhere config schema](../../../internal/pkg/config/schema.json).
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| additionalConfigSources | list | `[]` | Additional config sources to merge on top of the base config. These are merged in order: base config (from config: section) -> additionalConfigSources (in order) -> flags. This is useful for bringing in secrets from external sources (e.g., External Secrets Operator). Each source must contain a valid Omni config YAML that will be merged with the base config. |
-| affinity | object | `{}` | Pod affinity settings for the Omni pod |
-| args | list | `[]` | Extra arguments to pass to Omni. Note: --config-path is automatically generated by the chart based on the base config and additionalConfigSources. |
+| additionalConfigSources | list | `[]` | Additional config sources to merge on top of the base config. These are merged in order: base config (from config: section) -> additionalConfigSources (in order) -> flags. This is useful for bringing in secrets from external sources (e.g., External Secrets Operator). Each source must contain a valid Talos Anywhere config YAML that will be merged with the base config. |
+| affinity | object | `{}` | Pod affinity settings for the Talos Anywhere pod |
+| args | list | `[]` | Extra arguments to pass to Talos Anywhere. Note: --config-path is automatically generated by the chart based on the base config and additionalConfigSources. |
 | config.account.name | string | `"app"` | Name is the human-readable name of the account. |
 | config.auth.auth0.clientID | string | `""` | ClientID is the Auth0 client ID. |
 | config.auth.auth0.domain | string | `""` | Domain is the Auth0 domain. |
 | config.auth.auth0.enabled | bool | `true` | Enabled controls whether the Auth0 authentication provider is enabled. Once set to true, it cannot be set back to false. |
-| config.auth.initialUsers | list | `[]` | InitialUsers is a list of emails which should be created as admins when Omni is run for the first time. |
+| config.auth.initialUsers | list | `[]` | InitialUsers is a list of emails which should be created as admins when Talos Anywhere is run for the first time. |
 | config.etcdBackup.localPath | string | `"/data/etcd-backup"` | LocalPath is the local path where etcd backups are stored. Path-based backups are enabled when this is set. This path is mounted from the persistent volume by default. |
 | config.etcdBackup.s3Enabled | bool | `false` | S3Enabled controls whether an S3-compatible storage is used for etcd backups. Mutually exclusive with localPath (.localPath). |
-| config.services.api.advertisedURL | string | `"https://omni.example.com"` | The advertised URL for the main Omni GRPC and HTTP API and Web UI. MUST be specified as a full URL, including scheme (http:// or https://). It MUST match the URL of the main ingress if ingress is used. |
+| config.services.api.advertisedURL | string | `"https://omni.example.com"` | The advertised URL for the main Talos Anywhere GRPC and HTTP API and Web UI. MUST be specified as a full URL, including scheme (http:// or https://). It MUST match the URL of the main ingress if ingress is used. |
 | config.services.kubernetesProxy.advertisedURL | string | `"https://kubernetes.omni.example.com"` | The advertised URL for the Kubernetes API Proxy. MUST be specified as a full URL, including scheme (https://). It MUST match the URL of the kubernetes proxy ingress if ingress is used. |
 | config.services.machineAPI.advertisedURL | string | `"https://siderolink.omni.example.com"` | The advertised URL for the SideroLink (Machine) API. MUST be specified as a full URL, including scheme (http:// or https://). It MUST match the URL of the siderolink API ingress if ingress is used. |
-| config.services.siderolink.eventSinkPort | int | `8091` | EventSinkPort is the port to be used by the nodes to publish their events over SideroLink to Omni. |
+| config.services.siderolink.eventSinkPort | int | `8091` | EventSinkPort is the port to be used by the nodes to publish their events over SideroLink to Talos Anywhere. |
 | config.services.siderolink.joinTokensMode | string | `"strict"` | JoinTokensMode configures how machine join tokens are generated and used. Set to strict to use the secure join tokens mode. |
 | config.services.workloadProxy.enabled | bool | `false` | Enabled controls whether the workload proxy service is enabled. In on-prem setups, it is often disabled. |
-| config.services.workloadProxy.subdomain | string | `"omni-workload"` | Subdomain is the subdomain used by the workload proxy service to expose workloads. By default, it lives at the same level as Omni (e.g., "omni-apps.example.com" for Omni at "omni.example.com"). When useOmniSubdomain is true, it is placed under Omni's domain instead (e.g., "proxy.omni.example.com"). When useOmniSubdomain is true and subdomain is empty, services are exposed directly as subdomains of Omni (e.g., "grafana.omni.example.com"). |
+| config.services.workloadProxy.subdomain | string | `"omni-workload"` | Subdomain is the subdomain used by the workload proxy service to expose workloads. By default, it lives at the same level as Talos Anywhere (e.g., "omni-apps.example.com" for Talos Anywhere at "omni.example.com"). When useOmniSubdomain is true, it is placed under Talos Anywhere's domain instead (e.g., "proxy.omni.example.com"). When useOmniSubdomain is true and subdomain is empty, services are exposed directly as subdomains of Talos Anywhere (e.g., "grafana.omni.example.com"). |
 | config.storage.default.etcd.embedded | bool | `true` | Embedded controls whether to use embedded etcd server as the storage backend. |
 | config.storage.default.etcd.embeddedDBPath | string | `"/data/etcd/"` | EmbeddedDBPath is the path where the embedded etcd database files are stored. This path is mounted from the persistent volume by default. |
 | config.storage.default.etcd.privateKeySource | string | `"file:///omni.asc"` | PrivateKeySource is the source of the private key for the embedded etcd server. It is used for decrypting master key slot. |
@@ -297,59 +294,59 @@ Here are the configurable parameters of the Omni chart and their default values.
 | config.storage.sqlite.path | string | `"/data/secondary-storage/sqlite.db"` | Path to the SQLite database (secondary storage). This path is mounted from the persistent volume by default. |
 | config.storage.vault.token | string | `""` | Token is the authentication token for the Vault server. Tip: Use additionalConfigSources to load this from an existing Secret, or set the VAULT_TOKEN environment variable via env/envFrom. |
 | config.storage.vault.url | string | `""` | Url is the URL of the Vault server. |
-| dnsConfig | object | `{}` | DNS configuration for the Omni pod. |
-| dnsPolicy | string | `""` | DNS policy for the Omni pod. When not set and hostNetwork is enabled, defaults to ClusterFirstWithHostNet. |
-| env | list | `[]` | Environment variables to pass to Omni. |
-| envFrom | list | `[]` | envFrom to pass to Omni. |
+| dnsConfig | object | `{}` | DNS configuration for the Talos Anywhere pod. |
+| dnsPolicy | string | `""` | DNS policy for the Talos Anywhere pod. When not set and hostNetwork is enabled, defaults to ClusterFirstWithHostNet. |
+| env | list | `[]` | Environment variables to pass to Talos Anywhere. |
+| envFrom | list | `[]` | envFrom to pass to Talos Anywhere. |
 | etcdEncryptionKey.existingSecret | string | `""` | Name of an existing Secret containing the GPG private key. |
 | etcdEncryptionKey.omniAsc | string | `""` | GPG private key content (multiline string). |
-| extraContainers | list | `[]` | Extra containers (sidecars) to add to the Omni pod. |
+| extraContainers | list | `[]` | Extra containers (sidecars) to add to the Talos Anywhere pod. |
 | extraObjects | list | `[]` | Extra Kubernetes objects to deploy with the helm chart |
 | extraVolumeMounts | list | `[]` | List of additional mounts to add (normally used with extraVolumes) |
 | extraVolumes | list | `[]` | List of extra volumes to add |
 | fullnameOverride | string | `""` | String to fully override `"omni.fullname"`. |
 | gatewayApi.kubernetesProxy.annotations | object | `{}` | Additional Annotations |
 | gatewayApi.kubernetesProxy.enabled | bool | `false` | Enable HTTPRoute for Kubernetes Proxy. |
-| gatewayApi.kubernetesProxy.hostnames | list | `["kubernetes.omni.example.com"]` | Omni Kubernetes Proxy hostname |
+| gatewayApi.kubernetesProxy.hostnames | list | `["kubernetes.omni.example.com"]` | Talos Anywhere Kubernetes Proxy hostname |
 | gatewayApi.kubernetesProxy.labels | object | `{}` | Additional Labels |
 | gatewayApi.kubernetesProxy.parentRefs | list | `[]` | The Gateway(s) to attach this route to. You MUST define at least one parentRef for the route to be active. |
 | gatewayApi.siderolinkApi.annotations | object | `{}` | Additional Annotations |
 | gatewayApi.siderolinkApi.enabled | bool | `false` | Enable GRPCRoute for SideroLink Machine API. |
-| gatewayApi.siderolinkApi.hostnames | list | `["siderolink.omni.example.com"]` | Omni SideroLink Machine API hostname |
+| gatewayApi.siderolinkApi.hostnames | list | `["siderolink.omni.example.com"]` | Talos Anywhere SideroLink Machine API hostname |
 | gatewayApi.siderolinkApi.labels | object | `{}` | Additional Labels |
 | gatewayApi.siderolinkApi.parentRefs | list | `[]` | The Gateway(s) to attach this route to. You MUST define at least one parentRef for the route to be active. |
 | gatewayApi.ui.annotations | object | `{}` | Additional Annotations |
 | gatewayApi.ui.enabled | bool | `false` | Enable HTTPRoute for Web UI. |
-| gatewayApi.ui.hostnames | list | `["omni.example.com"]` | Omni UI hostname |
+| gatewayApi.ui.hostnames | list | `["omni.example.com"]` | Talos Anywhere UI hostname |
 | gatewayApi.ui.labels | object | `{}` | Additional Labels |
 | gatewayApi.ui.parentRefs | list | `[]` | The Gateway(s) to attach this route to. You MUST define at least one parentRef for the route to be active. |
-| hostNetwork | bool | `false` | Use host networking for the Omni pod. This may be required in some environments (e.g., GKE with Container-Optimized OS) where the NET_ADMIN capability alone is not sufficient for creating the WireGuard interface. When enabled, dnsPolicy is automatically set to ClusterFirstWithHostNet (unless dnsPolicy is explicitly set). |
-| image.pullPolicy | string | `"IfNotPresent"` | Image pull policy for Omni. |
-| image.repository | string | `"ghcr.io/siderolabs/omni"` | Repository to use for Omni. |
-| image.tag | string | `""` | Tag to use for Omni. |
+| hostNetwork | bool | `false` | Use host networking for the Talos Anywhere pod. This may be required in some environments (e.g., GKE with Container-Optimized OS) where the NET_ADMIN capability alone is not sufficient for creating the WireGuard interface. When enabled, dnsPolicy is automatically set to ClusterFirstWithHostNet (unless dnsPolicy is explicitly set). |
+| image.pullPolicy | string | `"IfNotPresent"` | Image pull policy for Talos Anywhere. |
+| image.repository | string | `"ghcr.io/siderolabs/omni"` | Repository to use for Talos Anywhere. |
+| image.tag | string | `""` | Tag to use for Talos Anywhere. |
 | imagePullSecrets | list | `[]` | Secrets with credentials to pull images from a private registry. |
 | ingress.kubernetesProxy.annotations | object | `{}` | Additional Annotations |
 | ingress.kubernetesProxy.className | string | `""` | Ingress Class Name |
 | ingress.kubernetesProxy.enabled | bool | `false` | Enable ingress for Kubernetes Proxy. |
-| ingress.kubernetesProxy.host | string | `"kubernetes.omni.example.com"` | Omni Kubernetes Proxy hostname |
+| ingress.kubernetesProxy.host | string | `"kubernetes.omni.example.com"` | Talos Anywhere Kubernetes Proxy hostname |
 | ingress.kubernetesProxy.labels | object | `{}` | Additional Labels |
 | ingress.kubernetesProxy.skipConfigCheck | bool | `false` | Set to true to skip validation between this Ingress and config.services.kubernetesProxy.advertisedURL |
 | ingress.kubernetesProxy.tls | list | `[]` | TLS configuration |
 | ingress.main.annotations | object | `{"nginx.ingress.kubernetes.io/backend-protocol":"GRPC","nginx.ingress.kubernetes.io/proxy-body-size":"32m","nginx.ingress.kubernetes.io/service-upstream":"true"}` | Additional Annotations. The default annotations ensure compatibility with NGINX Ingress Controller. They are ignored by other ingress controllers. |
 | ingress.main.className | string | `""` | Ingress Class Name |
 | ingress.main.enabled | bool | `false` | Enable ingress for Web UI and gRPC API. |
-| ingress.main.host | string | `"omni.example.com"` | Omni hostname |
+| ingress.main.host | string | `"omni.example.com"` | Talos Anywhere hostname |
 | ingress.main.labels | object | `{}` | Additional Labels |
 | ingress.main.skipConfigCheck | bool | `false` | Set to true to skip validation between this Ingress and config.services.api.advertisedURL |
 | ingress.main.tls | list | `[]` | TLS configuration |
 | ingress.siderolinkApi.annotations | object | `{"nginx.ingress.kubernetes.io/backend-protocol":"GRPC","nginx.ingress.kubernetes.io/proxy-body-size":"100m"}` | Additional Annotations. The default annotations ensure compatibility with NGINX Ingress Controller. They are ignored by other ingress controllers. |
 | ingress.siderolinkApi.className | string | `""` | Ingress Class Name |
 | ingress.siderolinkApi.enabled | bool | `false` | Enable ingress for SideroLink Machine API. |
-| ingress.siderolinkApi.host | string | `"siderolink.omni.example.com"` | Omni SideroLink Machine API hostname |
+| ingress.siderolinkApi.host | string | `"siderolink.omni.example.com"` | Talos Anywhere SideroLink Machine API hostname |
 | ingress.siderolinkApi.labels | object | `{}` | Additional Labels |
 | ingress.siderolinkApi.skipConfigCheck | bool | `false` | Set to true to skip validation between this Ingress and config.services.machineAPI.advertisedURL |
 | ingress.siderolinkApi.tls | list | `[]` | TLS configuration |
-| initContainers | list | `[]` | Init containers to add to the Omni pod. |
+| initContainers | list | `[]` | Init containers to add to the Talos Anywhere pod. |
 | livenessProbe | object | `{}` | Liveness probe configuration. |
 | metrics.enabled | bool | `false` | Deploy metrics service |
 | metrics.rules.annotations | object | `{}` | PrometheusRule annotations |
@@ -377,21 +374,21 @@ Here are the configurable parameters of the Omni chart and their default values.
 | metrics.serviceMonitor.tlsConfig | object | `{}` | Prometheus ServiceMonitor tlsConfig |
 | nameOverride | string | `""` | Provide a name in place of `"omni"`. |
 | namespaceOverride | string | `""` | String to fully override `"omni.namespace"`. |
-| nodeSelector | object | `{}` | Node selector to constrain which nodes the Omni pod is scheduled on |
-| persistence.accessModes | list | `["ReadWriteOnce"]` | Access modes for the PVC. 'ReadWriteOnce' is recommended as Omni does not support multiple active replicas writing to the same file-based DB. |
+| nodeSelector | object | `{}` | Node selector to constrain which nodes the Talos Anywhere pod is scheduled on |
+| persistence.accessModes | list | `["ReadWriteOnce"]` | Access modes for the PVC. 'ReadWriteOnce' is recommended as Talos Anywhere does not support multiple active replicas writing to the same file-based DB. |
 | persistence.annotations | object | `{}` | Annotations |
 | persistence.enabled | bool | `true` | Enable persistence. Mounts to `/data` inside the container. |
 | persistence.existingClaim | string | `""` | Name of an existing PersistentVolumeClaim to use. If set, a new PVC will NOT be created. |
 | persistence.size | string | `"16Gi"` | Size of the persistent volume. Recommended: 16Gi+ for production to handle etcd snapshots and logs. |
 | persistence.storageClassName | string | `""` | Storage Class to use for the PVC. Leave empty to use the cluster's default storage class. |
-| podAnnotations | object | `{}` | Additional annotations to add to the Omni pod |
-| podLabels | object | `{}` | Additional labels to add to the Omni pod |
+| podAnnotations | object | `{}` | Additional annotations to add to the Talos Anywhere pod |
+| podLabels | object | `{}` | Additional labels to add to the Talos Anywhere pod |
 | podSecurityContext | object | `{}` | Pod-level security context |
-| priorityClassName | string | `""` | Priority class name for the Omni pod. |
+| priorityClassName | string | `""` | Priority class name for the Talos Anywhere pod. |
 | readinessProbe | object | `{"failureThreshold":3,"httpGet":{"path":"/healthz","port":"omni","scheme":"HTTP"},"periodSeconds":5,"successThreshold":1,"timeoutSeconds":3}` | Readiness probe configuration. |
-| replicaCount | int | `1` | Number of replicas to run. Omni currently only supports a single replica. If embedded etcd is used, this value should remain at 1. If an external etcd cluster is used, multiple replicas can be used, but they will run an etcd election and only one instance will be active at a time, others will be standby. |
+| replicaCount | int | `1` | Number of replicas to run. Talos Anywhere currently only supports a single replica. If embedded etcd is used, this value should remain at 1. If an external etcd cluster is used, multiple replicas can be used, but they will run an etcd election and only one instance will be active at a time, others will be standby. |
 | resources | object | `{}` | CPU and Memory resource requests and limits. |
-| securityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"add":["NET_ADMIN"],"drop":["ALL"]}}` | Pod Security Context Omni container-level security context |
+| securityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"add":["NET_ADMIN"],"drop":["ALL"]}}` | Pod Security Context Talos Anywhere container-level security context |
 | service.k8sProxy.annotations | object | `{}` | Annotations for the Kubernetes proxy service. |
 | service.k8sProxy.clusterIP | string | `""` | ClusterIP for the Kubernetes proxy service. |
 | service.k8sProxy.labels | object | `{}` | Additional labels for the Kubernetes proxy service. |
@@ -401,8 +398,8 @@ Here are the configurable parameters of the Omni chart and their default values.
 | service.main.clusterIP | string | `""` | ClusterIP for the main service. |
 | service.main.labels | object | `{}` | Additional labels for the main service. |
 | service.main.loadBalancerIP | string | `""` | LoadBalancer IP for the main service (only used when type is LoadBalancer). |
-| service.main.omniNodePort | string | `""` | NodePort for the Omni HTTP/gRPC API (only used when type is NodePort). |
-| service.main.omniPort | int | `8080` | Port for the Omni HTTP/gRPC API and UI. |
+| service.main.omniNodePort | string | `""` | NodePort for the Talos Anywhere HTTP/gRPC API (only used when type is NodePort). |
+| service.main.omniPort | int | `8080` | Port for the Talos Anywhere HTTP/gRPC API and UI. |
 | service.main.siderolinkApiNodePort | string | `""` | NodePort for the SideroLink API (only used when type is NodePort). |
 | service.main.siderolinkApiPort | int | `8090` | Port for the SideroLink API. |
 | service.main.type | string | `"ClusterIP"` | Service type for the main service. |
@@ -415,9 +412,9 @@ Here are the configurable parameters of the Omni chart and their default values.
 | service.wireguard.type | string | `"NodePort"` | Service type for WireGuard (NodePort or LoadBalancer recommended). |
 | serviceAccount.annotations | object | `{}` | Annotations for the ServiceAccount |
 | serviceAccount.automount | bool | `false` | Automount API credentials for a ServiceAccount |
-| serviceAccount.create | bool | `true` | Whether to create a ServiceAccount for Omni |
+| serviceAccount.create | bool | `true` | Whether to create a ServiceAccount for Talos Anywhere |
 | serviceAccount.name | string | `""` | Name of the ServiceAccount to use. If not set and create is true, a name is generated using the fullname template. |
 | skipVersionCheck | bool | `false` | Set to true to bypass the SemVer check (e.g. if using a custom build or nightly tag). |
 | strategy.type | string | `"Recreate"` | Deployment strategy type. |
-| terminationGracePeriodSeconds | int | `30` | Termination grace period in seconds for the Omni pod. |
-| tolerations | list | `[]` | Tolerations for the Omni pod |
+| terminationGracePeriodSeconds | int | `30` | Termination grace period in seconds for the Talos Anywhere pod. |
+| tolerations | list | `[]` | Tolerations for the Talos Anywhere pod |

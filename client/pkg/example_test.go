@@ -13,11 +13,11 @@ import (
 
 //nolint:wsl,testableexamples
 func Example() {
-	// This is an example of building omnictl executable.
+	// This is an example of building tlsctl executable.
 	version.Name = "omni"
 	version.SHA = "build SHA" // Optional.
 	version.Tag = "v0.29.0"   // Optional.
-	version.API = 1           // Required: omnictl validates that the client has the same API version as the server.
+	version.API = 1           // Required: tlsctl validates that the client has the same API version as the server.
 
 	// You can disable this validation and warnings by setting:
 	// version.SuppressVersionWarning = true

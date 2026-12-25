@@ -20,7 +20,7 @@ import TIcon from '@/components/Icon/TIcon.vue'
 import { cn } from '@/methods/utils'
 
 interface Props {
-  variant?: 'primary' | 'secondary' | 'subtle' | 'highlighted'
+  variant?: 'primary' | 'secondary' | 'subtle' | 'highlighted' | 'danger'
   size?: 'md' | 'sm' | 'xs' | 'xxs'
   icon?: IconType
   iconPosition?: 'left' | 'right'
@@ -97,6 +97,8 @@ const dynamicProps = computed(() => {
             variant === 'subtle',
           'border-accent-fill bg-accent-fill text-content-on-accent hover:border-accent-fill-hover hover:bg-accent-fill-hover focus-visible:border-accent-fill-hover focus-visible:bg-accent-fill-hover active:border-accent-fill-active active:bg-accent-fill-active disabled:cursor-not-allowed disabled:border-border-default disabled:bg-surface-hover disabled:text-content-disabled':
             variant === 'highlighted',
+          'border-status-danger-fill bg-status-danger-fill text-status-danger-on-fill hover:brightness-90 focus-visible:brightness-90 active:brightness-75 disabled:cursor-not-allowed disabled:border-border-default disabled:bg-surface-hover disabled:text-content-disabled':
+            variant === 'danger',
           'px-compact py-tight text-sm': size === 'md',
           'px-tight py-micro text-sm': size === 'sm',
           'p-0 text-sm': size === 'xs',

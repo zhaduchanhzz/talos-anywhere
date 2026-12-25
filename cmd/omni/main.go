@@ -15,6 +15,6 @@ import (
 
 func main() {
 	if err := cmd.Execute(); err != nil {
-		log.Fatalf("failed to run Omni: %s", err)
+		log.Fatalf("failed to run Talos Anywhere: %s", err)
 	}
 }

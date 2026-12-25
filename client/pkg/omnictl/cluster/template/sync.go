@@ -27,7 +27,7 @@ var syncCmdFlags struct {
 // syncCmd represents the template sync command.
 var syncCmd = &cobra.Command{
 	Use:   "sync",
-	Short: "Apply template to the Omni.",
+	Short: "Apply template to Talos Anywhere.",
 	Long: `Query existing resources for the cluster and compare them with the resources generated from the template, create/update/delete resources as needed. This command requires API access.
 	
 	If a file is specified, only that file will be processed.

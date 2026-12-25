@@ -153,7 +153,7 @@ if [[ -n "$ANOTHER_OMNI_VERSION" && -n "$INTEGRATION_PREPARE_TEST_ARGS" ]]; then
     -v "$(pwd)/${ARTIFACTS}:/_out/" \
     -v "${TEST_OUTPUTS_DIR}:/outputs/" \
     -v "${OMNI_CONFIG}:/config.yaml" \
-    -v "$(pwd)/omnictl/:/omnictl/" \
+    -v "$(pwd)/tlsctl/:/tlsctl/" \
     -v "$(pwd)/internal/backend/runtime/omni/testdata/pgp/:/internal/backend/runtime/omni/testdata/pgp/" \
     -e SIDEROLINK_DEV_JOIN_TOKEN="${JOIN_TOKEN}" \
     -e SSL_CERT_DIR=hack/certs:/etc/ssl/certs \
@@ -165,7 +165,7 @@ if [[ -n "$ANOTHER_OMNI_VERSION" && -n "$INTEGRATION_PREPARE_TEST_ARGS" ]]; then
     --omni.stable-talos-version="${STABLE_TALOS_VERSION}" \
     --omni.kubernetes-version="${KUBERNETES_VERSION}" \
     --omni.another-kubernetes-version="${ANOTHER_KUBERNETES_VERSION}" \
-    --omni.omnictl-path=/_out/omnictl-linux-amd64 \
+    --omni.omnictl-path=/_out/tlsctl-linux-amd64 \
     --omni.expected-machines="${TOTAL_MACHINES}" \
     --omni.embedded \
     --omni.config-path=/config.yaml \
@@ -194,7 +194,7 @@ function run_integration_test() { # args: omni_config, name, test args...
     --omni.min-talos-version="${MIN_TALOS_VERSION}" \
     --omni.kubernetes-version="${KUBERNETES_VERSION}" \
     --omni.another-kubernetes-version="${ANOTHER_KUBERNETES_VERSION}" \
-    --omni.omnictl-path="${ARTIFACTS}/omnictl-linux-amd64" \
+    --omni.omnictl-path="${ARTIFACTS}/tlsctl-linux-amd64" \
     --omni.expected-machines="${TOTAL_MACHINES}" \
     --omni.embedded \
     --omni.config-path="${omni_config}" \

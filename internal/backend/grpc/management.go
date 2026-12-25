@@ -960,7 +960,7 @@ func (s *managementServer) MaintenanceUpgrade(ctx context.Context, req *manageme
 	}
 
 	if _, allocated := machineStatus.Metadata().Labels().Get(omnires.LabelCluster); allocated {
-		return nil, status.Error(codes.FailedPrecondition, "machine is allocated to a cluster; its Talos lifecycle is managed by Omni")
+		return nil, status.Error(codes.FailedPrecondition, "machine is allocated to a cluster; its Talos lifecycle is managed by Talos Anywhere")
 	}
 
 	if err = s.checkTalosUpgradeTarget(ctx, req.Version, machineStatus.TypedSpec().Value.TalosVersion, false); err != nil {
@@ -1099,7 +1099,7 @@ func (s *managementServer) MaintenanceLifecycle(
 	}
 
 	if _, allocated := machineStatus.Metadata().Labels().Get(omnires.LabelCluster); allocated {
-		return status.Error(codes.FailedPrecondition, "machine is allocated to a cluster; its Talos lifecycle is managed by Omni")
+		return status.Error(codes.FailedPrecondition, "machine is allocated to a cluster; its Talos lifecycle is managed by Talos Anywhere")
 	}
 
 	if err = s.lifecycleManager.SupportsLifecycleManagement(machineStatus.TypedSpec().Value.TalosVersion); err != nil {
@@ -1224,7 +1224,7 @@ func (s *managementServer) checkTalosUpgradeTarget(
 	if err != nil {
 		if state.IsNotFoundError(err) {
 			return status.Errorf(codes.FailedPrecondition,
-				"requested Talos version %q is not tracked by this Omni release", targetVersion)
+				"requested Talos version %q is not tracked by this Talos Anywhere release", targetVersion)
 		}
 
 		return lifecycle.WrapErr(err, fmt.Sprintf("failed to look up Talos version %q", targetID))
@@ -1232,7 +1232,7 @@ func (s *managementServer) checkTalosUpgradeTarget(
 
 	if targetTalosVersion.TypedSpec().Value.Unsupported {
 		return status.Errorf(codes.FailedPrecondition,
-			"requested Talos version %q is not supported by this Omni release", targetVersion)
+			"requested Talos version %q is not supported by this Talos Anywhere release", targetVersion)
 	}
 
 	sourceID := strings.TrimPrefix(currentVersion, "v")

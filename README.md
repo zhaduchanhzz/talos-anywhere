@@ -1,80 +1,46 @@
 <!-- markdownlint-disable first-line-heading sentences-per-line -->
 
-![Omni screenshot](docs/img/omni.png)
+![Talos Anywhere screenshot](docs/img/talos-anywhere.png)
 
-<p align="center">
-  <p align="center">SaaS-simple deployment of Kubernetes - on your own hardware.</p>
-  <p align="center">
-    <a href="https://github.com/siderolabs/omni/releases/latest">
-      <img alt="Release" src="https://img.shields.io/github/release/siderolabs/omni.svg?logo=github&logoColor=white&style=flat-square">
-    </a>
-    <a href="https://github.com/siderolabs/omni/releases/latest">
-      <img alt="Pre-release" src="https://img.shields.io/github/release-pre/siderolabs/omni.svg?label=pre-release&logo=GitHub&logoColor=white&style=flat-square">
-    </a>
-  </p>
-</p>
+<p align="center">Simple deployment of Kubernetes, on your own hardware.</p>
 
 ---
 
-Omni manages Kubernetes on bare metal, virtual machines, or in a cloud.
-Built on [Talos Linux](https://talos.dev) by the folks at [Sidero](https://siderolabs.com).
+Talos Anywhere manages Kubernetes on bare metal, virtual machines, or in a cloud.
+It is built on [Talos Linux](https://talos.dev).
 
-Boot from an Omni image.
+Boot from a Talos Anywhere image.
 Click to allocate to a cluster.
-That’s it!
+That's it!
 
 - Vanilla Kubernetes, on your machines, under your control.
-- Elegant UI for management and operations
-- Security taken care of—ties into your Enterprise ID provider
-- Highly Available Kubernetes API endpoint built in
-- Firewall friendly—manage edge nodes securely
+- Web UI in English and Vietnamese, and a command line, `tlsctl`
+- Security taken care of: ties into your enterprise ID provider
+- Highly available Kubernetes API endpoint built in
+- Firewall friendly: manage edge nodes securely
 - From single-node clusters to the largest scale
 - Support for GPUs and most CSIs
 
+## Documentation
+
+The user documentation is part of the platform: open **Documentation** in the UI, or go to `/docs`.
+It covers adding machines, creating clusters, `tlsctl`, backups, access and limits.
+
 ## Install
 
-Omni is available via a [Business Source License](LICENSE) which allows free installations in non-production environments.
-If you would like to deploy Omni for production use please contact [Sidero sales](mailto:sales@siderolabs.com).
-If you would like to subscribe to the hosted version of Omni please see the [SaaS pricing](https://www.siderolabs.com/pricing/).
-
-If you would like to self-host Omni for non-production workloads please follow the [instructions in the documentation](https://omni.siderolabs.com/how-to-guides/self_hosted/index).
-
-To deploy Omni on Kubernetes, see the [Helm chart](deploy/helm/omni/README.md).
+See [Deployment](deploy/README.md) for the Helm chart and Docker Compose.
+The server binary, its container image, the Helm chart, the API and the `OMNI_*` environment variables keep the technical name `omni`.
 
 ## Development
 
-For instructions on developing Omni, see [DEVELOPMENT.md](DEVELOPMENT.md).
-
-## Community
-
-- Support: Questions, bugs, feature requests [GitHub Issues](https://github.com/siderolabs/omni/issues)
-- Slack: Join our [slack channel](https://taloscommunity.slack.com/).
-  Request access via [inviter.co](https://inviter.co/sidero-labs-community).
-- Twitter: [@SideroLabs](https://twitter.com/SideroLabs)
-- Email: [info@SideroLabs.com](mailto:info@SideroLabs.com)
-
-If you're interested in this project and would like to help in engineering efforts or have general usage questions, we are happy to have you!
-We hold a weekly meeting that all audiences are welcome to attend.
-
-### Office Hours
-
-- When: Mondays at 16:30 UTC.
-- Where: [Google Meet](https://meet.google.com/day-pxhv-zky).
-
-You can subscribe to this meeting by joining the community forum above.
-
-> Note: You can convert the meeting hours to your [local time](https://everytimezone.com/s/599e61d6).
-
-## Contributing
-
-Contributions are welcomed and appreciated!
-See [Contributing](CONTRIBUTING.md) for our guidelines.
+For instructions on developing Talos Anywhere, see [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Licenses
 
-The Omni code is released under a combination of two licenses:
+Talos Anywhere is a modified version of [Omni](https://github.com/siderolabs/omni) by Sidero Labs, Inc. It is not made or supported by Sidero Labs.
+The code is under two licenses:
 
-- The main Omni Server code is licensed under [Business Source License 1.1 (BSL-1.1)](LICENSE).
-- The [Omni client library](client) is licensed under [Mozilla Public License 2.0 (MPL-2.0)](client/LICENSE).
+- The server code is licensed under the [Business Source License 1.1 (BSL-1.1)](https://github.com/siderolabs/omni/blob/main/LICENSE), which allows free use in non-production environments. Production use needs a license from Sidero Labs.
+- The [client library](client) is licensed under the [Mozilla Public License 2.0 (MPL-2.0)](client/LICENSE).
 
-When contributing to an Omni feature, you can find the relevant license in the comments at the top of each file.
+The comment at the top of each file tells which license applies.

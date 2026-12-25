@@ -5,6 +5,7 @@ Use of this software is governed by the Business Source License
 included in the LICENSE file.
 -->
 <script setup lang="ts">
+import { t } from '@/i18n'
 const { label, stacked } = defineProps<{
   label: string
   /**
@@ -20,7 +21,7 @@ const { label, stacked } = defineProps<{
     class="flex px-compact py-tight text-xs"
     :class="stacked ? 'flex-col gap-micro' : 'items-start justify-between gap-compact'"
   >
-    <dt class="shrink-0 text-content-secondary">{{ label }}</dt>
+    <dt class="shrink-0 text-content-secondary">{{ t(label) }}</dt>
     <dd class="min-w-0 wrap-anywhere text-content-default" :class="{ 'text-right': !stacked }">
       <slot></slot>
     </dd>

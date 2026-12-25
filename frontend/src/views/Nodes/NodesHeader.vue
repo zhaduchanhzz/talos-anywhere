@@ -28,6 +28,7 @@ import NodeRemoveCancelModal from '@/components/Modals/NodeRemoveCancelModal.vue
 import NodeRemoveModal from '@/components/Modals/NodeRemoveModal.vue'
 import NodeShutdownModal from '@/components/Modals/NodeShutdownModal.vue'
 import Tooltip from '@/components/Tooltip/Tooltip.vue'
+import { t } from '@/i18n'
 import { useClusterPermissions } from '@/methods/auth'
 import { useResourceWatch } from '@/methods/useResourceWatch'
 import NodePowerOn from '@/views/Modals/NodePowerOn.vue'
@@ -151,7 +152,7 @@ const actions = computed(() =>
             :disabled-reason="action.disabledReason"
             @select="action.run"
           >
-            {{ action.label }}
+            {{ t(action.label) }}
           </TActionsBoxItem>
         </TActionsBox>
       </template>
@@ -176,7 +177,7 @@ const actions = computed(() =>
           :disabled="action.disabled"
           @click="action.run"
         >
-          {{ action.label }}
+          {{ t(action.label) }}
         </TButton>
       </Tooltip>
     </div>

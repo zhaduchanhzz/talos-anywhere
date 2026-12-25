@@ -312,7 +312,7 @@ func failureMessage(name string, code codes.Code) string {
 	case codes.InvalidArgument:
 		return "image factory rejected the request for the " + name + " as invalid"
 	case codes.Unavailable:
-		return "image factory rejected Omni's credentials"
+		return "image factory rejected Talos Anywhere's credentials"
 	default:
 		return "failed to get " + name
 	}

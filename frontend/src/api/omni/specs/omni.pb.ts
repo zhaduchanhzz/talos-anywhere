@@ -923,6 +923,13 @@ export type FeaturesConfigSpec = {
   secondary_image_factory_pxe_base_url?: string
   image_factory_requires_auth?: boolean
   secondary_image_factory_requires_auth?: boolean
+  default_account_limits?: AccountLimitsSpec
+}
+
+export type AccountLimitsSpec = {
+  max_registered_machines?: number
+  max_users?: number
+  max_service_accounts?: number
 }
 
 export type UserPilotSettings = {

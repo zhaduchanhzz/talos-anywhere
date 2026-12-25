@@ -3,7 +3,7 @@
 // Use of this software is governed by the Business Source License
 // included in the LICENSE file.
 
-// Package main initializes omnictl CLI.
+// Package main initializes tlsctl CLI.
 package main
 
 import (

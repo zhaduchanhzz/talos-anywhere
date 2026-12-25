@@ -229,10 +229,10 @@ func EnsureSchematic(ctx context.Context, c *client.Client, talosVersion string,
 
 func schematicError(err error) error {
 	if status.Code(err) == codes.Unimplemented {
-		return fmt.Errorf("this infra provider requires Omni 1.8 or newer, which the server it is connected to does not appear to be: %w", err)
+		return fmt.Errorf("this infra provider requires Talos Anywhere 1.8 or newer, which the server it is connected to does not appear to be: %w", err)
 	}
 
-	return fmt.Errorf("failed to create the schematic through Omni: %w", err)
+	return fmt.Errorf("failed to create the schematic through Talos Anywhere: %w", err)
 }
 
 // EnsureInstallationMedia ensures the schematic exists on the image factory Omni is configured with, and
@@ -287,7 +287,7 @@ func resolveInstallationMedia(
 	resp, err := c.Management().GetInstallationMediaURL(ctx, request)
 	if err != nil {
 		if status.Code(err) != codes.Unimplemented {
-			return imagefactory.InstallationMedia{}, fmt.Errorf("failed to get the installation media URL from Omni: %w", err)
+			return imagefactory.InstallationMedia{}, fmt.Errorf("failed to get the installation media URL from Talos Anywhere: %w", err)
 		}
 
 		return imagefactory.ResolveInstallationMedia(ctx, c.Omni().State(), talosVersion, spec.MediaSpec, schematicID, spec.StandaloneURL)

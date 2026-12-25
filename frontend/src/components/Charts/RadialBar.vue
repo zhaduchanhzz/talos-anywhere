@@ -7,6 +7,8 @@ included in the LICENSE file.
 <script setup lang="ts">
 import { computed, useId } from 'vue'
 
+import { t } from '@/i18n'
+
 interface Props {
   title: string
   total?: number
@@ -87,7 +89,7 @@ const labelId = useId()
 
 <template>
   <div class="flex flex-col gap-tight">
-    <h2 :id="labelId" class="text-xl font-medium text-content-emphasis">{{ title }}</h2>
+    <h2 :id="labelId" class="text-xl font-medium text-content-emphasis">{{ t(title) }}</h2>
 
     <figure
       class="flex flex-col items-center gap-tight self-center py-tight not-visited:px-compact"
@@ -148,7 +150,7 @@ const labelId = useId()
             :class="{ 'ring-1 ring-border-control ring-inset': item.outlined }"
             :style="{ backgroundColor: item.color }"
           />
-          <dt :id="`${labelId}-dt-${index}`" class="text-content-secondary">{{ item.label }}</dt>
+          <dt :id="`${labelId}-dt-${index}`" class="text-content-secondary">{{ t(item.label) }}</dt>
           <dd :aria-labelledby="`${labelId}-dt-${index}`" class="text-content-emphasis">
             {{ item.value }}
           </dd>

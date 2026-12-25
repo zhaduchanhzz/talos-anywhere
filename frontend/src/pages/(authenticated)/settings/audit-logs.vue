@@ -188,7 +188,7 @@ useTitle('Audit Logs')
       class="mb-compact"
     >
       When downloading audit logs for longer time periods the file size may be excessively large
-      which can negatively impact Omni performance. Consider shortening the date range.
+      which can negatively impact Talos Anywhere performance. Consider shortening the date range.
     </TAlert>
 
     <div

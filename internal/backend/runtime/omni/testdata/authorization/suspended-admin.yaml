@@ -13,6 +13,7 @@
 resources:
   - types:
       - AccessPolicies.omni.sidero.dev # reads allowed, writes denied
+      - AccountLimits.omni.sidero.dev # reads allowed, writes denied
       - AuthConfigs.omni.sidero.dev # reads allowed, writes denied
       - ClusterBootstrapStatuses.omni.sidero.dev # reads allowed, writes denied
       - ClusterConfigVersionContracts.omni.sidero.dev # reads allowed, writes denied

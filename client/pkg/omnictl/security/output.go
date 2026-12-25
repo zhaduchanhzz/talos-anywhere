@@ -19,7 +19,7 @@ import (
 )
 
 // outputFlag is the flag set shared by all security commands: how to render the fetched
-// artifact(s), mirroring `omnictl get`'s -o flag. json/yaml render the structured result value;
+// artifact(s), mirroring `tlsctl get`'s -o flag. json/yaml render the structured result value;
 // a command that also supports a human-readable default (scan's severity table) checks
 // f.format itself rather than going through write, since that shape isn't a plain encoding of
 // the same value.

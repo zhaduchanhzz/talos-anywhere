@@ -13,6 +13,7 @@ import CopyButton from '@/components/CopyButton/CopyButton.vue'
 import TIcon from '@/components/Icon/TIcon.vue'
 import StatusPill from '@/components/Status/StatusPill.vue'
 import TAlert from '@/components/TAlert.vue'
+import { t } from '@/i18n'
 import DeviceLink from '@/views/Disks/components/DeviceLink.vue'
 import DiskPartitionTable from '@/views/Disks/components/DiskPartitionTable.vue'
 import DiskUsageBar from '@/views/Disks/components/DiskUsageBar.vue'
@@ -172,7 +173,7 @@ const badgeClass = 'rounded bg-surface-inert px-tight py-micro text-xs text-cont
             class="mt-tight grid grid-cols-[auto_1fr] gap-x-compact gap-y-micro text-xs"
           >
             <template v-for="detail in details" :key="detail.label">
-              <dt class="text-content-secondary">{{ detail.label }}</dt>
+              <dt class="text-content-secondary">{{ t(detail.label) }}</dt>
               <dd class="min-w-0 space-y-micro">
                 <div
                   v-for="value in detail.values"
@@ -197,7 +198,7 @@ const badgeClass = 'rounded bg-surface-inert px-tight py-micro text-xs text-cont
             </p>
             <dl class="mt-tight grid grid-cols-[auto_1fr] gap-x-compact gap-y-micro text-xs">
               <template v-for="detail in smartDetails" :key="detail.label">
-                <dt class="text-content-secondary">{{ detail.label }}</dt>
+                <dt class="text-content-secondary">{{ t(detail.label) }}</dt>
                 <dd class="text-content-default">{{ detail.values.join(', ') }}</dd>
               </template>
             </dl>

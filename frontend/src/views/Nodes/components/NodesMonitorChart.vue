@@ -34,6 +34,7 @@ import type { Resource } from '@/api/grpc'
 import { EventType } from '@/api/omni/resources/resources.pb'
 import TIcon from '@/components/Icon/TIcon.vue'
 import TSpinner from '@/components/Spinner/TSpinner.vue'
+import { t } from '@/i18n'
 import { useResourceWatch, type WatchOptions } from '@/methods/useResourceWatch'
 import * as chart from '@/views/Nodes/lib/nodesMonitorChartMath'
 
@@ -224,7 +225,7 @@ const tipLeft = computed(() =>
 <template>
   <div class="flex flex-col">
     <div class="flex justify-between px-snug text-xs">
-      <span v-if="title" class="text-content-default">{{ title }}</span>
+      <span v-if="title" class="text-content-default">{{ t(title) }}</span>
       <span v-if="readout">{{ readout }}</span>
     </div>
 
@@ -353,7 +354,7 @@ const tipLeft = computed(() =>
               class="size-2 rounded-xs"
               :style="{ backgroundColor: row.color }"
             />
-            <span class="text-content-secondary">{{ row.label }}</span>
+            <span class="text-content-secondary">{{ t(row.label) }}</span>
             <span class="ml-auto">{{ row.value }}</span>
           </div>
         </div>

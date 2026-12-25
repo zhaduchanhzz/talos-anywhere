@@ -8,6 +8,7 @@ included in the LICENSE file.
 import { computed, type RenderFunction } from 'vue'
 
 import Card from '@/components/Card/Card.vue'
+import { t } from '@/i18n'
 
 const { sections } = defineProps<{
   title: string
@@ -31,7 +32,7 @@ const filteredSections = computed(() =>
 <template>
   <Card v-if="filteredSections.length > 0">
     <h3 class="px-compact pt-snug pb-tight text-sm font-medium text-content-emphasis">
-      {{ title }}
+      {{ t(title) }}
     </h3>
 
     <dl

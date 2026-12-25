@@ -79,9 +79,9 @@ context = {
 }
 ```
 
-### Omni Context Kinds
+### Talos Anywhere Context Kinds
 
-Omni context doesn't need any parameters as it doesn't proxy requests anywhere in that case.
+Talos Anywhere context doesn't need any parameters as it doesn't proxy requests anywhere in that case.
 
 ## Context helpers methods
 

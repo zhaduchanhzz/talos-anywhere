@@ -156,7 +156,7 @@ export const sanitizeLabelValue = (value: string): string => {
 
 const labelDescriptions: Record<string, string> = {
   [MachineStatusLabelInvalidState]:
-    'The machine is expected to be unallocated, but still has the configuration of a cluster.\nIt might be required to wipe the machine bypassing Omni.',
+    'The machine is expected to be unallocated, but still has the configuration of a cluster.\nIt might be required to wipe the machine bypassing Talos Anywhere.',
 }
 
 const dangerLabels = new Set([MachineStatusLabelInvalidState, MachineStatusLabelDisconnected])

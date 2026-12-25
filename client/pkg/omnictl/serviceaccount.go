@@ -84,7 +84,7 @@ var (
 		Use:     "renew <name>",
 		Aliases: []string{"r"},
 		Short:   "Renew a service account by registering a new public key to it",
-		Long:    "Renew a service account by registering a new public key to it. Existing keys remain valid until they expire, use 'omnictl serviceaccount revoke-key' to revoke them.",
+		Long:    "Renew a service account by registering a new public key to it. Existing keys remain valid until they expire, use 'tlsctl serviceaccount revoke-key' to revoke them.",
 		Args:    cobra.ExactArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
 			name := args[0]
@@ -199,7 +199,7 @@ var (
 	serviceAccountRevokeKeyCmd = &cobra.Command{
 		Use:   "revoke-key <name> <public-key-id>",
 		Short: "Revoke a single public key of a service account",
-		Long:  "Revoke a single public key of a service account. The key IDs can be listed with 'omnictl serviceaccount list'.",
+		Long:  "Revoke a single public key of a service account. The key IDs can be listed with 'tlsctl serviceaccount list'.",
 		Args:  cobra.ExactArgs(2),
 		RunE: func(_ *cobra.Command, args []string) error {
 			name, publicKeyID := args[0], args[1]

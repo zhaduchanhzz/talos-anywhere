@@ -308,7 +308,7 @@ func TestFactoryFailuresAreMapped(t *testing.T) {
 			name:            "credentials rejected",
 			factoryCode:     http.StatusUnauthorized,
 			expectedCode:    grpccodes.Unavailable,
-			expectedMessage: "image factory rejected Omni's credentials",
+			expectedMessage: "image factory rejected Talos Anywhere's credentials",
 		},
 		{
 			name:            "rate limited",

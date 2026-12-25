@@ -61,7 +61,7 @@ var talosCACmd = &cobra.Command{
 		return access.WithClient(func(ctx context.Context, client *client.Client, info access.ServerInfo) error {
 			if keyType != specs.RotateTalosCASpec_DEFAULT {
 				if !info.ServerSupports(1, 16) {
-					return fmt.Errorf("choosing the Talos CA key type requires Omni v1.16.0 or newer (server is %s)", info.Version)
+					return fmt.Errorf("choosing the Talos CA key type requires Talos Anywhere v1.16.0 or newer (server is %s)", info.Version)
 				}
 
 				_, rotationStatus, err := getClusterAndRotationStatus(ctx, client.Omni().State())
@@ -106,7 +106,7 @@ var etcdCACmd = &cobra.Command{
 	RunE: func(*cobra.Command, []string) error {
 		return access.WithClient(func(ctx context.Context, client *client.Client, info access.ServerInfo) error {
 			if !info.ServerSupports(1, 15) {
-				return fmt.Errorf("etcd CA rotation requires Omni v1.15.0 or newer (server is %s)", info.Version)
+				return fmt.Errorf("etcd CA rotation requires Talos Anywhere v1.15.0 or newer (server is %s)", info.Version)
 			}
 
 			return rotateCA(ctx, client, info, omni.NewRotateEtcdCA(secretCmdFlags.clusterName), specs.SecretRotationSpec_ETCD_CA, "etcd CA", nil)
@@ -129,7 +129,7 @@ func rotateCA[T resource.Resource](
 	ctx context.Context, client *client.Client, info access.ServerInfo, r T, component specs.SecretRotationSpec_Component, componentName string, update func(T),
 ) error {
 	if !info.ServerSupports(1, 6) {
-		return fmt.Errorf("cluster secret rotation requires Omni v1.6.0 or newer (server is %s)", info.Version)
+		return fmt.Errorf("cluster secret rotation requires Talos Anywhere v1.6.0 or newer (server is %s)", info.Version)
 	}
 
 	ctx, cancel := context.WithTimeout(ctx, rotateCmdFlags.waitTimeout)
@@ -259,7 +259,7 @@ func printSecretRotationStatus(ctx context.Context, st state.State, clusterName 
 
 func status(ctx context.Context, client *client.Client, info access.ServerInfo) error {
 	if !info.ServerSupports(1, 6) {
-		return fmt.Errorf("cluster secret rotation status requires Omni v1.6.0 or newer (server is %s)", info.Version)
+		return fmt.Errorf("cluster secret rotation status requires Talos Anywhere v1.6.0 or newer (server is %s)", info.Version)
 	}
 
 	ctx, cancel := context.WithTimeout(ctx, rotateCmdFlags.waitTimeout)

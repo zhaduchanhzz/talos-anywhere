@@ -13,14 +13,14 @@ title = "Behavior Changes"
 description = """\
 - The Kubernetes API load balancer of each cluster now listens only on the SideroLink address of Omni and on `127.0.0.1`, \
 instead of on all interfaces of the Omni host. Talos nodes and Omni itself are not affected.
-- `omnictl cluster import` now requires `--initial-talos-version`. It used the detected Talos version before, which for an \
+- `tlsctl cluster import` now requires `--initial-talos-version`. It used the detected Talos version before, which for an \
 upgraded cluster generated config patches that Talos rejected.
 - Config patches can no longer contain the `EtcdCAConfig` document (Talos 1.15) or the `cluster.etcd.ca` field, as both \
 carry the etcd CA with its private key.
 - Resource API requests can no longer set the owner of a resource, unless they come from an infrastructure provider.
 - Omni now limits the size of unauthenticated requests (auth, OIDC and SAML endpoints, SideroLink provisioning), HTTP \
 request bodies, decompressed resource specs and exposed service icons, and rate limits the OIDC authorize and consume endpoints.
-- `omnictl serviceaccount create` now requires `--role`. Before, it created a service account with the role Admin unless \
+- `tlsctl serviceaccount create` now requires `--role`. Before, it created a service account with the role Admin unless \
 `--use-user-role=false` was passed together with `--role`. The flag `--use-user-role` and the `use_user_role` field of the \
 `CreateServiceAccount` API are removed, and a request without a role is refused.
 """
@@ -51,7 +51,7 @@ The contract can be set from the cluster overview in the UI, with `talos.configC
 `ClusterConfigVersionContract` resource. By default the UI locks the cluster first, so the new configs are dry run before \
 they apply.
 
-See the [documentation](https://docs.siderolabs.com/omni/cluster-management/manage-the-talos-config-contract) for details.
+See the "Talos config contract" page of the built-in documentation for details.
 """
 
 [notes.locked-dry-run]

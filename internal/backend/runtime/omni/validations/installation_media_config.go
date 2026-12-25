@@ -107,7 +107,7 @@ func installationMediaConfigValidationOptions(st state.State) []validated.StateO
 				}
 
 				if !slices.Contains(configured, factoryURL) {
-					return fmt.Errorf("image factory %q is not configured in Omni", factoryURL)
+					return fmt.Errorf("image factory %q is not configured in Talos Anywhere", factoryURL)
 				}
 			}
 		}

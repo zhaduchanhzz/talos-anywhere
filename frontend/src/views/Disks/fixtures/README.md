@@ -40,7 +40,7 @@ talosctl -n <machine> df -b   # talosctl 1.15+: SIZE, USED, AVAILABLE and MOUNT 
 
 ## Capturing a machine
 
-Read each resource type from the machine as JSON, through Omni or directly:
+Read each resource type from the machine as JSON, through Talos Anywhere or directly:
 
 ```sh
 for t in disks blockdevices discoveredvolumes volumestatuses lvmlogicalvolumestatuses \

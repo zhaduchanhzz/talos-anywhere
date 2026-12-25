@@ -9,6 +9,7 @@ import { useIntervalFn, useNow } from '@vueuse/core'
 import { computed } from 'vue'
 
 import type { MachineOperationStatusSpec } from '@/api/omni/specs/omni.pb'
+import { t } from '@/i18n'
 import { machineOperationDescription } from '@/methods/machineOperation'
 
 const { operation } = defineProps<{
@@ -22,7 +23,7 @@ const description = computed(() => machineOperationDescription(operation, now.va
 
 <template>
   <div class="flex max-w-md flex-col gap-tight">
-    <p>{{ description }}</p>
+    <p>{{ t(description) }}</p>
     <p v-if="operation.message" class="font-mono wrap-anywhere">
       {{ operation.message }}
     </p>

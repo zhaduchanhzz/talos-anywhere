@@ -71,7 +71,7 @@ SIDEROLINK_DEV_JOIN_TOKEN="${JOIN_TOKEN}" \
   --omni.stable-talos-version="${STABLE_TALOS_VERSION}" \
   --omni.kubernetes-version="${KUBERNETES_VERSION}" \
   --omni.another-kubernetes-version="${ANOTHER_KUBERNETES_VERSION}" \
-  --omni.omnictl-path="${ARTIFACTS}/omnictl-linux-amd64" \
+  --omni.omnictl-path="${ARTIFACTS}/tlsctl-linux-amd64" \
   --omni.expected-machines=30 \
   --omni.provision-config-file=hack/test/provisionconfig.yaml \
   --omni.run-stats-check \

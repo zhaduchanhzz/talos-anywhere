@@ -12,11 +12,12 @@ import { Runtime } from '@/api/common/omni.pb'
 import type { SiderolinkAPIConfigSpec } from '@/api/omni/specs/siderolink.pb'
 import { APIConfigType, ConfigID, DefaultNamespace } from '@/api/resources'
 import TAlert from '@/components/TAlert.vue'
+import { t } from '@/i18n'
 import { useResourceGet } from '@/methods/useResourceGet'
 
 const {
   talosVersion,
-  message = "Talos below 1.12 cannot embed it in boot media. If Omni's machine API uses a certificate signed by this CA, machines booting this media cannot join Omni.",
+  message = "Talos below 1.12 cannot embed it in boot media. If Talos Anywhere's machine API uses a certificate signed by this CA, machines booting this media cannot join Talos Anywhere.",
 } = defineProps<{ talosVersion?: string; message?: string }>()
 
 const { data: apiConfig } = useResourceGet<SiderolinkAPIConfigSpec>({
@@ -39,7 +40,11 @@ const show = computed(
 </script>
 
 <template>
-  <TAlert v-if="show" type="warn" title="This Talos version cannot carry Omni's custom CA">
-    {{ message }}
+  <TAlert
+    v-if="show"
+    type="warn"
+    title="This Talos version cannot carry Talos Anywhere's custom CA"
+  >
+    {{ t(message) }}
   </TAlert>
 </template>

@@ -36,7 +36,7 @@ const (
 	configPatchIDPrefix = "000-initial-machine-config-"
 
 	configPatchName        = "initial-machine-config"
-	configPatchDescription = "Machine configuration the machine connected to Omni with, captured on its first connection."
+	configPatchDescription = "Machine configuration the machine connected to Talos Anywhere with, captured on its first connection."
 )
 
 // Reader reads the configuration a machine currently runs, by machine ID.

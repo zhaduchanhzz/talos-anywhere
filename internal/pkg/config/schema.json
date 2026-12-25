@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Params",
-  "description": "Params is the Omni configuration root object.",
+  "description": "Params is the Talos Anywhere configuration root object.",
   "type": "object",
   "required": [
     "account",
@@ -27,7 +27,7 @@
       "$ref": "#/definitions/Account"
     },
     "services": {
-      "description": "Services contains configuration for various services run by Omni.",
+      "description": "Services contains configuration for various services run by Talos Anywhere.",
       "$ref": "#/definitions/Services"
     },
     "auth": {
@@ -43,7 +43,7 @@
       "$ref": "#/definitions/Storage"
     },
     "etcdBackup": {
-      "description": "EtcdBackup contains etcd backup configuration for the clusters on Omni.",
+      "description": "EtcdBackup contains etcd backup configuration for the clusters on Talos Anywhere.",
       "$ref": "#/definitions/EtcdBackup"
     },
     "registries": {
@@ -55,11 +55,11 @@
       "$ref": "#/definitions/Debug"
     },
     "features": {
-      "description": "Features contains feature flags to enable/disable various Omni features.",
+      "description": "Features contains feature flags to enable/disable various Talos Anywhere features.",
       "$ref": "#/definitions/Features"
     },
     "eulaAccept": {
-      "description": "EulaAccept is used to accept the End User License Agreement (https://siderolabs.com/eula/) on behalf of this Omni instance. Omni does not start until the agreement is accepted. Once accepted, it stays accepted, so these values are only needed on the first start.",
+      "description": "EulaAccept is used to accept the End User License Agreement (https://siderolabs.com/eula/) on behalf of this Talos Anywhere instance. Talos Anywhere does not start until the agreement is accepted. Once accepted, it stays accepted, so these values are only needed on the first start.",
       "$ref": "#/definitions/EulaAccept"
     },
     "support": {
@@ -67,7 +67,7 @@
       "$ref": "#/definitions/Support"
     },
     "trustedRootsFile": {
-      "description": "TrustedRootsFile is the path of a PEM file with the certificates of the organization's own root and intermediate CAs. Omni adds them to the configuration of every machine, so that machines trust Omni, the Image Factory and other services serving certificates signed by these CAs. Boot media for Talos 1.12 and later carry them from the first boot. Boot media for older Talos versions cannot carry them, so machines booting from such media cannot connect to Omni while its machine API serves a certificate signed by these CAs. Put only the organization's CAs in the file, not a system CA bundle: Omni copies the whole file into every machine configuration. This setting does not make Omni itself trust these CAs. Add them to the trust store of the Omni container too, e.g., by mounting the file as a single file into /etc/ssl/certs/, which adds them to the public CAs instead of replacing them.",
+      "description": "TrustedRootsFile is the path of a PEM file with the certificates of the organization's own root and intermediate CAs. Talos Anywhere adds them to the configuration of every machine, so that machines trust Talos Anywhere, the Image Factory and other services serving certificates signed by these CAs. Boot media for Talos 1.12 and later carry them from the first boot. Boot media for older Talos versions cannot carry them, so machines booting from such media cannot connect to Talos Anywhere while its machine API serves a certificate signed by these CAs. Put only the organization's CAs in the file, not a system CA bundle: Talos Anywhere copies the whole file into every machine configuration. This setting does not make Talos Anywhere itself trust these CAs. Add them to the trust store of the Talos Anywhere container too, e.g., by mounting the file as a single file into /etc/ssl/certs/, which adds them to the public CAs instead of replacing them.",
       "x-cli-flag": "trusted-roots-file",
       "type": "string"
     }
@@ -111,7 +111,7 @@
           "$ref": "#/definitions/Posthog"
         },
         "maxRegisteredMachines": {
-          "description": "MaxRegisteredMachines is the maximum number of registered machines allowed. 0 means unlimited.",
+          "description": "MaxRegisteredMachines is the maximum number of registered machines allowed. 0 means unlimited. Applies until the limits are changed at runtime through the AccountLimits resource.",
           "type": "integer",
           "minimum": 0,
           "x-cli-flag": "account-max-registered-machines",
@@ -156,7 +156,7 @@
       "properties": {
         "talos": {
           "type": "string",
-          "description": "Talos is the Talos installer registry configuration.\n\nDeprecated: unused, Omni always installs from an image factory.",
+          "description": "Talos is the Talos installer registry configuration.\n\nDeprecated: unused, Talos Anywhere always installs from an image factory.",
           "x-cli-flag": "talos-installer-registry",
           "deprecated": true,
           "minLength": 1,
@@ -268,7 +268,7 @@
           "type": "string"
         },
         "machineTokenTTL": {
-          "description": "MachineTokenTTL is the lifetime of the tokens Omni creates for the machines to pull images from the Image Factory Enterprise service. When it is not set, the factory records the token, gives it the default lifetime and counts it against the token limit of the organization. When it is set, the token is short-lived and the factory does not record it. This is meant for test setups where Omni instances come and go.",
+          "description": "MachineTokenTTL is the lifetime of the tokens Talos Anywhere creates for the machines to pull images from the Image Factory Enterprise service. When it is not set, the factory records the token, gives it the default lifetime and counts it against the token limit of the organization. When it is set, the token is short-lived and the factory does not record it. This is meant for test setups where Talos Anywhere instances come and go.",
           "type": "string",
           "pattern": "^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$",
           "x-pattern-message": "must be a valid Go duration (e.g., '10s', '1h30m')",
@@ -320,7 +320,7 @@
           "$ref": "#/definitions/KubernetesProxyService"
         },
         "siderolink": {
-          "description": "Siderolink contains SideroLink service configuration. It is the service responsible for node<>Omni connectivity via WireGuard.",
+          "description": "Siderolink contains SideroLink service configuration. It is the service responsible for node<>Talos Anywhere connectivity via WireGuard.",
           "$ref": "#/definitions/SiderolinkService"
         },
         "machineAPI": {
@@ -338,7 +338,7 @@
           "$ref": "#/definitions/LocalResourceService"
         },
         "embeddedDiscoveryService": {
-          "description": "EmbeddedDiscoveryService contains embedded discovery service configuration. Omni can run an embedded discovery service to allow nodes to discover each other, instead of them resorting to discovery.talos.dev.",
+          "description": "EmbeddedDiscoveryService contains embedded discovery service configuration. Talos Anywhere can run an embedded discovery service to allow nodes to discover each other, instead of them resorting to discovery.talos.dev.",
           "$ref": "#/definitions/EmbeddedDiscoveryService"
         },
         "loadBalancer": {
@@ -346,7 +346,7 @@
           "$ref": "#/definitions/LoadBalancerService"
         },
         "workloadProxy": {
-          "description": "WorkloadProxy contains workload proxy service configuration. It is responsible for exposing workloads run on the clusters via Omni to the outside world.",
+          "description": "WorkloadProxy contains workload proxy service configuration. It is responsible for exposing workloads run on the clusters via Talos Anywhere to the outside world.",
           "$ref": "#/definitions/WorkloadProxy"
         }
       }
@@ -456,7 +456,7 @@
           "type": "boolean"
         },
         "disconnectTalosBelow": {
-          "description": "DisconnectTalosBelow confirms that the machines running Talos versions below this version can be disconnected from Omni. The value must be in the major.minor.0 format (e.g., 1.6.0) and cannot be higher than the Talos version floor (currently 1.6.0). When it is set, Omni disconnects the machines running Talos versions below the floor. When a future Omni release raises the floor, Omni will refuse to start if there are machines running Talos versions between this value and the new floor.",
+          "description": "DisconnectTalosBelow confirms that the machines running Talos versions below this version can be disconnected from Talos Anywhere. The value must be in the major.minor.0 format (e.g., 1.6.0) and cannot be higher than the Talos version floor (currently 1.6.0). When it is set, Talos Anywhere disconnects the machines running Talos versions below the floor. When a future Talos Anywhere release raises the floor, Talos Anywhere will refuse to start if there are machines running Talos versions between this value and the new floor.",
           "x-cli-flag": "siderolink-disconnect-talos-below",
           "type": "string",
           "pattern": "^[0-9]+\\.[0-9]+\\.0$",
@@ -468,7 +468,7 @@
           "type": "boolean"
         },
         "eventSinkPort": {
-          "description": "EventSinkPort is the port to be used by the nodes to publish their events over SideroLink to Omni.",
+          "description": "EventSinkPort is the port to be used by the nodes to publish their events over SideroLink to Talos Anywhere.",
           "x-cli-flag": "event-sink-port",
           "type": "integer",
           "default": 8090,
@@ -477,7 +477,7 @@
           }
         },
         "logServerPort": {
-          "description": "LogServerPort is the port to be used by the nodes to send their logs over SideroLink to Omni.",
+          "description": "LogServerPort is the port to be used by the nodes to send their logs over SideroLink to Talos Anywhere.",
           "x-cli-flag": "log-server-port",
           "type": "integer",
           "default": 8092,
@@ -692,7 +692,7 @@
       "type": "object",
       "properties": {
         "subdomain": {
-          "description": "Subdomain is the subdomain used by the workload proxy service to expose workloads. By default, it lives at the same level as Omni (e.g., \"omni-apps.example.com\" for Omni at \"omni.example.com\"). When useOmniSubdomain is true, it is placed under Omni's domain instead (e.g., \"proxy.omni.example.com\"). When useOmniSubdomain is true and subdomain is empty, services are exposed directly as subdomains of Omni (e.g., \"grafana.omni.example.com\").",
+          "description": "Subdomain is the subdomain used by the workload proxy service to expose workloads. By default, it lives at the same level as Talos Anywhere (e.g., \"omni-apps.example.com\" for Talos Anywhere at \"omni.example.com\"). When useOmniSubdomain is true, it is placed under Talos Anywhere's domain instead (e.g., \"proxy.omni.example.com\"). When useOmniSubdomain is true and subdomain is empty, services are exposed directly as subdomains of Talos Anywhere (e.g., \"grafana.omni.example.com\").",
           "x-cli-flag": "workload-proxying-subdomain",
           "type": "string",
           "pattern": "^([a-z0-9]([a-z0-9.-]*[a-z0-9])?)?$",
@@ -724,7 +724,7 @@
           }
         },
         "useOmniSubdomain": {
-          "description": "UseOmniSubdomain controls whether the workload proxy subdomain is placed under Omni's own domain (as a subdomain) rather than as a sibling. When true, the proxy domain becomes '<subdomain>.<omni-domain>' instead of '<subdomain>.<parent-of-omni-domain>'. This also simplifies exposed service URLs to '<alias>.<proxy-domain>' (without the instance name) and allows dashes in service aliases. When true and subdomain is empty, services are exposed directly as subdomains of Omni (e.g., '<alias>.<omni-domain>').",
+          "description": "UseOmniSubdomain controls whether the workload proxy subdomain is placed under Talos Anywhere's own domain (as a subdomain) rather than as a sibling. When true, the proxy domain becomes '<subdomain>.<omni-domain>' instead of '<subdomain>.<parent-of-omni-domain>'. This also simplifies exposed service URLs to '<alias>.<proxy-domain>' (without the instance name) and allows dashes in service aliases. When true and subdomain is empty, services are exposed directly as subdomains of Talos Anywhere (e.g., '<alias>.<omni-domain>').",
           "x-cli-flag": "workload-proxying-use-omni-subdomain",
           "type": "boolean"
         }
@@ -874,7 +874,7 @@
           "$ref": "#/definitions/OIDC"
         },
         "initialUsers": {
-          "description": "InitialUsers is a list of emails which should be created as admins when Omni is run for the first time.",
+          "description": "InitialUsers is a list of emails which should be created as admins when Talos Anywhere is run for the first time.",
           "x-cli-flag": "initial-users",
           "type": "array",
           "items": {
@@ -882,12 +882,12 @@
           }
         },
         "recoveryAdmin": {
-          "description": "RecoveryAdmin is the email of a user raised to the Admin role on every Omni start. The user must already exist. Once configured, identity label rules never lower its role, for both SAML and OIDC logins. Intended as a break-glass path when a misconfigured rule removes admin access from everyone.",
+          "description": "RecoveryAdmin is the email of a user raised to the Admin role on every Talos Anywhere start. The user must already exist. Once configured, identity label rules never lower its role, for both SAML and OIDC logins. Intended as a break-glass path when a misconfigured rule removes admin access from everyone.",
           "x-cli-flag": "recovery-admin",
           "type": "string"
         },
         "requireReauthForNewKeys": {
-          "description": "RequireReauthForNewKeys makes every new public key (for the UI, the CLI or the workload proxy) require a fresh login at the identity provider. When it is off, the identity provider may reuse its existing session, so its own session policy applies. After an Omni logout, the next login from the same browser asks the identity provider for a fresh login, so that switching users keeps working.",
+          "description": "RequireReauthForNewKeys makes every new public key (for the UI, the CLI or the workload proxy) require a fresh login at the identity provider. When it is off, the identity provider may reuse its existing session, so its own session policy applies. After a Talos Anywhere logout, the next login from the same browser asks the identity provider for a fresh login, so that switching users keeps working.",
           "x-cli-flag": "auth-require-reauth-for-new-keys",
           "type": "boolean",
           "default": true,
@@ -900,12 +900,12 @@
           "$ref": "#/definitions/KeyPrunerConfig"
         },
         "suspended": {
-          "description": "Suspended is whether the Omni account is suspended. If true, Omni will run on read-only mode with a warning banner displayed in the UI.",
+          "description": "Suspended is whether the Talos Anywhere account is suspended. If true, Talos Anywhere will run on read-only mode with a warning banner displayed in the UI.",
           "x-cli-flag": "suspended",
           "type": "boolean"
         },
         "initialServiceAccount": {
-          "description": "InitialServiceAccount contains configuration for the initial service account created when Omni is run for the first time.",
+          "description": "InitialServiceAccount contains configuration for the initial service account created when Talos Anywhere is run for the first time.",
           "$ref": "#/definitions/InitialServiceAccount"
         },
         "limits": {
@@ -918,7 +918,7 @@
       "type": "object",
       "properties": {
         "maxUsers": {
-          "description": "MaxUsers is the maximum number of users allowed. 0 means unlimited.",
+          "description": "MaxUsers is the maximum number of users allowed. 0 means unlimited. Applies until the limits are changed at runtime through the AccountLimits resource.",
           "x-cli-flag": "auth-max-users",
           "type": "integer",
           "minimum": 0,
@@ -927,7 +927,7 @@
           }
         },
         "maxServiceAccounts": {
-          "description": "MaxServiceAccounts is the maximum number of service accounts allowed. 0 means unlimited.",
+          "description": "MaxServiceAccounts is the maximum number of service accounts allowed. 0 means unlimited. Applies until the limits are changed at runtime through the AccountLimits resource.",
           "x-cli-flag": "auth-max-service-accounts",
           "type": "integer",
           "minimum": 0,
@@ -1048,7 +1048,7 @@
       },
       "properties": {
         "labelRules": {
-          "description": "LabelRules defines mapping of SAML assertion attributes into Omni identity labels.",
+          "description": "LabelRules defines mapping of SAML assertion attributes into Talos Anywhere identity labels.",
           "x-cli-flag": "auth-saml-label-rules",
           "type": "object",
           "additionalProperties": {
@@ -1079,7 +1079,7 @@
           "type": "string"
         },
         "allowIdpInitiated": {
-          "description": "AllowIDPInitiated accepts assertions the IdP sends without a matching AuthnRequest, as in logins started from an IdP app launcher. Turning it off makes Omni reject any response that does not answer a request it sent.",
+          "description": "AllowIDPInitiated accepts assertions the IdP sends without a matching AuthnRequest, as in logins started from an IdP app launcher. Turning it off makes Talos Anywhere reject any response that does not answer a request it sent.",
           "x-cli-flag": "auth-saml-allow-idp-initiated",
           "type": "boolean",
           "default": true,
@@ -1093,7 +1093,7 @@
           "type": "boolean"
         },
         "certFile": {
-          "description": "CertFile is the path to the PEM certificate Omni uses to sign SAML requests. When it is set together with the key (.keyFile), Omni signs both the AuthnRequest and the LogoutRequest, and advertises the certificate in its metadata at /saml/metadata. The certificate has to be registered at the IdP before it is set, otherwise the IdP rejects the login. Some IdPs start encrypting assertions once the metadata carries the certificate. Omni decrypts them with the key.",
+          "description": "CertFile is the path to the PEM certificate Talos Anywhere uses to sign SAML requests. When it is set together with the key (.keyFile), Talos Anywhere signs both the AuthnRequest and the LogoutRequest, and advertises the certificate in its metadata at /saml/metadata. The certificate has to be registered at the IdP before it is set, otherwise the IdP rejects the login. Some IdPs start encrypting assertions once the metadata carries the certificate. Talos Anywhere decrypts them with the key.",
           "x-cli-flag": "auth-saml-cert",
           "type": "string",
           "minLength": 1
@@ -1165,7 +1165,7 @@
           }
         },
         "enabled": {
-          "description": "Enabled controls whether the initial service account is created. This happens only on the first start of Omni.",
+          "description": "Enabled controls whether the initial service account is created. This happens only on the first start of Talos Anywhere.",
           "x-cli-flag": "create-initial-service-account",
           "type": "boolean",
           "default": false,
@@ -1185,7 +1185,7 @@
       ],
       "properties": {
         "level": {
-          "description": "Level is the log level for the Omni application logger. Defaults to info, debug for debug builds.",
+          "description": "Level is the log level for the Talos Anywhere application logger. Defaults to info, debug for debug builds.",
           "x-cli-flag": "log-level",
           "type": "string",
           "enum": ["debug", "info", "warn", "error"],
@@ -1194,7 +1194,7 @@
           }
         },
         "format": {
-          "description": "Format is the log format for the Omni application logger. text uses a human-readable colored format (development), json uses structured JSON output (production). Defaults to text for debug builds, json otherwise.",
+          "description": "Format is the log format for the Talos Anywhere application logger. text uses a human-readable colored format (development), json uses structured JSON output (production). Defaults to text for debug builds, json otherwise.",
           "x-cli-flag": "log-format",
           "type": "string",
           "enum": ["text", "json"],
@@ -1505,7 +1505,7 @@
           }
         },
         "internal": {
-          "description": "Internal contains write-bytes throttle settings for operations performed by Omni's in-process controllers. Throttling internal callers naturally caps controller-driven write storms at the configured budget — see CLAUDE.md for the design rationale.",
+          "description": "Internal contains write-bytes throttle settings for operations performed by Talos Anywhere's in-process controllers. Throttling internal callers naturally caps controller-driven write storms at the configured budget — see CLAUDE.md for the design rationale.",
           "$ref": "#/definitions/EtcdClassWriteRateLimit",
           "properties": {
             "writeBytesPerSecond": { "x-cli-flag": "storage-rate-limits-etcd-internal-write-bytes-per-second" },
@@ -1790,7 +1790,7 @@
           "type": "boolean"
         },
         "embeddedCertFile": {
-          "description": "EmbeddedCertFile is the path to the TLS certificate file for the embedded etcd server. When it is not set, the embedded etcd server does not listen on any address, Omni connects to it in-memory.",
+          "description": "EmbeddedCertFile is the path to the TLS certificate file for the embedded etcd server. When it is not set, the embedded etcd server does not listen on any address, Talos Anywhere connects to it in-memory.",
           "x-cli-flag": "etcd-embedded-cert-path",
           "type": "string",
           "minLength": 1
@@ -1808,7 +1808,7 @@
           "minLength": 1
         },
         "runElections": {
-          "description": "RunElections controls whether the embedded etcd server should run leader elections. Should be false for single-node Omni installations.",
+          "description": "RunElections controls whether the embedded etcd server should run leader elections. Should be false for single-node Talos Anywhere installations.",
           "type": "boolean",
           "default": false,
           "goJSONSchema": {
@@ -1992,7 +1992,7 @@
           "type": "boolean"
         },
         "enableBreakGlassConfigs": {
-          "description": "EnableBreakGlassConfigs controls whether break-glass machine configurations are enabled. Break-glass configs allow direct access to the machines without going through Omni. Recommended to be disabled.",
+          "description": "EnableBreakGlassConfigs controls whether break-glass machine configurations are enabled. Break-glass configs allow direct access to the machines without going through Talos Anywhere. Recommended to be disabled.",
           "x-cli-flag": "enable-break-glass-configs",
           "type": "boolean"
         },
@@ -2006,7 +2006,7 @@
           }
         },
         "enableClusterImport": {
-          "description": "EnableClusterImport controls whether the cluster import feature is enabled. When enabled, users can import existing Talos clusters into Omni.",
+          "description": "EnableClusterImport controls whether the cluster import feature is enabled. When enabled, users can import existing Talos clusters into Talos Anywhere.",
           "x-cli-flag": "enable-cluster-import",
           "type": "boolean",
           "default": true,
@@ -2029,7 +2029,7 @@
       },
       "properties": {
         "name": {
-          "description": "Name is the full name of the person accepting the End User License Agreement (https://siderolabs.com/eula/) on behalf of this Omni instance. Omni does not start until the agreement is accepted.",
+          "description": "Name is the full name of the person accepting the End User License Agreement (https://siderolabs.com/eula/) on behalf of this Talos Anywhere instance. Talos Anywhere does not start until the agreement is accepted.",
           "x-cli-flag": "eula-accept-name",
           "type": "string",
           "goJSONSchema": {
@@ -2037,7 +2037,7 @@
           }
         },
         "email": {
-          "description": "Email is the email address of the person accepting the End User License Agreement (https://siderolabs.com/eula/) on behalf of this Omni instance. Omni does not start until the agreement is accepted.",
+          "description": "Email is the email address of the person accepting the End User License Agreement (https://siderolabs.com/eula/) on behalf of this Talos Anywhere instance. Talos Anywhere does not start until the agreement is accepted.",
           "x-cli-flag": "eula-accept-email",
           "type": "string",
           "goJSONSchema": {
@@ -2062,7 +2062,7 @@
           }
         },
         "officeHours": {
-          "description": "OfficeHours contains the configuration for the monthly office hours shown in the help modal.",
+          "description": "OfficeHours contains the configuration for the monthly office hours. The API returns them, the UI does not show them.",
           "$ref": "#/definitions/OfficeHours"
         }
       }
@@ -2083,7 +2083,7 @@
           "description": "Description is the calendar event description.",
           "x-cli-flag": "office-hours-description",
           "type": "string",
-          "default": "A monthly meeting to chat with Sidero Labs engineers about Talos, Omni, and more.",
+          "default": "A monthly meeting to chat with Sidero Labs engineers about Talos and more.",
           "goJSONSchema": {
             "pointer": true
           }

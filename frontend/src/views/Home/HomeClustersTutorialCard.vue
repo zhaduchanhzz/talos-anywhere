@@ -30,7 +30,7 @@ const { canCreateClusters } = usePermissions()
         Read
         <a
           class="link-primary"
-          :href="getDocsLink('omni', '/reference/cluster-templates')"
+          :href="getDocsLink('platform', 'cluster-templates')"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -43,7 +43,7 @@ const { canCreateClusters } = usePermissions()
         Read
         <a
           class="link-primary"
-          :href="getDocsLink('omni', '/getting-started/create-a-cluster')"
+          :href="getDocsLink('platform', 'create-cluster')"
           target="_blank"
           rel="noopener noreferrer"
         >

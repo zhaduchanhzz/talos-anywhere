@@ -184,7 +184,7 @@ func applyConfigFromBytes(ctx context.Context, client *client.Client, serverInfo
 	return nil
 }
 
-// withVersionHint adds a hint to a decoding error when omnictl and the backend differ in major or minor version,
+// withVersionHint adds a hint to a decoding error when tlsctl and the backend differ in major or minor version,
 // as a resource type added or removed in between is registered in only one of them.
 func withVersionHint(err error, serverInfo access.ServerInfo) error {
 	clientVersion, parseErr := semver.ParseTolerant(version.Tag)
@@ -194,7 +194,7 @@ func withVersionHint(err error, serverInfo access.ServerInfo) error {
 		return err
 	}
 
-	return fmt.Errorf("%w (omnictl %s differs from the backend %s, the resource type might be registered in only one of them, use a matching omnictl)",
+	return fmt.Errorf("%w (tlsctl %s differs from the backend %s, the resource type might be registered in only one of them, use a matching tlsctl)",
 		err, clientVersion, backendVersion)
 }
 

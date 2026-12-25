@@ -18,6 +18,7 @@ import { type RouteLocationRaw, RouterLink, useRoute, useRouter } from 'vue-rout
 
 import TSelectList from '@/components/SelectList/TSelectList.vue'
 import Tooltip from '@/components/Tooltip/Tooltip.vue'
+import { t } from '@/i18n'
 import { cn } from '@/methods/utils'
 
 import TButtonGroupItem from './primitives/TButtonGroupItem.vue'
@@ -97,7 +98,7 @@ const select = (label: string) => {
                         :aria-current="isExactActive ? 'page' : undefined"
                         :data-state="isExactActive ? 'checked' : 'unchecked'"
                       >
-                        {{ item.label }}
+                        {{ t(item.label) }}
                       </span>
                     </TButtonGroupItem>
                   </Tooltip>
@@ -111,7 +112,7 @@ const select = (label: string) => {
                       :aria-current="isExactActive ? 'page' : undefined"
                       :data-state="isExactActive ? 'checked' : 'unchecked'"
                     >
-                      {{ item.label }}
+                      {{ t(item.label) }}
                     </span>
 
                     <NavigationMenuLink v-else as-child :active="isExactActive">
@@ -120,7 +121,7 @@ const select = (label: string) => {
                         :data-state="isExactActive ? 'checked' : 'unchecked'"
                         @click="navigate"
                       >
-                        {{ item.label }}
+                        {{ t(item.label) }}
                       </a>
                     </NavigationMenuLink>
                   </TButtonGroupItem>

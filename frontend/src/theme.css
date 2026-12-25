@@ -1,0 +1,137 @@
+/*
+Copyright (c) 2026 Sidero Labs, Inc.
+
+Use of this software is governed by the Business Source License
+included in the LICENSE file.
+*/
+
+/*
+The Talos Anywhere colours, taken from the logo: navy planes with a cyan accent
+on dark, cool greys with a blue accent on light. Everything here overrides a
+token of @siderolabs/talos-design-system, so it must be imported after its
+tokens.css.
+
+vite-theme-init.ts reads the page and chrome planes (steps 0 and 1) of each
+scale from this file for the first paint. Keep colours as hex or rgba(): Monaco
+parses nothing else.
+*/
+:root {
+  /* Dark planes and text */
+  --talos-ink-0: #050b1a;
+  --talos-ink-1: #081124;
+  --talos-ink-2: #0d1a33;
+  --talos-ink-3: #12213e;
+  --talos-ink-4: #1a2d50;
+  --talos-ink-5: #24395f;
+  --talos-ink-6: #5a6a86;
+  --talos-ink-7: #8797b2;
+  --talos-ink-8: #a5b4cc;
+  --talos-ink-9: #c7d2e4;
+  --talos-ink-10: #f2f6fd;
+
+  /* Light planes and text */
+  --talos-cream-0: #edf2f9;
+  --talos-cream-1: #f4f7fc;
+  --talos-cream-2: #ffffff;
+  --talos-cream-3: #e9eff7;
+  --talos-cream-4: #dde6f1;
+  --talos-cream-5: #c9d5e5;
+  --talos-cream-6: #8391a7;
+  --talos-cream-7: #586579;
+  --talos-cream-8: #414e63;
+  --talos-cream-9: #2a374c;
+  --talos-cream-10: #0b1730;
+
+  /* Dim planes and text */
+  --talos-dusk-0: #111b30;
+  --talos-dusk-1: #152038;
+  --talos-dusk-2: #192640;
+  --talos-dusk-3: #1e2d4b;
+  --talos-dusk-4: #26385b;
+  --talos-dusk-5: #304468;
+  --talos-dusk-6: #66758f;
+  --talos-dusk-7: #93a2ba;
+  --talos-dusk-8: #aab8ce;
+  --talos-dusk-9: #c6d0e1;
+  --talos-dusk-10: #e6ecf6;
+
+  /* Status tints on dark: the status fill mixed into the card */
+  --talos-green-7: #144a3f;
+  --talos-green-8: #11353a;
+  --talos-amber-7: #615345;
+  --talos-amber-8: #36373e;
+  --talos-scarlet-7: #5e2e3a;
+  --talos-scarlet-8: #362637;
+
+  /* Info, in the cool grey of the planes */
+  --talos-stone-1: #aebbd0;
+  --talos-stone-2: #5f7089;
+  --talos-stone-3: #53617a;
+  --talos-stone-graphic: #72829b;
+  --talos-stone-chart: #8494ac;
+}
+
+:root,
+[data-theme='dim'] {
+  --talos-highlight-match: #192c4c;
+  --talos-highlight-added: #102f39;
+  --talos-highlight-added-emphasis: #13463e;
+  --talos-highlight-removed: #312437;
+  --talos-highlight-removed-emphasis: #562c39;
+}
+
+:root {
+  --talos-surface-scrim: rgba(5, 11, 26, 0.8);
+
+  /* The cyan is bright, so its label is navy */
+  --talos-content-on-accent: #04102b;
+  --talos-border-accent: #12c8ee;
+  --talos-border-focus: rgba(18, 200, 238, 0.45);
+  --talos-accent-default: #12c8ee;
+  --talos-accent-hover: #4fe3f5;
+  --talos-accent-text: #5cddf5;
+  --talos-accent-fill: #12c8ee;
+  --talos-accent-fill-hover: rgba(18, 200, 238, 0.9);
+  --talos-accent-fill-active: #0a9fc6;
+  --talos-accent-subtle: rgba(18, 200, 238, 0.16);
+  --talos-accent-gradient: linear-gradient(90deg, #00e5d0 0%, #12c8ee 51%, #4da3ff 100%);
+  --talos-accent-gradient-fill: linear-gradient(90deg, #00e5d0 0%, #12c8ee 51%, #4da3ff 100%);
+  --talos-shadow-focus: 0 0 0 3px rgba(18, 200, 238, 0.45);
+}
+
+[data-theme='dim'] {
+  --talos-surface-scrim: rgba(17, 27, 48, 0.8);
+
+  --talos-content-on-accent: #04102b;
+  --talos-border-accent: #2bc4e6;
+  --talos-border-focus: rgba(43, 196, 230, 0.45);
+  --talos-accent-default: #2bc4e6;
+  --talos-accent-hover: #5fddf2;
+  --talos-accent-text: #6adcf2;
+  --talos-accent-fill: #2bc4e6;
+  --talos-accent-fill-hover: rgba(43, 196, 230, 0.9);
+  --talos-accent-fill-active: #1aa0c2;
+  --talos-accent-subtle: rgba(43, 196, 230, 0.16);
+  --talos-accent-gradient: linear-gradient(90deg, #22d9c8 0%, #2bc4e6 51%, #5aa9ff 100%);
+  --talos-accent-gradient-fill: linear-gradient(90deg, #22d9c8 0%, #2bc4e6 51%, #5aa9ff 100%);
+  --talos-shadow-focus: 0 0 0 3px rgba(43, 196, 230, 0.45);
+}
+
+[data-theme='light'] {
+  --talos-surface-scrim: rgba(11, 23, 48, 0.55);
+
+  /* Cyan is too light for a white label, so light uses the blue of the logo */
+  --talos-content-on-accent: #ffffff;
+  --talos-border-accent: #0a6fdb;
+  --talos-border-focus: rgba(10, 111, 219, 0.35);
+  --talos-accent-default: #0a6fdb;
+  --talos-accent-hover: #0b4fa3;
+  --talos-accent-text: #0a5cbf;
+  --talos-accent-fill: #0b66cf;
+  --talos-accent-fill-hover: rgba(11, 102, 207, 0.9);
+  --talos-accent-fill-active: #0a3f87;
+  --talos-accent-subtle: rgba(10, 111, 219, 0.1);
+  --talos-accent-gradient: linear-gradient(90deg, #0b7a93 0%, #0e74b8 51%, #0b66cf 100%);
+  --talos-accent-gradient-fill: linear-gradient(90deg, #0b7a93 0%, #0e74b8 51%, #0b66cf 100%);
+  --talos-shadow-focus: 0 0 0 3px rgba(10, 111, 219, 0.35);
+}

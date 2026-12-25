@@ -141,7 +141,7 @@ func TestClusterValidation(t *testing.T) { //nolint:gocognit,maintidx
 				kubernetesVersion: "1.30.0",
 				shouldFail:        true,
 				errorIs:           validated.IsValidationError,
-				errorContains:     "is not supported by this Omni release",
+				errorContains:     "is not supported by this Talos Anywhere release",
 			},
 			{
 				name:          "unsupported kubernetes version",
@@ -337,7 +337,7 @@ func TestClusterValidation(t *testing.T) { //nolint:gocognit,maintidx
 				},
 				shouldFail:    true,
 				errorIs:       validated.IsValidationError,
-				errorContains: "is not supported by this Omni release",
+				errorContains: "is not supported by this Talos Anywhere release",
 			},
 			{
 				name: "over 1 minor jump upgrade",
@@ -3197,7 +3197,7 @@ func TestExtensionsCatalogValidation(t *testing.T) {
 			{name: "secondary", factoryURL: "https://secondary.example.org"},
 			{name: "unset", factoryURL: ""},
 			{name: "trailing slash", factoryURL: "https://factory.example.org/", errContains: "must not end with a slash"},
-			{name: "unconfigured factory", factoryURL: "https://other.example.org", errContains: "is not configured in Omni"},
+			{name: "unconfigured factory", factoryURL: "https://other.example.org", errContains: "is not configured in Talos Anywhere"},
 		} {
 			t.Run(tt.name, func(t *testing.T) {
 				t.Parallel()
@@ -4287,6 +4287,40 @@ func TestAccountLimitsValidation(t *testing.T) {
 		require.ErrorContains(t, err, fmt.Sprintf("maximum number of service accounts (%d) reached", maxSAs))
 
 		require.NoError(t, st.Create(ctx, auth.NewIdentity("user1@example.com")))
+	})
+
+	t.Run("limits changed at runtime", func(t *testing.T) {
+		t.Parallel()
+
+		ctx, cancel := context.WithTimeout(t.Context(), 3*time.Second)
+		t.Cleanup(cancel)
+
+		innerSt := state.WrapCore(inmem.NewState())
+		st := state.WrapCore(validated.NewState(innerSt, validations.AccountLimitsValidationOptions(innerSt, config.AuthLimits{
+			MaxUsers: new(uint32(1)),
+		})...))
+
+		newServiceAccount := func(id string) *auth.Identity {
+			sa := auth.NewIdentity(id)
+			sa.Metadata().Labels().Set(auth.LabelIdentityTypeServiceAccount, "")
+
+			return sa
+		}
+
+		require.NoError(t, st.Create(ctx, auth.NewIdentity("user1@example.com")))
+		require.ErrorContains(t, st.Create(ctx, auth.NewIdentity("user2@example.com")), "maximum number of users (1) reached")
+
+		limits := omnires.NewAccountLimits()
+		limits.TypedSpec().Value.MaxUsers = 2
+		limits.TypedSpec().Value.MaxServiceAccounts = 1
+
+		require.NoError(t, innerSt.Create(ctx, limits))
+
+		require.NoError(t, st.Create(ctx, auth.NewIdentity("user2@example.com")))
+		require.ErrorContains(t, st.Create(ctx, auth.NewIdentity("user3@example.com")), "maximum number of users (2) reached")
+
+		require.NoError(t, st.Create(ctx, newServiceAccount("sa1")))
+		require.ErrorContains(t, st.Create(ctx, newServiceAccount("sa2")), "maximum number of service accounts (1) reached")
 	})
 
 	t.Run("zero means unlimited", func(t *testing.T) {

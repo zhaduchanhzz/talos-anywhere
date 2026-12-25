@@ -183,25 +183,20 @@ useTitle('Backup Storage')
       restore a cluster backup please follow the
       <a
         class="link-primary"
-        :href="
-          getDocsLink(
-            'omni',
-            '/cluster-management/restore-etcd-of-a-cluster-managed-by-cluster-templates#finding-the-snapshot-to-restore',
-          )
-        "
+        :href="getDocsLink('platform', 'etcd-backups#restore')"
         target="_blank"
         rel="noopener noreferrer"
       >
         etcd restore documentation
       </a>.
-      To back up a self-hosted Omni database please see
+      To back up a self-hosted Talos Anywhere database please see
       <a
         class="link-primary"
-        :href="getDocsLink('omni', '/self-hosted/back-up-omni-db')"
+        :href="getDocsLink('platform', 'platform-backup')"
         target="_blank"
         rel="noopener noreferrer"
       >
-        how to back up your Omni database
+        how to back up your Talos Anywhere database
       </a>.
     </p>
 

@@ -2,7 +2,7 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-// Package machine contains machine-level commands for omnictl.
+// Package machine contains machine-level commands for tlsctl.
 package machine
 
 import (
@@ -66,7 +66,7 @@ var installCmd = &cobra.Command{
 	Long: `Install Talos to disk on a machine that is running in maintenance mode.
 
 This requires the machine to be running Talos 1.13 or newer. The target disk must be specified
-with --disk (e.g. /dev/sda); use 'omnictl get machinestatus <machine-id> -o yaml' to inspect the
+with --disk (e.g. /dev/sda); use 'tlsctl get machinestatus <machine-id> -o yaml' to inspect the
 available block devices. When --version is omitted, the version Talos is currently running in
 memory on the machine is installed. Installer progress is streamed to the terminal; on success the
 machine is rebooted so it boots from disk into the freshly installed Talos.`,

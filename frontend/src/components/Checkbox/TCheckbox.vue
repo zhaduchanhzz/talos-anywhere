@@ -8,6 +8,7 @@ included in the LICENSE file.
 import { CheckboxIndicator, CheckboxRoot } from 'reka-ui'
 
 import TIcon from '@/components/Icon/TIcon.vue'
+import { t } from '@/i18n'
 
 type Props = {
   label?: string
@@ -39,7 +40,7 @@ const checked = defineModel<boolean>({ default: false })
       v-if="label || $slots.default"
       class="block flex-1 truncate text-xs text-content-secondary select-none"
     >
-      <slot>{{ label }}</slot>
+      <slot>{{ t(label) }}</slot>
     </span>
   </label>
 </template>

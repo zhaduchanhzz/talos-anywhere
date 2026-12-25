@@ -56,7 +56,7 @@ func Abort(ctx context.Context, omniState state.State, clusterID string, logWrit
 	}
 
 	for msn := range machineSetNodes.All() {
-		fmt.Fprintf(logWriter, "removing link for machine %q from Omni\n", msn.Metadata().ID()) //nolint:errcheck
+		fmt.Fprintf(logWriter, "removing link for machine %q from Talos Anywhere\n", msn.Metadata().ID()) //nolint:errcheck
 
 		_, linkErr := omniState.Teardown(ctx, siderolink.NewLink(msn.Metadata().ID(), nil).Metadata())
 		if linkErr != nil {

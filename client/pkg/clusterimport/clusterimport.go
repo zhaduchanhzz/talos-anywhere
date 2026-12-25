@@ -129,7 +129,7 @@ func BuildContext(ctx context.Context, input Input, omniState state.State, ensur
 
 	clusterID := info.TypedSpec().ClusterName
 
-	input.logf("importing cluster %q to Omni", clusterID)
+	input.logf("importing cluster %q to Talos Anywhere", clusterID)
 
 	existingCluster, err := safe.ReaderGetByID[*omni.Cluster](ctx, omniState, clusterID)
 	if err != nil && !state.IsNotFoundError(err) {
@@ -138,10 +138,10 @@ func BuildContext(ctx context.Context, input Input, omniState state.State, ensur
 
 	if existingCluster != nil {
 		if _, importing := existingCluster.Metadata().Annotations().Get(omni.ClusterImportIsInProgress); importing {
-			return nil, fmt.Errorf("cluster %q already exists in Omni and is marked as importing, run `omnictl cluster import abort %s` to clean it up before retrying", clusterID, clusterID)
+			return nil, fmt.Errorf("cluster %q already exists in Talos Anywhere and is marked as importing, run `tlsctl cluster import abort %s` to clean it up before retrying", clusterID, clusterID)
 		}
 
-		return nil, fmt.Errorf("cluster %q already exists in Omni", clusterID)
+		return nil, fmt.Errorf("cluster %q already exists in Talos Anywhere", clusterID)
 	}
 
 	cpKubeletVersion, err := image.GetTag(cpInfo.kubeletConfig.TypedSpec().Image)

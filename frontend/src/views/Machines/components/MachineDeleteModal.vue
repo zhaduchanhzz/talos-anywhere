@@ -9,6 +9,7 @@ import pluralize from 'pluralize'
 import { ref, watchEffect } from 'vue'
 
 import ConfirmModal from '@/components/Modals/ConfirmModal.vue'
+import { locale, t } from '@/i18n'
 import { deleteMachine } from '@/methods/machine'
 import { showError, showSuccess } from '@/notification'
 
@@ -70,9 +71,10 @@ async function onConfirm() {
 <template>
   <ConfirmModal
     v-model:open="open"
-    :title="`Delete ${pluralize('Machine', machines.length, machines.length !== 1)}`"
+    :title="`${t('Delete')} ${pluralize('Machine', machines.length, machines.length !== 1)}`"
     :loading="isDeleting"
     action-label="Delete"
+    destructive
     content-class="max-w-xl"
     @confirm="onConfirm"
   >
@@ -88,7 +90,7 @@ async function onConfirm() {
       <template v-if="clusters.length">
         <p class="text-status-warning-text">
           The {{ pluralize('machine', machines.length) }}
-          {{ pluralize('is', machines.length) }} part of the
+          {{ locale === 'vi' ? '' : pluralize('is', machines.length) }} part of the
           {{ pluralize('clusters', clusters.length) }}
           <code
             v-for="cluster in clusters"
@@ -103,7 +105,7 @@ async function onConfirm() {
 
         <p class="font-bold text-status-warning-text">
           The {{ pluralize('machine', machines.length) }} will need to be wiped and reinstalled to
-          be used again with Omni.
+          be used again with Talos Anywhere.
         </p>
 
         <p>
@@ -120,7 +122,7 @@ async function onConfirm() {
       </template>
 
       <p v-else class="text-accent-hover">
-        The {{ pluralize('machine', machines.length) }} will be deleted from Omni.
+        The {{ pluralize('machine', machines.length) }} will be deleted from Talos Anywhere.
       </p>
     </div>
   </ConfirmModal>

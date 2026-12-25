@@ -153,7 +153,7 @@ test('links to the config contract docs', async () => {
 
   expect(await screen.findByRole('link', { name: 'Talos config contracts' })).toHaveAttribute(
     'href',
-    'https://docs.siderolabs.com/omni/cluster-management/manage-the-talos-config-contract',
+    '/docs/config-contract',
   )
 })
 

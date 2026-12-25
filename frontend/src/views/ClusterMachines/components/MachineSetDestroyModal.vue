@@ -74,6 +74,7 @@ const destroyMachineSet = async () => {
     v-model:open="open"
     title="Destroy Machine Set"
     action-label="Destroy"
+    destructive
     :loading="isDestroying"
     @confirm="destroyMachineSet"
   >

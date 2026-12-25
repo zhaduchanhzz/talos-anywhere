@@ -184,12 +184,12 @@ const confirm = async () => {
     <ManagedByTemplatesWarning warning-style="popup" />
 
     <p v-if="locked && applied">
-      Omni generates this cluster's machine configs in the Talos
+      Talos Anywhere generates this cluster's machine configs in the Talos
       {{ majorMinorVersion(current) }} format. The machines still run
       {{ majorMinorVersion(applied) }} configs until you unlock.
     </p>
     <p v-else>
-      Omni generates this cluster's machine configs in the Talos
+      Talos Anywhere generates this cluster's machine configs in the Talos
       {{ majorMinorVersion(current) }} format. A newer contract gives the configs the newer format
       and defaults.
     </p>
@@ -227,12 +227,12 @@ const confirm = async () => {
       />
 
       <p v-if="lockRequiredReason">
-        {{ lockRequiredReason }}, so the contract can only change on a locked cluster. Omni dry runs
-        the new configs on every machine and applies them when you unlock.
+        {{ lockRequiredReason }}, so the contract can only change on a locked cluster. Talos
+        Anywhere dry runs the new configs on every machine and applies them when you unlock.
       </p>
       <p v-else-if="lockCluster">
-        Omni dry runs the new configs on every machine and applies them when you unlock. Check the
-        results in the Machines list before unlocking.
+        Talos Anywhere dry runs the new configs on every machine and applies them when you unlock.
+        Check the results in the Machines list before unlocking.
       </p>
       <TAlert v-else type="warn" title="No dry run">
         The new configs apply to every machine as soon as you confirm.
@@ -244,14 +244,14 @@ const confirm = async () => {
       in the format the machines run now.
     </p>
     <p v-else>
-      The cluster is locked. Omni dry runs the new configs on every machine and applies them when
-      you unlock. You can change the contract again before then.
+      The cluster is locked. Talos Anywhere dry runs the new configs on every machine and applies
+      them when you unlock. You can change the contract again before then.
     </p>
 
     <template v-if="!goingBackToApplied">
       <!-- prettier-ignore -->
       <p>
-        Omni updates the config patches it generates itself. Patches you created are not rewritten,
+        Talos Anywhere updates the config patches it generates itself. Patches you created are not rewritten,
         including the hostname, KubeSpan and untaint patches made in this UI.
         <template v-if="lockCluster || locked">
           A patch that still sets a field the new format moved, like <code>.machine.kubelet</code>,
@@ -280,7 +280,7 @@ const confirm = async () => {
         after the new configs apply. See
         <a
           class="link-primary"
-          :href="getDocsLink('omni', '/cluster-management/manage-the-talos-config-contract')"
+          :href="getDocsLink('platform', 'config-contract')"
           target="_blank"
           rel="noopener noreferrer"
         >

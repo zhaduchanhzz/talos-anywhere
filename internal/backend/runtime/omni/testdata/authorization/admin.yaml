@@ -13,6 +13,7 @@
 resources:
   - types:
       - AccessPolicies.omni.sidero.dev # all calls allowed
+      - AccountLimits.omni.sidero.dev # all calls allowed
       - ClusterConfigVersionContracts.omni.sidero.dev # all calls allowed
       - Clusters.omni.sidero.dev # all calls allowed
       - ConfigPatches.omni.sidero.dev # all calls allowed

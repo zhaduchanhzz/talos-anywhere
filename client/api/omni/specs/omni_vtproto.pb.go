@@ -2028,6 +2028,7 @@ func (m *FeaturesConfigSpec) CloneVT() *FeaturesConfigSpec {
 	r.SecondaryImageFactoryPxeBaseUrl = m.SecondaryImageFactoryPxeBaseUrl
 	r.ImageFactoryRequiresAuth = m.ImageFactoryRequiresAuth
 	r.SecondaryImageFactoryRequiresAuth = m.SecondaryImageFactoryRequiresAuth
+	r.DefaultAccountLimits = m.DefaultAccountLimits.CloneVT()
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = make([]byte, len(m.unknownFields))
 		copy(r.unknownFields, m.unknownFields)
@@ -2036,6 +2037,25 @@ func (m *FeaturesConfigSpec) CloneVT() *FeaturesConfigSpec {
 }
 
 func (m *FeaturesConfigSpec) CloneMessageVT() proto.Message {
+	return m.CloneVT()
+}
+
+func (m *AccountLimitsSpec) CloneVT() *AccountLimitsSpec {
+	if m == nil {
+		return (*AccountLimitsSpec)(nil)
+	}
+	r := new(AccountLimitsSpec)
+	r.MaxRegisteredMachines = m.MaxRegisteredMachines
+	r.MaxUsers = m.MaxUsers
+	r.MaxServiceAccounts = m.MaxServiceAccounts
+	if len(m.unknownFields) > 0 {
+		r.unknownFields = make([]byte, len(m.unknownFields))
+		copy(r.unknownFields, m.unknownFields)
+	}
+	return r
+}
+
+func (m *AccountLimitsSpec) CloneMessageVT() proto.Message {
 	return m.CloneVT()
 }
 
@@ -6566,11 +6586,39 @@ func (this *FeaturesConfigSpec) EqualVT(that *FeaturesConfigSpec) bool {
 	if this.SecondaryImageFactoryRequiresAuth != that.SecondaryImageFactoryRequiresAuth {
 		return false
 	}
+	if !this.DefaultAccountLimits.EqualVT(that.DefaultAccountLimits) {
+		return false
+	}
 	return string(this.unknownFields) == string(that.unknownFields)
 }
 
 func (this *FeaturesConfigSpec) EqualMessageVT(thatMsg proto.Message) bool {
 	that, ok := thatMsg.(*FeaturesConfigSpec)
+	if !ok {
+		return false
+	}
+	return this.EqualVT(that)
+}
+func (this *AccountLimitsSpec) EqualVT(that *AccountLimitsSpec) bool {
+	if this == that {
+		return true
+	} else if this == nil || that == nil {
+		return false
+	}
+	if this.MaxRegisteredMachines != that.MaxRegisteredMachines {
+		return false
+	}
+	if this.MaxUsers != that.MaxUsers {
+		return false
+	}
+	if this.MaxServiceAccounts != that.MaxServiceAccounts {
+		return false
+	}
+	return string(this.unknownFields) == string(that.unknownFields)
+}
+
+func (this *AccountLimitsSpec) EqualMessageVT(thatMsg proto.Message) bool {
+	that, ok := thatMsg.(*AccountLimitsSpec)
 	if !ok {
 		return false
 	}
@@ -14602,6 +14650,18 @@ func (m *FeaturesConfigSpec) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
 	}
+	if m.DefaultAccountLimits != nil {
+		size, err := m.DefaultAccountLimits.MarshalToSizedBufferVT(dAtA[:i])
+		if err != nil {
+			return 0, err
+		}
+		i -= size
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		i--
+		dAtA[i] = 0x1
+		i--
+		dAtA[i] = 0x8a
+	}
 	if m.SecondaryImageFactoryRequiresAuth {
 		i--
 		if m.SecondaryImageFactoryRequiresAuth {
@@ -14749,6 +14809,54 @@ func (m *FeaturesConfigSpec) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		} else {
 			dAtA[i] = 0
 		}
+		i--
+		dAtA[i] = 0x8
+	}
+	return len(dAtA) - i, nil
+}
+
+func (m *AccountLimitsSpec) MarshalVT() (dAtA []byte, err error) {
+	if m == nil {
+		return nil, nil
+	}
+	size := m.SizeVT()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalToSizedBufferVT(dAtA[:size])
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *AccountLimitsSpec) MarshalToVT(dAtA []byte) (int, error) {
+	size := m.SizeVT()
+	return m.MarshalToSizedBufferVT(dAtA[:size])
+}
+
+func (m *AccountLimitsSpec) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
+	if m == nil {
+		return 0, nil
+	}
+	i := len(dAtA)
+	_ = i
+	var l int
+	_ = l
+	if m.unknownFields != nil {
+		i -= len(m.unknownFields)
+		copy(dAtA[i:], m.unknownFields)
+	}
+	if m.MaxServiceAccounts != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.MaxServiceAccounts))
+		i--
+		dAtA[i] = 0x18
+	}
+	if m.MaxUsers != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.MaxUsers))
+		i--
+		dAtA[i] = 0x10
+	}
+	if m.MaxRegisteredMachines != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.MaxRegisteredMachines))
 		i--
 		dAtA[i] = 0x8
 	}
@@ -21483,6 +21591,29 @@ func (m *FeaturesConfigSpec) SizeVT() (n int) {
 	}
 	if m.SecondaryImageFactoryRequiresAuth {
 		n += 3
+	}
+	if m.DefaultAccountLimits != nil {
+		l = m.DefaultAccountLimits.SizeVT()
+		n += 2 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
+	n += len(m.unknownFields)
+	return n
+}
+
+func (m *AccountLimitsSpec) SizeVT() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	if m.MaxRegisteredMachines != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.MaxRegisteredMachines))
+	}
+	if m.MaxUsers != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.MaxUsers))
+	}
+	if m.MaxServiceAccounts != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.MaxServiceAccounts))
 	}
 	n += len(m.unknownFields)
 	return n
@@ -38526,6 +38657,150 @@ func (m *FeaturesConfigSpec) UnmarshalVT(dAtA []byte) error {
 				}
 			}
 			m.SecondaryImageFactoryRequiresAuth = bool(v != 0)
+		case 17:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field DefaultAccountLimits", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if m.DefaultAccountLimits == nil {
+				m.DefaultAccountLimits = &AccountLimitsSpec{}
+			}
+			if err := m.DefaultAccountLimits.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
+		default:
+			iNdEx = preIndex
+			skippy, err := protohelpers.Skip(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.unknownFields = append(m.unknownFields, dAtA[iNdEx:iNdEx+skippy]...)
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *AccountLimitsSpec) UnmarshalVT(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return protohelpers.ErrIntOverflow
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= uint64(b&0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: AccountLimitsSpec: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: AccountLimitsSpec: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field MaxRegisteredMachines", wireType)
+			}
+			m.MaxRegisteredMachines = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.MaxRegisteredMachines |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 2:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field MaxUsers", wireType)
+			}
+			m.MaxUsers = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.MaxUsers |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 3:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field MaxServiceAccounts", wireType)
+			}
+			m.MaxServiceAccounts = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.MaxServiceAccounts |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
 		default:
 			iNdEx = preIndex
 			skippy, err := protohelpers.Skip(dAtA[iNdEx:])

@@ -10,7 +10,7 @@ import { describe, expect, test } from 'vitest'
 
 import TrustedRootsVersionWarning from './TrustedRootsVersionWarning.vue'
 
-const title = "This Talos version cannot carry Omni's custom CA"
+const title = "This Talos version cannot carry Talos Anywhere's custom CA"
 
 // serve answers the SideroLink API config read with the given trusted roots and counts the reads.
 function serve(trustedRoots: string) {
@@ -38,7 +38,7 @@ async function settle(reads: { count: number }) {
 }
 
 describe('TrustedRootsVersionWarning', () => {
-  test('warns below Talos 1.12 when Omni has trusted roots, without leading whitespace', async () => {
+  test('warns below Talos 1.12 when Talos Anywhere has trusted roots, without leading whitespace', async () => {
     serve('-----BEGIN CERTIFICATE-----')
 
     const { container } = render(TrustedRootsVersionWarning, { props: { talosVersion: '1.11.5' } })
@@ -48,7 +48,7 @@ describe('TrustedRootsVersionWarning', () => {
     expect(container.querySelector('p')?.textContent).toMatch(/^Talos below 1\.12/)
   })
 
-  test('stays hidden from Talos 1.12 on and warns for its prereleases, as Omni treats them', async () => {
+  test('stays hidden from Talos 1.12 on and warns for its prereleases, as Talos Anywhere treats them', async () => {
     const reads = serve('-----BEGIN CERTIFICATE-----')
 
     const { rerender } = render(TrustedRootsVersionWarning, { props: { talosVersion: '1.12.0' } })
@@ -62,7 +62,7 @@ describe('TrustedRootsVersionWarning', () => {
     expect(screen.getByText(title)).toBeInTheDocument()
   })
 
-  test('stays hidden when Omni has no trusted roots', async () => {
+  test('stays hidden when Talos Anywhere has no trusted roots', async () => {
     const reads = serve('')
 
     render(TrustedRootsVersionWarning, { props: { talosVersion: '1.11.5' } })

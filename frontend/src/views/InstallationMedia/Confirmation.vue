@@ -211,7 +211,7 @@ const installerImage = computed(() => {
 
     <dl class="flex flex-col gap-tight">
       <TAlert v-if="orphaned" title="Orphaned" type="warn">
-        The factory used to create this preset is no longer configured with Omni
+        The factory used to create this preset is no longer configured with Talos Anywhere
       </TAlert>
 
       <TAlert v-else-if="linksError" title="Failed to generate download links" type="error">

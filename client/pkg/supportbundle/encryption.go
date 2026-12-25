@@ -2,7 +2,7 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-// Package supportbundle holds the support bundle helpers shared by the Omni server and omnictl.
+// Package supportbundle holds the support bundle helpers shared by the Omni server and tlsctl.
 package supportbundle
 
 import (

@@ -2,22 +2,34 @@
 //
 // Use of this software is governed by the Business Source License
 // included in the LICENSE file.
+import { readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 
-import tokens from '@siderolabs/talos-design-system/tokens.json' with { type: 'json' }
 import { build, type Plugin } from 'vite'
 
 const srcDir = fileURLToPath(new URL('./src', import.meta.url))
 
-// Only what the pre-paint script needs, not the whole tokens file.
+const themeCss = readFileSync(`${srcDir}/theme.css`, 'utf8')
+
+function themeColour(token: string) {
+  const value = themeCss.match(new RegExp(`--talos-${token}: (#[0-9a-f]{6});`))?.[1]
+
+  if (!value) throw new Error(`theme-init: --talos-${token} is not a hex colour in src/theme.css`)
+
+  return value
+}
+
+const scales = { light: 'cream', dark: 'ink', dim: 'dusk' } as const
+
+// Only what the pre-paint script needs, not the whole theme.
 const define = {
   __THEME_COLORS__: JSON.stringify(
     Object.fromEntries(
       (['light', 'dark', 'dim'] as const).map((theme) => [
         theme,
         {
-          page: tokens.semantic[theme]['surface-page'].value,
-          chrome: tokens.semantic[theme]['surface-chrome'].value,
+          page: themeColour(`${scales[theme]}-0`),
+          chrome: themeColour(`${scales[theme]}-1`),
         },
       ]),
     ),

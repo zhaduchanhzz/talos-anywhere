@@ -6,6 +6,7 @@
     "eslint.config.*",
     "prettier.config.*",
     "e2e/**/*",
+    "vite-i18n.ts",
     "vite-theme-init.ts",
     "vite-precompress.ts"
   ],

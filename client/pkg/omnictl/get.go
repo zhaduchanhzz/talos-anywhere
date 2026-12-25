@@ -35,8 +35,8 @@ var getCmd = &cobra.Command{
 	Use:     "get <type> [<id>]",
 	Aliases: []string{"g"},
 	Short:   "Get a specific resource or list of resources.",
-	Long: `Similar to 'kubectl get', 'omnictl get' returns a set of resources from the OS.
-To get a list of all available resource definitions, issue 'omnictl get rd'`,
+	Long: `Similar to 'kubectl get', 'tlsctl get' returns a set of resources from the OS.
+To get a list of all available resource definitions, issue 'tlsctl get rd'`,
 	Example: "",
 	Args:    cobra.RangeArgs(1, 2),
 	RunE: func(cmd *cobra.Command, args []string) error {

@@ -10,6 +10,7 @@ included in the LICENSE file.
 @import '@siderolabs/talos-design-system/tokens.css';
 @import '@siderolabs/talos-design-system/tailwind-colour.css';
 @import '@siderolabs/talos-design-system/tailwind-spacing.css';
+@import './theme.css';
 
 @theme inline {
   --font-sans: var(--talos-font-sans);

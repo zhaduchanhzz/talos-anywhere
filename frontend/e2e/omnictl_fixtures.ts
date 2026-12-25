@@ -31,10 +31,10 @@ const test = base.extend<OmnictlFixtures>({
 
       await page.goto('/')
 
-      await page.getByRole('button', { name: 'Download omnictl' }).click()
+      await page.getByRole('button', { name: 'Download tlsctl' }).click()
 
-      await page.getByRole('combobox', { name: 'omnictl:' }).click()
-      await page.getByRole('option', { name: `omnictl-${getPlatform()}-${getArch()}` }).click()
+      await page.getByRole('combobox', { name: 'tlsctl:' }).click()
+      await page.getByRole('option', { name: `tlsctl-${getPlatform()}-${getArch()}` }).click()
 
       const [downloadOmnictl] = await Promise.all([
         page.waitForEvent('download'),

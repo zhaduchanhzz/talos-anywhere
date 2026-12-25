@@ -1,6 +1,6 @@
-# Omni Deployment
+# Talos Anywhere Deployment
 
-This directory contains deployment options for Omni.
+This directory contains deployment options for Talos Anywhere.
 
 ## Deployment Options
 

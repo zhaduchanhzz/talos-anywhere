@@ -527,7 +527,7 @@ func mediaSpec(image ImageInfo, params Params) imagefactory.MediaSpec {
 	}
 }
 
-// resolveInstallationMedia asks Omni where the medium is and how the fetch has to be authenticated, so omnictl
+// resolveInstallationMedia asks Omni where the medium is and how the fetch has to be authenticated, so tlsctl
 // carries neither the factory's URL layout nor its credentials.
 func resolveInstallationMedia(
 	ctx context.Context, c *client.Client, talosVersion, schematicID string, spec imagefactory.MediaSpec,
@@ -544,7 +544,7 @@ func resolveInstallationMedia(
 		SecureBoot:            spec.SecureBoot,
 	})
 	if err != nil {
-		return imagefactory.InstallationMedia{}, fmt.Errorf("failed to get the installation media URL from Omni: %w", err)
+		return imagefactory.InstallationMedia{}, fmt.Errorf("failed to get the installation media URL from Talos Anywhere: %w", err)
 	}
 
 	headers := make(http.Header, len(resp.Headers))

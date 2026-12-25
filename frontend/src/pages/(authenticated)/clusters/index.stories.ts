@@ -284,7 +284,7 @@ export const Data: Story = {
                   },
                   {
                     stage: ClusterMachineRequestStatusSpecStage.PROVISIONED,
-                    status: 'Waiting for the machine to join Omni',
+                    status: 'Waiting for the machine to join Talos Anywhere',
                   },
                   {
                     stage: ClusterMachineRequestStatusSpecStage.FAILED,

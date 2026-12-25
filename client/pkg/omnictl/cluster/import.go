@@ -57,7 +57,7 @@ var input clusterimport.Input
 func importCluster(ctx context.Context, client *client.Client, info access.ServerInfo) error {
 	// The schematics are created through Omni, which older versions cannot do.
 	if !info.ServerSupports(1, 8) {
-		return fmt.Errorf("importing a cluster requires Omni v1.8.0 or newer (server is %s)", info.Version)
+		return fmt.Errorf("importing a cluster requires Talos Anywhere v1.8.0 or newer (server is %s)", info.Version)
 	}
 
 	ctx, cancel := context.WithTimeout(ctx, importCmdFlags.waitTimeout)
@@ -91,7 +91,7 @@ func importCluster(ctx context.Context, client *client.Client, info access.Serve
 		return fmt.Errorf("failed to validate cluster status %q, can be overridden with --%s:  %w", importContext.ClusterID, flagImportForce, err)
 	}
 
-	fmt.Fprintf(safeout.Stderr(), "cluster %q is imported successfully but marked as 'locked' to prevent changes done by Omni\n", importContext.ClusterID)
+	fmt.Fprintf(safeout.Stderr(), "cluster %q is imported successfully but marked as 'locked' to prevent changes done by Talos Anywhere\n", importContext.ClusterID)
 
 	return nil
 }

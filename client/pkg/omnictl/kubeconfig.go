@@ -274,7 +274,7 @@ func init() {
 	kubeconfigCmd.Flags().StringSliceVar(&kubeconfigCmdFlags.serviceAccountGroups, "groups", []string{constants.DefaultAccessGroup},
 		fmt.Sprintf("group to be used in the service account token (groups). only used when --%s is set to true", serviceAccountFlag))
 	kubeconfigCmd.Flags().StringVar(&kubeconfigCmdFlags.grantType, "grant-type", "", fmt.Sprintf("Authorization grant type to use. One of (%s)", allGrantTypes))
-	kubeconfigCmd.Flags().BoolVar(&kubeconfigCmdFlags.breakGlass, "break-glass", false, "get kubeconfig that allows accessing nodes bypasing Omni (if enabled for the account)")
+	kubeconfigCmd.Flags().BoolVar(&kubeconfigCmdFlags.breakGlass, "break-glass", false, "get kubeconfig that allows accessing nodes bypasing Talos Anywhere (if enabled for the account)")
 	kubeconfigCmd.Flags().StringVar(&kubeconfigCmdFlags.oidcCacheBaseDir, "oidc-cache-base-dir", "",
 		"override the base cache directory for kubelogin in the generated kubeconfig")
 	kubeconfigCmd.Flags().BoolVar(&kubeconfigCmdFlags.oidcCacheIsolation, "oidc-cache-isolation", false,

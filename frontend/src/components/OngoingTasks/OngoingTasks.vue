@@ -12,6 +12,7 @@ import { Code } from '@/api/google/rpc/code.pb'
 import IconButton from '@/components/Button/IconButton.vue'
 import TButton from '@/components/Button/TButton.vue'
 import TIcon from '@/components/Icon/TIcon.vue'
+import { t } from '@/i18n'
 import { useOngoingTasks } from '@/methods/ongoingTasks'
 import { formatISO } from '@/methods/time'
 
@@ -58,7 +59,7 @@ const dropdownOpen = ref(false)
         >
           <div class="flex items-center justify-between gap-compact">
             <h3 class="truncate text-xs text-content-default">
-              {{ item.spec.title }}
+              {{ t(item.spec.title) }}
             </h3>
 
             <span

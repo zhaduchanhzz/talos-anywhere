@@ -145,7 +145,7 @@ kubectl create secret generic etcd-certs -n etcd \
 kubectl rollout status deployment/etcd -n etcd --timeout=120s
 
 # Build and push the omni image to the temp registry so the helm chart can use it.
-# The tag is the version Omni reports, so it is the one the Makefile derives: omnictl refuses some commands against a
+# The tag is the version Omni reports, so it is the one the Makefile derives: tlsctl refuses some commands against a
 # version it cannot parse.
 OMNI_IMAGE_TAG="$(git describe --tag --always --dirty --match 'v[0-9]*')"
 OMNI_IMAGE_REPO="${TEMP_REGISTRY}/siderolabs/omni"
@@ -231,12 +231,12 @@ echo "Running embedded etcd smoke test..."
 OMNICTL_OUTPUT=$(OMNI_ENDPOINT=https://omni.example.org \
   OMNI_SERVICE_ACCOUNT_KEY=$(cat "${ARTIFACTS}/omni-sa-key") \
   SSL_CERT_DIR=hack/test/helm/certs:/etc/ssl/certs \
-  "${ARTIFACTS}"/omnictl-linux-amd64 get defaultjointoken -oyaml)
+  "${ARTIFACTS}"/tlsctl-linux-amd64 get defaultjointoken -oyaml)
 
 echo "${OMNICTL_OUTPUT}"
 
 if ! echo "${OMNICTL_OUTPUT}" | grep -q "tokenid: ${JOIN_TOKEN}"; then
-  echo "ERROR: expected 'tokenid: ${JOIN_TOKEN}' in omnictl output"
+  echo "ERROR: expected 'tokenid: ${JOIN_TOKEN}' in tlsctl output"
   exit 1
 fi
 
@@ -270,7 +270,7 @@ function helm_omnictl() {
   OMNI_ENDPOINT=https://omni.example.org \
     OMNI_SERVICE_ACCOUNT_KEY=$(cat "${ARTIFACTS}/omni-sa-key") \
     SSL_CERT_DIR=hack/test/helm/certs:/etc/ssl/certs \
-    "${ARTIFACTS}"/omnictl-linux-amd64 "$@"
+    "${ARTIFACTS}"/tlsctl-linux-amd64 "$@"
 }
 
 HELM_ISO="${ARTIFACTS}/helm-machine.iso"
@@ -302,7 +302,7 @@ OMNI_ENDPOINT=https://omni.example.org \
   --omni.expected-machines=1 \
   --omni.talos-version="${TALOS_VERSION}" \
   --omni.kubernetes-version="${KUBERNETES_VERSION}" \
-  --omni.omnictl-path="${ARTIFACTS}"/omnictl-linux-amd64 \
+  --omni.omnictl-path="${ARTIFACTS}"/tlsctl-linux-amd64 \
   --omni.output-dir="${TEST_OUTPUTS_DIR}" \
   --omni.log-output="${TEST_OUTPUTS_DIR}/omni-helm-integration.log" \
   --test.run "TestIntegration/Suites/(CleanState|SingleNodeWorkloadProxy)$" \

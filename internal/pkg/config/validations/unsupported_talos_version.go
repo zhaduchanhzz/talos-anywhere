@@ -63,9 +63,8 @@ func EnsureNoMachinesBelowTalosVersionFloor(ctx context.Context, st state.State,
 		versions = fmt.Sprintf("from %s to below %s", agreedFloor, constants.TalosVersionFloor)
 	}
 
-	return fmt.Errorf("detected %s running Talos versions %s, which can no longer connect to Omni: "+
+	return fmt.Errorf("detected %s running Talos versions %s, which can no longer connect to Talos Anywhere: "+
 		"upgrade the machines, or set --siderolink-disconnect-talos-below=%s (services.siderolink.disconnectTalosBelow) "+
-		"to start Omni and disconnect them "+
-		"(https://docs.siderolabs.com/omni/getting-started/talos-version-support-policy)",
+		"to start Talos Anywhere and disconnect them",
 		pluralize.NewClient().Pluralize("machine", count, true), versions, constants.TalosVersionFloor)
 }

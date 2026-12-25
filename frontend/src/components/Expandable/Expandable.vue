@@ -8,6 +8,7 @@ included in the LICENSE file.
 import { onKeyStroke } from '@vueuse/core'
 
 import IconButton from '@/components/Button/IconButton.vue'
+import { t } from '@/i18n'
 import { cn } from '@/methods/utils'
 
 defineOptions({ inheritAttrs: false })
@@ -46,7 +47,7 @@ onKeyStroke('Escape', (event) => {
       "
     >
       <div v-if="expanded" class="flex shrink-0 items-center justify-between gap-compact">
-        <span class="font-medium text-content-emphasis">{{ title }}</span>
+        <span class="font-medium text-content-emphasis">{{ t(title) }}</span>
 
         <IconButton
           icon="close"

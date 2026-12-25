@@ -421,7 +421,7 @@ func (r *Runtime) GetKubeconfig(ctx context.Context, context *common.Context) (*
 func (r *Runtime) GetClient(ctx context.Context, cluster string) (*Client, error) {
 	// only Omni itself can get this client, as it has full access to the Kubernetes API of the cluster
 	if !actor.ContextIsInternalActor(ctx) {
-		return nil, status.Error(codes.PermissionDenied, "only Omni itself can get the Kubernetes client")
+		return nil, status.Error(codes.PermissionDenied, "only Talos Anywhere itself can get the Kubernetes client")
 	}
 
 	return r.getOrCreateClient(ctx, &runtime.QueryOptions{

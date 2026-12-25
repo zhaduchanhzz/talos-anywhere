@@ -22,6 +22,8 @@ groups:
     access-control:
         - type: AccessPolicies.omni.sidero.dev
           verbs: read, create, update and destroy
+        - type: AccountLimits.omni.sidero.dev
+          verbs: read, create, update and destroy
         - type: Identities.omni.sidero.dev
           verbs: read
         - type: IdentityLabelRules.omni.sidero.dev

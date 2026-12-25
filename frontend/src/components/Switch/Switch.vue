@@ -7,6 +7,8 @@ included in the LICENSE file.
 <script setup lang="ts">
 import { SwitchRoot, SwitchThumb } from 'reka-ui'
 
+import { t } from '@/i18n'
+
 type Props = {
   label?: string
   disabled?: boolean
@@ -24,7 +26,7 @@ const checked = defineModel<boolean>({ default: false })
       v-if="label || $slots.default"
       class="grow truncate text-xs text-content-secondary select-none"
     >
-      <slot>{{ label }}</slot>
+      <slot>{{ t(label) }}</slot>
     </span>
 
     <SwitchRoot

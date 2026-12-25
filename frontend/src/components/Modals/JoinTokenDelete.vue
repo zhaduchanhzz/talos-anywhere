@@ -37,6 +37,7 @@ const deleteToken = async () => {
     v-model:open="open"
     :title="`Delete the token ${token} ?`"
     action-label="Delete"
+    destructive
     :disabled="!isReady"
     disabled-reason="Checking token usage..."
     @confirm="deleteToken"

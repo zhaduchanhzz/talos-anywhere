@@ -832,13 +832,13 @@ func makeMux(
 
 	muxHandle("/image/", imageHandler, "image")
 
-	omnictlHndlr, err := getOmnictlDownloads("./omnictl/")
+	omnictlHndlr, err := getOmnictlDownloads("./tlsctl/")
 	if err != nil {
 		return nil, err
 	}
 
 	muxHandle("/exposed/service", workloadProxyRedirect, "exposed-service-redirect")
-	muxHandle("/api/omnictl/", http.StripPrefix("/api/omnictl/", omnictlHndlr), "files")
+	muxHandle("/api/tlsctl/", http.StripPrefix("/api/tlsctl/", omnictlHndlr), "files")
 	muxHandle("/api/talosctl/downloads/{version}", artifacts.NewTalosctlHandler(state.Default(), imageFactoryClients, logger), "talosctl-downloads")
 	// actually enabled only in debug build
 	muxHandle("/debug/", debug.NewHandler(omniRuntime.GetCOSIRuntime(), state.Default()), "debug")

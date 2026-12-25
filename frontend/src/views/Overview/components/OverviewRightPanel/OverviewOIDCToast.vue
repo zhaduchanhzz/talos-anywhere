@@ -7,10 +7,7 @@ included in the LICENSE file.
 <script setup lang="ts">
 import { getDocsLink } from '@/methods'
 
-const oidcDocsLink = getDocsLink(
-  'omni',
-  '/getting-started/use-kubectl-with-omni#install-the-oidc-plug-in',
-)
+const oidcDocsLink = getDocsLink('platform', 'kubectl#oidc-plugin')
 </script>
 
 <template>

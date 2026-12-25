@@ -277,7 +277,7 @@ func init() {
 	flag.StringVar(&restartAMachineScript, "omni.restart-a-machine-script", "hack/test/restart-a-vm.sh", "a script to run to restart a machine by UUID (optional)")
 	flag.StringVar(&wipeAMachineScript, "omni.wipe-a-machine-script", "hack/test/wipe-a-vm.sh", "a script to run to wipe a machine by UUID (optional)")
 	flag.StringVar(&freezeAMachineScript, "omni.freeze-a-machine-script", "hack/test/freeze-a-vm.sh", "a script to run to freeze a machine by UUID (optional)")
-	flag.StringVar(&omnictlPath, "omni.omnictl-path", "_out/omnictl-linux-amd64", "omnictl CLI script path (optional)")
+	flag.StringVar(&omnictlPath, "omni.omnictl-path", "_out/tlsctl-linux-amd64", "tlsctl CLI script path (optional)")
 	flag.StringVar(
 		&talosVersion, "omni.talos-version",
 		clientconsts.DefaultTalosVersion,

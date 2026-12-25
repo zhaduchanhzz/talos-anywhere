@@ -74,6 +74,7 @@ async function reboot() {
     v-model:open="open"
     title="Reboot machine"
     action-label="Reboot"
+    destructive
     :loading="isRebooting"
     :disabled="!canRebootMachines"
     disabled-reason="You do not have permission to reboot machines in this cluster."

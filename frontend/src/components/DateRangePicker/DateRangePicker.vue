@@ -33,6 +33,7 @@ import {
 import { useId } from 'vue'
 
 import TIcon from '@/components/Icon/TIcon.vue'
+import { t } from '@/i18n'
 
 interface Props extends DateRangePickerRootProps {
   title: string
@@ -52,7 +53,7 @@ const id = useId()
 <template>
   <div class="inline-flex gap-tight" :class="inlineTitle ? 'items-center' : 'flex-col'">
     <Label class="text-sm text-content-emphasis" :class="{ 'sr-only': hiddenTitle }" :for="id">
-      {{ title }}
+      {{ t(title) }}
     </Label>
 
     <DateRangePickerRoot v-bind="forwarded" :id>

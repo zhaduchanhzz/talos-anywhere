@@ -39,7 +39,7 @@ var supportCmdFlags struct {
 var supportCmd = &cobra.Command{
 	Use:   "support [local-path]",
 	Short: "Download the support bundle for a cluster",
-	Long: `The command collects all non-sensitive information for the cluster from the Omni state.
+	Long: `The command collects all non-sensitive information for the cluster from the Talos Anywhere state.
 
 By default, the generated bundle is encrypted using age encryption to the list of recipients
 set by the members of the 'siderolabs' GitHub organization. The encrypted bundle by default will

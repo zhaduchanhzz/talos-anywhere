@@ -53,7 +53,7 @@ func validateTalosVersion(ctx context.Context, st state.State, current, newVersi
 
 	// reject the target whenever it's beyond the LatestSupportedTalosVersion cap.
 	if talosVersion.TypedSpec().Value.Unsupported {
-		return fmt.Errorf("talos version %q is not supported by this Omni release", newVersion)
+		return fmt.Errorf("talos version %q is not supported by this Talos Anywhere release", newVersion)
 	}
 
 	return nil

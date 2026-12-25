@@ -28,7 +28,7 @@ var deleteCmd = &cobra.Command{
 	Use:     "delete <type> [<id>]",
 	Aliases: []string{"d"},
 	Short:   "Delete a specific resource by ID or all resources of the type.",
-	Long:    `Similar to 'kubectl delete', 'omnictl delete' initiates resource deletion and waits for the operation to complete.`,
+	Long:    `Similar to 'kubectl delete', 'tlsctl delete' initiates resource deletion and waits for the operation to complete.`,
 	Example: "",
 	Args:    cobra.MinimumNArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {

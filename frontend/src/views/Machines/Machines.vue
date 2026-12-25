@@ -182,7 +182,7 @@ const {
   { total },
 )
 
-const docsLink = getDocsLink('omni', '/explanation/infrastructure-providers')
+const docsLink = getDocsLink('platform', 'infra-providers')
 const openDocs = () => window.open(docsLink, '_blank')?.focus()
 
 const { data: operationStatuses } = useResourceWatch<MachineOperationStatusSpec>({
@@ -380,7 +380,7 @@ watch(currentPage, () => (sidePanelOpen.value = false))
                     installation media
                   </TButton>
                 </Tooltip>
-                to connect machines to your Omni instance.
+                to connect machines to your Talos Anywhere instance.
               </div>
             </TAlert>
 

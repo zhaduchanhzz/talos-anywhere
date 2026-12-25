@@ -137,7 +137,9 @@ const extensionsState = computed(() => {
 
     res.push({
       name: extension.name!,
-      source: extension.immutable ? 'Automatically installed by Omni' : extensionsLevel.value,
+      source: extension.immutable
+        ? 'Automatically installed by Talos Anywhere'
+        : extensionsLevel.value,
       status: extensionPhaseStatus[extension.phase ?? Phase.Installed] ?? unknownPhaseStatus,
     })
   }
@@ -208,7 +210,7 @@ const extensionsLevel = computed(() => {
         <div v-else class="flex-1">
           <TAlert v-if="invalidSchematic" title="Non-factory Machine" type="warn">
             This machine was not provisioned using an image factory image. Extensions cannot be
-            managed by Omni for this machine.
+            managed by Talos Anywhere for this machine.
           </TAlert>
           <TAlert v-else title="No Extensions Found" type="info" />
         </div>

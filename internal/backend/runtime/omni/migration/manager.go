@@ -392,7 +392,7 @@ func (m *Manager) Run(ctx context.Context) (Result, error) {
 	logger = logger.With(zap.Uint64("start_version", currentVersion), zap.Int("target_version", len(m.migrations)))
 
 	if len(m.migrations) < int(currentVersion) {
-		return Result{}, fmt.Errorf("the current version of Omni is too old to run with the current DB version: %d", currentVersion)
+		return Result{}, fmt.Errorf("the current version of Talos Anywhere is too old to run with the current DB version: %d", currentVersion)
 	}
 
 	migrations := m.migrations[currentVersion:]

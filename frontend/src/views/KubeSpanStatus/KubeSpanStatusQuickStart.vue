@@ -41,6 +41,7 @@ import ConfirmModal from '@/components/Modals/ConfirmModal.vue'
 import PageContainer from '@/components/PageContainer/PageContainer.vue'
 import TAlert from '@/components/TAlert.vue'
 import Tooltip from '@/components/Tooltip/Tooltip.vue'
+import { t } from '@/i18n'
 import { getDocsLink } from '@/methods'
 import { useClusterPermissions } from '@/methods/auth'
 import { getPatch } from '@/methods/getPatch'
@@ -240,9 +241,9 @@ async function enableKubeSpan() {
           >
             <div class="flex items-center gap-tight">
               <TIcon :icon="feature.icon" class="size-5 text-content-default" />
-              <h3 class="text-sm font-medium text-content-emphasis">{{ feature.title }}</h3>
+              <h3 class="text-sm font-medium text-content-emphasis">{{ t(feature.title) }}</h3>
             </div>
-            <p class="text-xs text-content-secondary">{{ feature.description }}</p>
+            <p class="text-xs text-content-secondary">{{ t(feature.description) }}</p>
           </div>
         </div>
 

@@ -6,7 +6,6 @@ import { create } from 'storybook/theming'
 
 export default create({
   base: 'dark',
-  brandTitle: 'Sidero Labs',
-  brandUrl: 'https://www.siderolabs.com/',
+  brandTitle: 'Talos Anywhere',
   brandImage: './logo.svg',
 })

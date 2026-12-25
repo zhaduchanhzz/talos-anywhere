@@ -88,7 +88,7 @@ const defaultBinary = computed(() => {
         class="link-primary"
         target="_blank"
         rel="noopener noreferrer"
-        :href="getDocsLink('omni', '/getting-started/how-to-install-talosctl')"
+        :href="getDocsLink('platform', 'talosctl')"
       >
         docs
       </a>

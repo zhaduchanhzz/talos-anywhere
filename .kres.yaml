@@ -1,6 +1,6 @@
 ---
 kind: auto.CommandConfig
-name: omnictl
+name: tlsctl
 spec:
   disableImage: true
 ---
@@ -224,7 +224,7 @@ spec:
     enabled: true
     depends:
       - integration-test-linux-amd64
-      - omnictl-linux-amd64
+      - tlsctl-linux-amd64
       - omni-linux-amd64
     script:
       - >-
@@ -933,7 +933,7 @@ spec:
       GOARCH: arm64
 ---
 kind: golang.Build
-name: omnictl
+name: tlsctl
 spec:
   outputs:
     linux-amd64:
@@ -1061,7 +1061,7 @@ spec:
           forbid:
             - pattern: ^fmt\.(Print|Printf|Println)$
               msg: >-
-                omnictl renders text received from the Omni API, and a terminal acts on
+                tlsctl renders text received from the Omni API, and a terminal acts on
                 control sequences in it. Print through client/internal/safeout instead.
             - pattern: ^os\.(Stdout|Stderr)$
               msg: >-
@@ -1069,9 +1069,9 @@ spec:
                 the operator's terminal. A stream which must stay raw, e.g. under colored output,
                 needs //nolint:forbidigo saying which.
       enable:
-        # omnictl renders text received from the Omni API, and a terminal acts on control sequences in it,
+        # tlsctl renders text received from the Omni API, and a terminal acts on control sequences in it,
         # so all output goes through client/internal/safeout. The rules below only bite in the
-        # client module, as they are scoped to the omnictl packages.
+        # client module, as they are scoped to the tlsctl packages.
         - forbidigo
       exclusions:
         rules:
@@ -1080,11 +1080,11 @@ spec:
             path: _test\.go$
           - linters:
               - forbidigo
-            path-except: ^pkg/omnictl/
+            path-except: ^pkg/tlsctl/
           # errcheck excuses fmt.Fprint* to os.Stdout and os.Stderr, extend that to the filtered streams
           - linters:
               - errcheck
-            path: ^pkg/omnictl/
+            path: ^pkg/tlsctl/
             text: Error return value of `fmt\.Fprint
 ---
 kind: js.Toolchain
@@ -1202,7 +1202,7 @@ kind: common.Release
 name: release
 spec:
   artifacts:
-    - omnictl-*
+    - tlsctl-*
     - omni-*
 ---
 kind: common.SBOM
@@ -1215,9 +1215,9 @@ spec:
   extraEnvironment:
     PLATFORM: linux/amd64,linux/arm64
   copyFrom:
-    - stage: omnictl-all
-      name: omnictl-all
-      destination: /omnictl/
+    - stage: tlsctl-all
+      name: tlsctl-all
+      destination: /tlsctl/
 ---
 kind: service.CodeCov
 spec:

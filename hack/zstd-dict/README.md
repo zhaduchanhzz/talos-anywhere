@@ -9,7 +9,7 @@ The dictionary is generated using a training set consisting of:
 
 Kubernetes manifests are included because they are commonly used in the `inlineManifests` section of Talos machine configurations.
 
-This tool updates the `client/pkg/compression/data/config.zdict` dictionary file under the Omni project root. It also writes the input files used for training into the `inputs/` directory.
+This tool updates the `client/pkg/compression/data/config.zdict` dictionary file under the Talos Anywhere project root. It also writes the input files used for training into the `inputs/` directory.
 
 The `inputs/` directory can then be used as input to generate a dictionary using the `zstd` command-line tool.
 

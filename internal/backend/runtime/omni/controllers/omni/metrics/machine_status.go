@@ -19,6 +19,7 @@ import (
 	"github.com/cosi-project/runtime/pkg/safe"
 	"github.com/cosi-project/runtime/pkg/state"
 	"github.com/prometheus/client_golang/prometheus"
+	"github.com/siderolabs/gen/optional"
 	"github.com/siderolabs/talos/pkg/machinery/platforms"
 	"go.uber.org/zap"
 
@@ -29,6 +30,7 @@ import (
 	"github.com/siderolabs/omni/client/pkg/omni/resources/omni"
 	"github.com/siderolabs/omni/client/pkg/siderolink"
 	"github.com/siderolabs/omni/internal/backend/runtime/omni/controllers/helpers"
+	"github.com/siderolabs/omni/internal/pkg/accountlimits"
 )
 
 var talosVersionFloor = semver.MustParse(constants.TalosVersionFloor)
@@ -52,28 +54,26 @@ const (
 	// UnsupportedTalosVersionNotificationEnabled controls whether notifications are shown for unsupported Talos versions.
 	UnsupportedTalosVersionNotificationEnabled = true
 
-	talosVersionSupportPolicyDocsURL = "https://docs.siderolabs.com/omni/getting-started/talos-version-support-policy"
-
 	nonImageFactoryNotificationTitle = "Non-ImageFactory Machines Detected"
 	nonImageFactoryNotificationBody  = "%d machine(s) were provisioned without ImageFactory." +
-		" Omni will refuse to start with non-ImageFactory machines in a future release." +
+		" Talos Anywhere will refuse to start with non-ImageFactory machines in a future release." +
 		" Please re-provision them using ImageFactory."
 
 	approachingTalosEndOfSupportNotificationTitle = "Talos Version Approaching End of Support"
-	approachingTalosEndOfSupportNotificationBody  = "%d machine(s) are running a Talos version that will lose Omni support soon." +
-		" The minimum supported version is %s. Please upgrade: " + talosVersionSupportPolicyDocsURL
+	approachingTalosEndOfSupportNotificationBody  = "%d machine(s) are running a Talos version that will lose Talos Anywhere support soon." +
+		" The minimum supported version is %s. Please upgrade them."
 
 	talosVersionEndOfSupportNotificationTitle = "Unsupported Talos Version Detected"
 	talosVersionEndOfSupportNotificationBody  = "%d machine(s) are running unsupported Talos versions (below %s)." +
-		" Please upgrade immediately: " + talosVersionSupportPolicyDocsURL
+		" Please upgrade them immediately."
 
 	talosVersionBelowFloorNotificationTitle = "Talos Version Too Old to Connect"
 	talosVersionBelowFloorNotificationBody  = "%d machine(s) are running Talos versions below %s." +
-		" These machines will not be able to communicate with Omni in an upcoming release. Please upgrade: " + talosVersionSupportPolicyDocsURL
+		" These machines will not be able to communicate with Talos Anywhere in an upcoming release. Please upgrade them."
 
 	talosVersionBelowFloorDisconnectedNotificationTitle = "Machines Disconnected for Talos Version"
-	talosVersionBelowFloorDisconnectedNotificationBody  = "%d machine(s) are running Talos versions below %s and are disconnected from Omni." +
-		" Remove them, or reinstall them with a supported Talos version: " + talosVersionSupportPolicyDocsURL
+	talosVersionBelowFloorDisconnectedNotificationBody  = "%d machine(s) are running Talos versions below %s and are disconnected from Talos Anywhere." +
+		" Remove them, or reinstall them with a supported Talos version."
 )
 
 // NewMachineStatusMetricsController creates a new MachineStatusMetricsController.
@@ -134,6 +134,12 @@ func (ctrl *MachineStatusMetricsController) Inputs() []controller.Input {
 			Type:      infra.InfraMachineType,
 			Kind:      controller.InputWeak,
 		},
+		{
+			Namespace: resources.DefaultNamespace,
+			Type:      omni.AccountLimitsType,
+			ID:        optional.Some(omni.AccountLimitsID),
+			Kind:      controller.InputWeak,
+		},
 	}
 }
 
@@ -187,7 +193,7 @@ func (ctrl *MachineStatusMetricsController) initMetrics() {
 
 		ctrl.metricNumTalosVersionBelowFloorMachines = prometheus.NewGauge(prometheus.GaugeOpts{
 			Name: "omni_machines_talos_version_below_floor",
-			Help: "Number of machines running a Talos version below the lowest version which can connect to Omni.",
+			Help: "Number of machines running a Talos version below the lowest version which can connect to Talos Anywhere.",
 		})
 
 		ctrl.metricNumMachinesPerVersion = prometheus.NewDesc(
@@ -226,7 +232,7 @@ func (ctrl *MachineStatusMetricsController) initMetrics() {
 
 		ctrl.metricMachineTrustedRoots = prometheus.NewGaugeVec(prometheus.GaugeOpts{
 			Name: "omni_machine_schematic_trusted_roots",
-			Help: "Number of machines in the instance by whether the schematic they run carries Omni's trusted roots.",
+			Help: "Number of machines in the instance by whether the schematic they run carries Talos Anywhere's trusted roots.",
 		}, []string{"present"})
 
 		allPlatforms := platforms.CloudPlatforms()
@@ -262,7 +268,12 @@ func (ctrl *MachineStatusMetricsController) Run(ctx context.Context, r controlle
 			return err
 		}
 
-		metricsSpec := ctrl.gatherMetrics(machineStatuses.All(), pendingMachines)
+		limits, err := accountlimits.Get(ctx, r, &specs.AccountLimitsSpec{MaxRegisteredMachines: ctrl.maxRegisteredMachines})
+		if err != nil {
+			return err
+		}
+
+		metricsSpec := ctrl.gatherMetrics(machineStatuses.All(), pendingMachines, limits.MaxRegisteredMachines)
 
 		if err = safe.WriterModify(
 			ctx, r, omni.NewMachineStatusMetrics(omni.MachineStatusMetricsID),
@@ -275,10 +286,9 @@ func (ctrl *MachineStatusMetricsController) Run(ctx context.Context, r controlle
 			return err
 		}
 
-		if ctrl.maxRegisteredMachines > 0 {
-			if err = ctrl.reconcileRegistrationLimitNotification(ctx, r, metricsSpec); err != nil {
-				return err
-			}
+		// Reconcile it without a limit too, so that lifting the limit at runtime removes the notification.
+		if err = ctrl.reconcileRegistrationLimitNotification(ctx, r, metricsSpec); err != nil {
+			return err
 		}
 
 		if NonImageFactoryNotificationEnabled {
@@ -454,7 +464,7 @@ func (counts *talosVersionCounts) add(talosVersion string, minTalosVer, approach
 	}
 }
 
-func (ctrl *MachineStatusMetricsController) gatherMetrics(statuses iter.Seq[*omni.MachineStatus], numPendingMachines int) *specs.MachineStatusMetricsSpec {
+func (ctrl *MachineStatusMetricsController) gatherMetrics(statuses iter.Seq[*omni.MachineStatus], numPendingMachines int, maxRegisteredMachines uint32) *specs.MachineStatusMetricsSpec {
 	platformMetrics := make(map[string]uint32, len(ctrl.platformNames))
 	for _, p := range ctrl.platformNames {
 		platformMetrics[p] = 0
@@ -587,8 +597,8 @@ func (ctrl *MachineStatusMetricsController) gatherMetrics(statuses iter.Seq[*omn
 		Platforms:                     platformMetrics,
 		SecureBootStatus:              secureBootStatusMetrics,
 		UkiStatus:                     ukiMetrics,
-		RegisteredMachinesLimit:       ctrl.maxRegisteredMachines,
-		RegistrationLimitReached:      ctrl.maxRegisteredMachines > 0 && uint32(machines) >= ctrl.maxRegisteredMachines,
+		RegisteredMachinesLimit:       maxRegisteredMachines,
+		RegistrationLimitReached:      maxRegisteredMachines > 0 && uint32(machines) >= maxRegisteredMachines,
 		InvalidSchematicMachinesCount: uint32(invalidSchematicMachines),
 		ApproachingTalosVersionEndOfSupportMachinesCount: uint32(talosVersions.approaching),
 		TalosVersionEndOfSupportMachinesCount:            uint32(talosVersions.endOfSupport),

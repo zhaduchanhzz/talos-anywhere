@@ -26,7 +26,7 @@ import (
 var listCmd = &cobra.Command{
 	Use:     "list",
 	Short:   "List all users.",
-	Long:    `List all existing users on the Omni instance.`,
+	Long:    `List all existing users on the Talos Anywhere instance.`,
 	Example: "",
 	Args:    cobra.ExactArgs(0),
 	RunE: func(*cobra.Command, []string) error {

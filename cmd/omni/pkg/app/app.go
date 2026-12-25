@@ -19,6 +19,7 @@ import (
 	"k8s.io/klog/v2"
 	"sigs.k8s.io/controller-runtime/pkg/log"
 
+	"github.com/siderolabs/omni/client/api/omni/specs"
 	"github.com/siderolabs/omni/client/pkg/imagefactory"
 	omnires "github.com/siderolabs/omni/client/pkg/omni/resources/omni"
 	"github.com/siderolabs/omni/internal/backend"
@@ -187,9 +188,14 @@ func Run(ctx context.Context, state *omni.State, cfg *config.Params, logger *zap
 		PosthogAPIHost:                    cfg.Account.Posthog.GetApiHost(),
 		StripeEnabled:                     cfg.Logs.Stripe.GetEnabled(),
 		StripeMinCommit:                   cfg.Logs.Stripe.GetMinCommit(),
-		AccountID:                         cfg.Account.GetId(),
-		AccountName:                       cfg.Account.GetName(),
-		TalosPreReleaseVersionsEnabled:    cfg.Features.GetEnableTalosPreReleaseVersions(),
+		DefaultAccountLimits: &specs.AccountLimitsSpec{
+			MaxRegisteredMachines: cfg.Account.GetMaxRegisteredMachines(),
+			MaxUsers:              cfg.Auth.Limits.GetMaxUsers(),
+			MaxServiceAccounts:    cfg.Auth.Limits.GetMaxServiceAccounts(),
+		},
+		AccountID:                      cfg.Account.GetId(),
+		AccountName:                    cfg.Account.GetName(),
+		TalosPreReleaseVersionsEnabled: cfg.Features.GetEnableTalosPreReleaseVersions(),
 	}); err != nil {
 		return fmt.Errorf("failed to update features config resources: %w", err)
 	}

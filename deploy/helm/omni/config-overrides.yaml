@@ -1,7 +1,7 @@
 # Overrides for generating the `config` section in values.yaml from
 # internal/pkg/config/schema.json.
 #
-# `config` is a partial Omni config. Values present here are rendered as active
+# `config` is a partial Talos Anywhere config. Values present here are rendered as active
 # chart defaults; all other leaf values are rendered commented out using schema
 # defaults or type placeholders.
 #
@@ -78,7 +78,7 @@ examples:
 comments:
   account:
     id: |-
-      Unique identifier and name for this Omni instance.
+      Unique identifier and name for this Talos Anywhere instance.
       Must be a UUID and not changed during the lifetime of the installation.
   etcdBackup:
     localPath: |-
@@ -88,7 +88,7 @@ comments:
   services:
     api:
       advertisedURL: |-
-        The advertised URL for the main Omni GRPC and HTTP API and Web UI.
+        The advertised URL for the main Talos Anywhere GRPC and HTTP API and Web UI.
         MUST be specified as a full URL, including scheme (http:// or https://).
         It MUST match the URL of the main ingress if ingress is used.
     kubernetesProxy:

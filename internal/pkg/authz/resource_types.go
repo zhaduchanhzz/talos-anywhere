@@ -106,7 +106,7 @@ const (
 	Talos ResourceGroup = "talos"
 	// Providers are the infra providers and their resources.
 	Providers ResourceGroup = "providers"
-	// AccessControl are the users, their identities and what grants access.
+	// AccessControl are the users, their identities, what grants access and the account limits.
 	AccessControl ResourceGroup = "access-control"
 	// Credentials are what Omni stores to log in to other systems, e.g., the S3 store of the etcd backups and the BMC of a machine.
 	Credentials ResourceGroup = "credentials"
@@ -179,6 +179,7 @@ var resourceTypes = map[resource.Type]ResourceType{
 	meta.NamespaceType:                               {Verbs: Read, Access: RequiresAuthentication},
 	meta.ResourceDefinitionType:                      {Verbs: Read, Access: RequiresAuthentication},
 	oidcres.JWTPublicKeyType:                         {Verbs: Read | Destroy, Group: AccessControl},
+	omni.AccountLimitsType:                           {Verbs: AllVerbs, Group: AccessControl},
 	omni.ClusterBootstrapStatusType:                  {Cluster: ClusterByID, Verbs: Read, Group: Clusters},
 	omni.ClusterConfigVersionType:                    {Cluster: ClusterByID, Verbs: Read, Group: Clusters},
 	omni.ClusterConfigVersionContractType:            {Cluster: ClusterByID, Verbs: AllVerbs, Group: Clusters},

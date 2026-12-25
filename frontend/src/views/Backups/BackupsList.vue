@@ -102,7 +102,7 @@ const {
         is="a"
         variant="subtle"
         size="xs"
-        :href="getDocsLink('omni', '/cluster-management/etcd-backups#s3-configuration')"
+        :href="getDocsLink('platform', 'etcd-backups#s3')"
         target="_blank"
         rel="noopener noreferrer"
       >

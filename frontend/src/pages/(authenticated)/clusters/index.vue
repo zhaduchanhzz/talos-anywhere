@@ -99,7 +99,7 @@ useTitle('Clusters')
           <a
             target="_blank"
             rel="noopener noreferrer"
-            :href="getDocsLink('omni', '/getting-started/create-a-cluster')"
+            :href="getDocsLink('platform', 'create-cluster')"
             class="link-primary"
           >
             documentation

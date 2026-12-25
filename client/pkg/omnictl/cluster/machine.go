@@ -151,8 +151,8 @@ Do not use this option unless you are sure that the machine is not an etcd membe
 			var response string
 
 			//nolint:errcheck,forbidigo // colored, and the values are the operator's own arguments
-			yellow.Fprintf(os.Stderr, `WARNING: force deleting machine %s will skip wiping the machine and will remove it from the Omni account completely.
-It will be necessary to manually wipe the machine to add it to the Omni account again.
+			yellow.Fprintf(os.Stderr, `WARNING: force deleting machine %s will skip wiping the machine and will remove it from the Talos Anywhere account completely.
+It will be necessary to manually wipe the machine to add it to the Talos Anywhere account again.
 Use this option only in case if the machine is already down and will not come back up.
 `, id)
 

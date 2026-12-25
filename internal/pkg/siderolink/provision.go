@@ -37,6 +37,7 @@ import (
 	siderolinkres "github.com/siderolabs/omni/client/pkg/omni/resources/siderolink"
 	"github.com/siderolabs/omni/client/pkg/siderolink"
 	"github.com/siderolabs/omni/internal/backend/runtime/omni/controllers/helpers"
+	"github.com/siderolabs/omni/internal/pkg/accountlimits"
 	"github.com/siderolabs/omni/internal/pkg/auth/actor"
 	"github.com/siderolabs/omni/internal/pkg/config"
 )
@@ -191,7 +192,7 @@ func (h *ProvisionHandler) Provision(ctx context.Context, req *pb.ProvisionReque
 
 		return nil, status.Errorf(
 			codes.FailedPrecondition,
-			"Talos versions below %s are not supported on this Omni instance",
+			"Talos versions below %s are not supported on this Talos Anywhere instance",
 			constants.TalosVersionFloor,
 		)
 	}
@@ -204,7 +205,7 @@ func (h *ProvisionHandler) Provision(ctx context.Context, req *pb.ProvisionReque
 	if !provisionContext.supportsSecureJoinTokens && h.joinTokenMode == config.SiderolinkServiceJoinTokensModeStrict {
 		return nil, status.Errorf(
 			codes.FailedPrecondition,
-			"Talos version %s is not supported on this Omni instance as '--join-tokens-mode' is set to 'strict'",
+			"Talos version %s is not supported on this Talos Anywhere instance as '--join-tokens-mode' is set to 'strict'",
 			req.GetTalosVersion(),
 		)
 	}
@@ -443,7 +444,16 @@ func (h *ProvisionHandler) provision(ctx context.Context, logger *zap.Logger, pr
 func (h *ProvisionHandler) createWithRegistrationLimit(ctx context.Context, r resource.Resource, provisionContext *provisionContext) error {
 	isNewLink := provisionContext.link == nil && r.Metadata().Type() == siderolinkres.LinkType
 
-	if isNewLink && h.maxRegisteredMachines > 0 {
+	if !isNewLink {
+		return h.state.Create(ctx, r)
+	}
+
+	limits, err := accountlimits.Get(ctx, h.state, &specs.AccountLimitsSpec{MaxRegisteredMachines: h.maxRegisteredMachines})
+	if err != nil {
+		return err
+	}
+
+	if limits.MaxRegisteredMachines > 0 {
 		h.registrationMu.Lock()
 		defer h.registrationMu.Unlock()
 
@@ -452,8 +462,8 @@ func (h *ProvisionHandler) createWithRegistrationLimit(ctx context.Context, r re
 			return err
 		}
 
-		if uint32(links.Len()) >= h.maxRegisteredMachines {
-			return status.Errorf(codes.ResourceExhausted, "machine registration limit reached: %d/%d machines registered", links.Len(), h.maxRegisteredMachines)
+		if uint32(links.Len()) >= limits.MaxRegisteredMachines {
+			return status.Errorf(codes.ResourceExhausted, "machine registration limit reached: %d/%d machines registered", links.Len(), limits.MaxRegisteredMachines)
 		}
 	}
 
@@ -582,7 +592,7 @@ func establishLink[T res](ctx context.Context, h *ProvisionHandler, logger *zap.
 		link, err = updateResource(ctx, logger, st, provisionContext, link, annotationsToAdd, annotationsToRemove)
 		if err != nil {
 			if state.IsPhaseConflictError(err) {
-				return nil, status.Errorf(codes.AlreadyExists, "the machine with the same UUID is already registered in Omni and is in the tearing down phase")
+				return nil, status.Errorf(codes.AlreadyExists, "the machine with the same UUID is already registered in Talos Anywhere and is in the tearing down phase")
 			}
 
 			return nil, err
@@ -686,7 +696,7 @@ func genProvisionResponse(ctx context.Context, logger *zap.Logger, st state.Stat
 		}),
 	)
 	if err != nil {
-		return nil, fmt.Errorf("timed out waiting for the wireguard peer to be created on Omni side %w", err)
+		return nil, fmt.Errorf("timed out waiting for the wireguard peer to be created on Talos Anywhere side %w", err)
 	}
 
 	wgConfig := provisionContext.siderolinkConfig.TypedSpec().Value

@@ -8,6 +8,7 @@ included in the LICENSE file.
 import { computed, ref } from 'vue'
 
 import CopyButton from '@/components/CopyButton/CopyButton.vue'
+import { t } from '@/i18n'
 
 interface Props {
   title: string
@@ -27,7 +28,7 @@ const props = withDefaults(defineProps<Props>(), {
 
 <template>
   <div class="flex flex-col gap-micro text-xs">
-    <dt class="text-content-secondary">{{ title }}</dt>
+    <dt class="text-content-secondary">{{ t(title) }}</dt>
 
     <div class="flex items-center justify-between gap-micro">
       <dd

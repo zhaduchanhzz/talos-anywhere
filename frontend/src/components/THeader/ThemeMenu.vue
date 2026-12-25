@@ -11,6 +11,7 @@ import { computed } from 'vue'
 import TActionsBox from '@/components/ActionsBox/TActionsBox.vue'
 import IconButton from '@/components/Button/IconButton.vue'
 import TIcon, { type IconType } from '@/components/Icon/TIcon.vue'
+import { t } from '@/i18n'
 import { type ThemePreference, useTheme } from '@/methods/theme'
 
 const { preference } = useTheme()
@@ -43,7 +44,7 @@ const current = computed(
         class="flex w-full cursor-pointer items-center gap-tight px-snug py-tight text-xs text-content-secondary transition-colors hover:text-content-default data-[state=checked]:text-content-emphasis"
       >
         <TIcon class="size-4" :icon="option.icon" />
-        <span class="grow">{{ option.label }}</span>
+        <span class="grow">{{ t(option.label) }}</span>
         <DropdownMenuItemIndicator>
           <TIcon class="size-4" icon="check" />
         </DropdownMenuItemIndicator>

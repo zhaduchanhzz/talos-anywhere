@@ -44,19 +44,19 @@ watch(
     <TCheckbox
       v-model="model"
       :disabled="enforceGrpcTunnel"
-      label="Tunnel Omni management traffic over HTTP/2"
+      label="Tunnel Talos Anywhere management traffic over HTTP/2"
     />
 
     <template #description>
       <div class="flex flex-col gap-micro p-tight">
         <p>
-          Configure Talos to use the SideroLink (WireGuard) gRPC tunnel over HTTP/2 for Omni
-          management traffic, instead of UDP. Only enable this if the network blocks UDP packets, as
-          HTTP tunneling adds significant overhead for communications.
+          Configure Talos to use the SideroLink (WireGuard) gRPC tunnel over HTTP/2 for Talos
+          Anywhere management traffic, instead of UDP. Only enable this if the network blocks UDP
+          packets, as HTTP tunneling adds significant overhead for communications.
         </p>
         <p v-if="enforceGrpcTunnel">
-          As it is enabled in Omni on instance-level, it cannot be disabled for the installation
-          media.
+          As it is enabled in Talos Anywhere on instance-level, it cannot be disabled for the
+          installation media.
         </p>
       </div>
     </template>

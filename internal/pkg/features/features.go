@@ -22,6 +22,7 @@ import (
 
 // Params holds the values needed to update the features config resource.
 type Params struct {
+	DefaultAccountLimits              *specs.AccountLimitsSpec
 	AccountName                       string
 	ImageFactoryBaseURL               string
 	SecondaryImageFactoryBaseURL      string
@@ -82,6 +83,7 @@ func UpdateResources(ctx context.Context, st state.State, logger *zap.Logger, pa
 			Id:   params.AccountID,
 			Name: params.AccountName,
 		}
+		res.TypedSpec().Value.DefaultAccountLimits = params.DefaultAccountLimits
 		res.TypedSpec().Value.TalosPreReleaseVersionsEnabled = params.TalosPreReleaseVersionsEnabled
 
 		return nil

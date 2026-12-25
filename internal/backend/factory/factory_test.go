@@ -49,7 +49,7 @@ func TestDeprecatedHandler(t *testing.T) {
 				return
 			}
 
-			require.Contains(t, resp.Body.String(), "Please upgrade omnictl to a recent version")
+			require.Contains(t, resp.Body.String(), "Please upgrade tlsctl to a recent version")
 		})
 	}
 }

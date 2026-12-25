@@ -69,6 +69,7 @@ const revoke = async () => {
     v-model:open="open"
     title="Revoke Service Account Key"
     action-label="Revoke key"
+    destructive
     :loading="isRevoking"
     @confirm="revoke"
   >

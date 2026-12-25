@@ -44,21 +44,21 @@ var createCmd = &cobra.Command{
 
 Examples:
     # Create a basic metal preset
-    omnictl media preset create my-preset --arch amd64
+    tlsctl media preset create my-preset --arch amd64
 
     # Create a cloud preset for AWS
-    omnictl media preset create aws-preset --arch amd64 --platform aws
+    tlsctl media preset create aws-preset --arch amd64 --platform aws
 
     # Create an SBC preset for Raspberry Pi
-    omnictl media preset create rpi-preset --arch arm64 --overlay rpi_generic
+    tlsctl media preset create rpi-preset --arch arm64 --overlay rpi_generic
 
     # Create a preset with extensions and labels
-    omnictl media preset create full-preset --arch amd64 \
+    tlsctl media preset create full-preset --arch amd64 \
         --extensions qemu-guest-agent --extensions intel-ucode \
         --initial-labels env=production --initial-labels team=infra
 
     # Create a preset with an embedded machine config read from a file
-    omnictl media preset create embedded-preset --arch amd64 \
+    tlsctl media preset create embedded-preset --arch amd64 \
         --embedded-machine-config-file ./machine-config.yaml
 `,
 	Args: cobra.ExactArgs(1),
@@ -69,7 +69,7 @@ Examples:
 
 		return access.WithClient(func(ctx context.Context, client *client.Client, info access.ServerInfo) error {
 			if !info.ServerSupports(1, 7) {
-				return fmt.Errorf("installation media presets require Omni v1.7.0 or newer (server is %s)", info.Version)
+				return fmt.Errorf("installation media presets require Talos Anywhere v1.7.0 or newer (server is %s)", info.Version)
 			}
 
 			return createPreset(ctx, cmd, client, args[0])
@@ -91,7 +91,7 @@ func init() {
 	createCmd.Flags().StringVar(&createCmdFlags.bootloader, flagBootloader, "auto", "Bootloader type (auto, uefi, bios, dual)")
 	createCmd.Flags().StringVar(&createCmdFlags.embeddedMachineConfigFile, flagEmbeddedMachineConfigFile, "", "Embedded machine config read from a file, or \"-\" for stdin")
 	createCmd.Flags().BoolVar(&createCmdFlags.grpcTunnel, flagGRPCTunnel, false,
-		"Configure Talos to use the SideroLink (WireGuard) gRPC tunnel over HTTP/2 for Omni management traffic, instead of UDP."+
+		"Configure Talos to use the SideroLink (WireGuard) gRPC tunnel over HTTP/2 for Talos Anywhere management traffic, instead of UDP."+
 			" Only enable this if the network blocks UDP packets, as HTTP tunneling adds significant overhead for communications.")
 
 	presetCmd.AddCommand(createCmd)

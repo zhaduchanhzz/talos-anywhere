@@ -34,10 +34,10 @@ cluster's machines, including upgrade targets with --upgrade-paths. Always print
 
 Examples:
     # Fetch the SBOM of a specific schematic build
-    omnictl security sbom --schematic <schematic-id> --talos-version 1.9.0 --arch amd64
+    tlsctl security sbom --schematic <schematic-id> --talos-version 1.9.0 --arch amd64
 
     # Fetch the SBOM of every schematic a cluster's machines are running, including upgrade targets
-    omnictl security sbom --cluster-id my-cluster --upgrade-paths
+    tlsctl security sbom --cluster-id my-cluster --upgrade-paths
 `,
 	Args: cobra.NoArgs,
 	RunE: func(_ *cobra.Command, _ []string) error {
@@ -51,7 +51,7 @@ Examples:
 
 		return access.WithClient(func(ctx context.Context, c *client.Client, info access.ServerInfo) error {
 			if !info.ServerSupports(minServerMajor, minServerMinor) {
-				return fmt.Errorf("security commands require Omni v%d.%d.0 or newer (server is %s)", minServerMajor, minServerMinor, info.Version)
+				return fmt.Errorf("security commands require Talos Anywhere v%d.%d.0 or newer (server is %s)", minServerMajor, minServerMinor, info.Version)
 			}
 
 			targets, err := resolveTargets(ctx, c.ImageFactory(), sbomCmdFlags.targetFlags)

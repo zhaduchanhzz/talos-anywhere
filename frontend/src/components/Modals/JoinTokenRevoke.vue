@@ -37,6 +37,7 @@ const revoke = async () => {
     v-model:open="open"
     :title="`Revoke the token ${token} ?`"
     action-label="Revoke"
+    destructive
     :disabled="!isReady"
     disabled-reason="Checking token usage..."
     @confirm="revoke"

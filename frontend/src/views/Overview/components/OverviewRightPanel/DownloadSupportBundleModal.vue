@@ -22,6 +22,7 @@ import ProgressBar from '@/components/ProgressBar/ProgressBar.vue'
 import type { StatusGlyphType } from '@/components/Status/StatusGlyph.vue'
 import StatusGlyph from '@/components/Status/StatusGlyph.vue'
 import Tooltip from '@/components/Tooltip/Tooltip.vue'
+import { t } from '@/i18n'
 import { downloadFile } from '@/methods'
 import { useClusterPermissions } from '@/methods/auth'
 import { useResourceWatch } from '@/methods/useResourceWatch'
@@ -221,7 +222,7 @@ const { canDownloadSupportBundle } = useClusterPermissions(computed(() => cluste
 
     <div class="mb-compact">
       <Tooltip
-        description="To encrypt to your own key as well, so that you can open the bundle too, use omnictl support --encryption-recipients."
+        description="To encrypt to your own key as well, so that you can open the bundle too, use tlsctl support --encryption-recipients."
       >
         <TCheckbox v-model="encrypt" :disabled="encryptLocked" label="Encrypt for Sidero Labs" />
       </Tooltip>
@@ -301,7 +302,7 @@ const { canDownloadSupportBundle } = useClusterPermissions(computed(() => cluste
                 :glyph="state.error ? 'danger' : 'success'"
                 aria-hidden="true"
               />
-              <div>{{ state.text }}</div>
+              <div>{{ t(state.text) }}</div>
             </div>
           </Tooltip>
         </div>

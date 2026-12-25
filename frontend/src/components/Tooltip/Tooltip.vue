@@ -14,6 +14,8 @@ import {
 } from 'reka-ui'
 import { computed } from 'vue'
 
+import { t } from '@/i18n'
+
 const {
   // eslint-disable-next-line vue/no-boolean-default
   open = undefined,
@@ -84,7 +86,7 @@ const align = computed(() => {
           :side
         >
           <slot name="description">
-            <p class="wrap-break-word whitespace-pre-wrap">{{ description }}</p>
+            <p class="wrap-break-word whitespace-pre-wrap">{{ t(description) }}</p>
           </slot>
         </TooltipContent>
       </TooltipPortal>

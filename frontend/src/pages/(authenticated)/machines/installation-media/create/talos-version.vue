@@ -166,7 +166,7 @@ useTitle('Talos Version')
       </ul>
     </div>
 
-    <h2 class="text-base font-medium text-content-emphasis">Omni settings</h2>
+    <h2 class="text-base font-medium text-content-emphasis">Talos Anywhere settings</h2>
 
     <GrpcTunnelCheckbox v-model="formState.useGrpcTunnel" />
 

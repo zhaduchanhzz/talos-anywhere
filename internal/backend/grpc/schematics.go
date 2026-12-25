@@ -337,7 +337,7 @@ func (s *managementServer) getJoinOptions(
 
 	siderolinkAPIConfig, err := safe.StateGetByID[*siderolinkres.APIConfig](ctx, s.omniState, siderolinkres.ConfigID)
 	if err != nil {
-		return nil, false, fmt.Errorf("failed to get Omni connection params for the extra kernel arguments: %w", err)
+		return nil, false, fmt.Errorf("failed to get Talos Anywhere connection params for the extra kernel arguments: %w", err)
 	}
 
 	// If the tunnel is enabled instance-wide or in the request, the final state is enabled
@@ -348,7 +348,7 @@ func (s *managementServer) getJoinOptions(
 
 		defaultToken, err = safe.StateGetByID[*siderolinkres.DefaultJoinToken](ctx, s.omniState, siderolinkres.DefaultJoinTokenID)
 		if err != nil {
-			return nil, false, fmt.Errorf("failed to get Omni connection params for the extra kernel arguments: %w", err)
+			return nil, false, fmt.Errorf("failed to get Talos Anywhere connection params for the extra kernel arguments: %w", err)
 		}
 
 		joinToken = defaultToken.TypedSpec().Value.TokenId

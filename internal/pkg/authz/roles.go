@@ -112,7 +112,7 @@ var (
 
 	AccessManager = &Role{
 		Name:        "access-manager",
-		Description: "Manage users, service accounts and their access, the infra providers and the credentials Omni stores.",
+		Description: "Manage users, service accounts and their access, the infra providers and the credentials Talos Anywhere stores.",
 		Rules: []Rule{
 			{Groups: []ResourceGroup{AccessControl, Credentials, Providers}, Verbs: AllVerbs},
 			{Operations: []Operation{BreakGlass}},
@@ -156,7 +156,7 @@ var (
 	Admin = &Role{
 		Name: "admin",
 		Description: "Do everything an operator can do, read the audit log, manage users, service accounts and their access, " +
-			"the infra providers and the credentials Omni stores, and get break-glass configs.",
+			"the infra providers and the credentials Talos Anywhere stores, and get break-glass configs.",
 		Rules: []Rule{
 			{Groups: []ResourceGroup{Clusters, Machines, MachineManagement, Providers, AccessControl, Credentials}, Verbs: AllVerbs},
 			{Groups: []ResourceGroup{Talos}, Verbs: Read | Update},

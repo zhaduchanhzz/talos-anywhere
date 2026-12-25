@@ -1,4 +1,4 @@
-# Developing Omni
+# Developing Talos Anywhere
 
 This guide assumes a MacOS or a Linux system.
 Using [OrbStack](https://orbstack.dev/) is recommended on Macos.
@@ -9,9 +9,9 @@ Decide on the CIDR for the local set of QEMU Talos machines.
 In this document, we are going to use the `172.20.0.0/24` CIDR, but you can use any CIDR you want.
 
 With the CIDR `172.20.0.0/24`, the bridge IP is going to be `172.20.0.1`, so we are going to use that IP
-as the Omni endpoint QEMU VMs can reach.
+as the Talos Anywhere endpoint QEMU VMs can reach.
 
-## Build Omni and omnictl
+## Build Talos Anywhere and tlsctl
 
 For example for `linux` on `amd64`.
 
@@ -20,7 +20,7 @@ make omni-linux-amd64
 ```
 
 ```shell
-make omnictl-linux-amd64
+make tlsctl-linux-amd64
 ```
 
 ## Dev Environment
@@ -119,13 +119,13 @@ sudo -E _out/talosctl-linux-amd64 cluster create dev \
     --skip-injecting-config --wait=false --with-init-node
 ```
 
-> Note: `<OMNI_IP>` is the IP address on which the Omni instance can be accessed by the machines.
-> It can also be the bridge IP if the Omni is running on the host network or it can be the host machine's local IP.
-> Omni also prints these args in the startup logs.
+> Note: `<OMNI_IP>` is the IP address on which the Talos Anywhere instance can be accessed by the machines.
+> It can also be the bridge IP if the Talos Anywhere is running on the host network or it can be the host machine's local IP.
+> Talos Anywhere also prints these args in the startup logs.
 
-## Open Omni UI
+## Open Talos Anywhere UI
 
-By default, Omni serves the frontend and API on `*:443`, so you can open the Omni UI in your browser with e.g. `https://my.host/`.
+By default, Talos Anywhere serves the frontend and API on `*:443`, so you can open the Talos Anywhere UI in your browser with e.g. `https://my.host/`.
 
 You should see your Talos VMs registered in the `Machines` tab, and a cluster can be created in the `Clusters` tab.
 
@@ -133,8 +133,8 @@ When the Node.js development server is configured with `--frontend-dst`, `https:
 
 ## Delve Debugger
 
-Passing `WITH_DEBUG=true` starts Omni under the [Delve](https://github.com/go-delve/delve) headless debug server.
-Without it, Omni runs directly with no debugger attached.
+Passing `WITH_DEBUG=true` starts Talos Anywhere under the [Delve](https://github.com/go-delve/delve) headless debug server.
+Without it, Talos Anywhere runs directly with no debugger attached.
 
 `WITH_DEBUG=true` also:
 
@@ -147,7 +147,7 @@ make docker-compose-up WITH_DEBUG=true
 
 On first run, the launcher binary and `dlv` are built from source inside Docker and cached in the
 `dlv-tools` volume; subsequent starts reuse the cached binaries.
-Omni starts immediately — `--continue` is set so the process does not wait for a client to connect.
+Talos Anywhere starts immediately — `--continue` is set so the process does not wait for a client to connect.
 
 Delve listens on `127.0.0.1:12345` by default.
 Override with `DELVE_LISTEN_ADDR`:
@@ -164,14 +164,14 @@ dlv connect localhost:12345
 
 Alternatively, use the provided VS Code launch configuration ([`.vscode/launch.json`](.vscode/launch.json)).
 
-## Use `omnictl`
+## Use `tlsctl`
 
-Download `omniconfig` from the Omni UI.
+Download `omniconfig` from the Talos Anywhere UI.
 
-Fetch some resources with `omnictl`:
+Fetch some resources with `tlsctl`:
 
 ```shell
-$ _out/omnictl-linux-amd64 --omniconfig=omniconfig get machines
+$ _out/tlsctl-linux-amd64 --omniconfig=omniconfig get machines
 NAMESPACE   TYPE      ID                                     VERSION
 default     Machine   17e1d2c1-60f0-452e-87a9-bc949953643b   1
 default     Machine   20141377-15f2-43e2-a0a9-ff68ca21d90e   1
@@ -181,7 +181,7 @@ If the browser can't be launched from your machine (e.g., in a headless environm
 
 ## Running Integration Tests
 
-Make sure the Omni database is clean, and it has some machines connected to it.
+Make sure the Talos Anywhere database is clean, and it has some machines connected to it.
 
 Then run the integration tests:
 
@@ -211,12 +211,12 @@ Specific tests can be run by appending a flag `--test.run=TestSideroLinkDiscover
 
 ## Local Network Use
 
-When using Omni to provision Talos clusters in your LAN, it makes sense to launch it with default args, this way Omni advertises the first host IP address by default.
+When using Talos Anywhere to provision Talos clusters in your LAN, it makes sense to launch it with default args, this way Talos Anywhere advertises the first host IP address by default.
 
 ## Etcd Backups
 
-You can set up Omni to periodically back up its etcd database to a local directory or s3 storage.
-By default, Omni uses s3 storage.
+You can set up Talos Anywhere to periodically back up its etcd database to a local directory or s3 storage.
+By default, Talos Anywhere uses s3 storage.
 
 To enable etcd backups into the local directory, set the following command line flag:
 
@@ -228,7 +228,7 @@ You can also set the `etcd-backup-tick-interval` and `etcd-backup-jitter` to con
 Keep in mind that jitter applied as delta to the backup time, so if you set jitter to 10s, backup will be performed in -5s to 5s from the backup time.
 
 For s3 you should also create `EtcdBackupS3Configs.omni.sidero.dev` resource in the default namespace, since this is
-the place where Omni gets s3 credentials and options from.
+the place where Talos Anywhere gets s3 credentials and options from.
 For example, for the SeaweedFS s3 from the compose setup, with bucket `mybucket` and operating locally on port `9000` that would be:
 
 ```yaml
@@ -275,7 +275,7 @@ spec:
 
 ## Controller Dependency Graphs
 
-If Omni is built `WITH_DEBUG=true`, it provides an additional handler under `/debug` prefix:
+If Talos Anywhere is built `WITH_DEBUG=true`, it provides an additional handler under `/debug` prefix:
 
 ```shell
 curl https://my.host/debug/controller-graph | dot -Tsvg -o controller.svg

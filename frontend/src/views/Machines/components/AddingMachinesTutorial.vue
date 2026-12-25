@@ -42,13 +42,13 @@ const awsCode = `aws ec2 run-instances \\
     --count 1 \\
     --instance-type t3.small   \\
     --associate-public-ip-address \\
-    --user-data "$(omnictl jointoken machine-config)"`
+    --user-data "$(tlsctl jointoken machine-config)"`
 
 const pxeBootCode =
-  'docker run -t --network host ghcr.io/siderolabs/booter:v0.3.0 -k "$(omnictl jointoken kernel-args)"'
+  'docker run -t --network host ghcr.io/siderolabs/booter:v0.3.0 -k "$(tlsctl jointoken kernel-args)"'
 
-const downloadISOCode = `omnictl media preset create iso-amd64 --arch amd64
-omnictl media download iso-amd64`
+const downloadISOCode = `tlsctl media preset create iso-amd64 --arch amd64
+tlsctl media download iso-amd64`
 </script>
 
 <template>
@@ -73,7 +73,7 @@ omnictl media download iso-amd64`
         <template v-if="!isEnterpriseFactory">
           <p>Local testing</p>
           <CodeBlock
-            code="talosctl cluster create qemu --omni-api-endpoint $(omnictl jointoken omni-endpoint) --workers 0 --controlplanes 3"
+            code="talosctl cluster create qemu --omni-api-endpoint $(tlsctl jointoken omni-endpoint) --workers 0 --controlplanes 3"
           ></CodeBlock>
 
           <p>AWS</p>
@@ -91,16 +91,11 @@ omnictl media download iso-amd64`
         Read
         <a
           class="link-primary"
-          :href="
-            getDocsLink(
-              'omni',
-              '/omni-cluster-setup/registering-machines/register-machines-with-omni',
-            )
-          "
+          :href="getDocsLink('platform', 'machines')"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Register machines with Omni
+          Register machines with Talos Anywhere
         </a>
         documentation to learn about other options.
       </p>

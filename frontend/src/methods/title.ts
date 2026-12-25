@@ -11,6 +11,8 @@ import {
   watchEffect,
 } from 'vue'
 
+import { t } from '@/i18n'
+
 /**
  * Stack of page titles
  */
@@ -23,8 +25,9 @@ const documentTitle = computed(() =>
   stack
     .flatMap((entry) => entry())
     .filter(Boolean)
+    .map((segment) => t(segment))
     .reverse()
-    .concat('Omni')
+    .concat('Talos Anywhere')
     .join(' · '),
 )
 

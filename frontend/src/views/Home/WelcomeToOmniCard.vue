@@ -22,20 +22,20 @@ const { canReadInstallationMedia } = usePermissions()
     class="space-y-compact rounded-lg border border-border-accent bg-surface-card p-base"
   >
     <header>
-      <h2 class="text-sm font-medium text-content-emphasis">Welcome to Omni</h2>
+      <h2 class="text-sm font-medium text-content-emphasis">Welcome to Talos Anywhere</h2>
     </header>
 
     <div class="space-y-compact text-xs font-medium">
       <p>
-        Omni manages your Talos Linux clusters from one control plane. To get started, register your
-        first machine — download installation media, boot a machine with it, and it'll appear here
-        automatically.
+        Talos Anywhere manages your Talos Linux clusters from one control plane. To get started,
+        register your first machine — download installation media, boot a machine with it, and it'll
+        appear here automatically.
       </p>
 
       <p>
         <a
           class="link-primary"
-          :href="getDocsLink('omni', '/getting-started/getting-started')"
+          :href="getDocsLink('platform', 'getting-started')"
           target="_blank"
           rel="noopener noreferrer"
         >

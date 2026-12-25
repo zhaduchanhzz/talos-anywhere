@@ -9,6 +9,7 @@ import { computed, type InputHTMLAttributes, onMounted, useTemplateRef, watchPos
 
 import type { IconType } from '@/components/Icon/TIcon.vue'
 import TIcon from '@/components/Icon/TIcon.vue'
+import { t } from '@/i18n'
 
 interface Props {
   icon?: IconType
@@ -96,7 +97,7 @@ onMounted(() => focus && inputRef.value?.focus())
 <template>
   <label class="flex flex-col gap-compact text-sm font-medium text-content-emphasis">
     <span v-if="title && overheadTitle" class="text-sm">
-      {{ title }}
+      {{ t(title) }}
     </span>
 
     <div
@@ -108,7 +109,7 @@ onMounted(() => focus && inputRef.value?.focus())
     >
       <slot name="labels"></slot>
       <span v-if="title && !overheadTitle" class="mr-micro min-w-fit text-xs after:content-[':']">
-        {{ title }}
+        {{ t(title) }}
       </span>
       <input
         ref="input"

@@ -883,6 +883,52 @@ func TestProvision(t *testing.T) {
 		require.NoError(t, err)
 	})
 
+	t.Run("registration limit changed at runtime", func(t *testing.T) {
+		t.Parallel()
+
+		ctx, cancel := context.WithTimeout(t.Context(), time.Second*5)
+		t.Cleanup(cancel)
+
+		st, _ := setup(ctx, t, config.SiderolinkServiceJoinTokensModeStrict)
+
+		// The config allows a single machine, which is already registered.
+		provisionHandler := siderolink.NewProvisionHandler(zaptest.NewLogger(t), st, config.SiderolinkServiceJoinTokensModeStrict, false, 1, false)
+
+		require.NoError(t, st.Create(ctx, siderolinkres.NewLink("m1", &specs.SiderolinkSpec{})))
+
+		newRequest := func(id string) *pb.ProvisionRequest {
+			uniqueToken, err := jointoken.NewNodeUniqueToken(uuid.NewString(), uuid.NewString()).Encode()
+			require.NoError(t, err)
+
+			return &pb.ProvisionRequest{
+				NodeUuid:        id,
+				NodePublicKey:   genKey(),
+				TalosVersion:    new("v1.9.0"),
+				JoinToken:       new(validToken),
+				NodeUniqueToken: new(uniqueToken),
+			}
+		}
+
+		// A rejected machine keeps its unique token and retries with it.
+		m2 := newRequest("m2")
+
+		_, err := provisionHandler.Provision(ctx, m2)
+		require.Equal(t, codes.ResourceExhausted, status.Code(err))
+
+		// Raise the limit: the same handler accepts one more machine, without a restart.
+		limits := omni.NewAccountLimits()
+		limits.TypedSpec().Value.MaxRegisteredMachines = 2
+
+		require.NoError(t, st.Create(ctx, limits))
+
+		_, err = provisionHandler.Provision(ctx, m2)
+		require.NoError(t, err)
+
+		_, err = provisionHandler.Provision(ctx, newRequest("m3"))
+		require.Equal(t, codes.ResourceExhausted, status.Code(err))
+		require.ErrorContains(t, err, "2/2 machines registered")
+	})
+
 	t.Run("registration limit unlimited when zero", func(t *testing.T) {
 		t.Parallel()
 

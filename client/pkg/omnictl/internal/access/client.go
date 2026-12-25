@@ -197,10 +197,10 @@ If you want to enable the version validation and disable this warning, set githu
 
 	// compare the API versions
 	if backendAPIVersion := sysVersion.TypedSpec().Value.BackendApiVersion; backendAPIVersion > version.API {
-		return semver.Version{}, fmt.Errorf("omnictl is too old for this Omni instance, please update omnictl: "+
+		return semver.Version{}, fmt.Errorf("tlsctl is too old for this Talos Anywhere instance, please update tlsctl: "+
 			"backend API version %v, client API version %v", backendAPIVersion, version.API)
 	} else if backendAPIVersion < version.API {
-		return semver.Version{}, fmt.Errorf("omnictl is newer than this Omni instance, please update Omni or use a matching omnictl: "+
+		return semver.Version{}, fmt.Errorf("tlsctl is newer than this Talos Anywhere instance, please update Talos Anywhere or use a matching tlsctl: "+
 			"backend API version %v, client API version %v", backendAPIVersion, version.API)
 	}
 
@@ -251,7 +251,7 @@ func checkVersionWarning(sysVersion *system.SysVersion) {
 	}
 
 	if clientVersion.Major != backendVersion.Major || clientVersion.Minor != backendVersion.Minor {
-		fmt.Fprintf(safeout.Stderr(), "[WARN] omnictl version %q differs from the backend version %q.\n", clientVersion.String(), backendVersion.String())
+		fmt.Fprintf(safeout.Stderr(), "[WARN] tlsctl version %q differs from the backend version %q.\n", clientVersion.String(), backendVersion.String())
 	}
 }
 

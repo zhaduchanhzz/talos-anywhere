@@ -55,6 +55,7 @@ async function shutdown() {
     v-model:open="open"
     title="Shut down machine"
     action-label="Shut down"
+    destructive
     :loading="isShuttingDown"
     :disabled="!canRebootMachines"
     disabled-reason="You do not have permission to shut down machines in this cluster."

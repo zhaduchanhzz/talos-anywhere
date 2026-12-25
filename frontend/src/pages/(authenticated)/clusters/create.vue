@@ -369,7 +369,7 @@ useTitle(['Clusters', 'Create'])
         <Tooltip placement="bottom">
           <template #description>
             <div class="flex flex-col gap-micro p-tight">
-              <p>Encrypt machine disks using Omni as a key management server.</p>
+              <p>Encrypt machine disks using Talos Anywhere as a key management server.</p>
               <p>Once cluster is created it is not possible to update encryption settings.</p>
             </div>
           </template>

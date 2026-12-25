@@ -132,6 +132,7 @@ const destroying = ref(false)
     v-model:open="open"
     :title="`Destroy the ${kind} ${clusterId} ?`"
     action-label="Destroy"
+    destructive
     :loading="destroying || loading"
     @confirm="destroyCluster"
   >
@@ -147,8 +148,8 @@ const destroying = ref(false)
         {{ kind.toLowerCase() }} now will also destroy disconnected machines.
       </p>
       <p class="py-tight font-bold text-status-warning-text">
-        These machines will need to be wiped and reinstalled to be used with Omni again. If the
-        machines can be recovered, you may wish to recover them before destroying the
+        These machines will need to be wiped and reinstalled to be used with Talos Anywhere again.
+        If the machines can be recovered, you may wish to recover them before destroying the
         {{ kind.toLowerCase() }}, to allow a graceful reset of the machines.
       </p>
     </div>

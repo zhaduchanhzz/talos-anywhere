@@ -173,7 +173,7 @@ else
 GO_LDFLAGS += -s
 endif
 
-all: unit-tests-frontend lint-eslint frontend unit-tests-client unit-tests acompat make-cookies omni image-omni omnictl helm integration-test image-omni-integration-test lint
+all: unit-tests-frontend lint-eslint frontend unit-tests-client unit-tests acompat make-cookies omni image-omni tlsctl helm integration-test image-omni-integration-test lint
 
 $(ARTIFACTS):  ## Creates artifacts directory.
 	@mkdir -p $(ARTIFACTS)
@@ -385,43 +385,43 @@ sign-image-omni:  ## Signs the image for omni. Requires interactive Google authe
 	    $(IMAGE_SIGNER_IMAGE) sign --timeout=15m \
 	    $(REGISTRY)/$(USERNAME)/omni:$(IMAGE_TAG)
 
-.PHONY: $(ARTIFACTS)/omnictl-darwin-amd64
-$(ARTIFACTS)/omnictl-darwin-amd64:
-	@$(MAKE) local-omnictl-darwin-amd64 DEST=$(ARTIFACTS)
+.PHONY: $(ARTIFACTS)/tlsctl-darwin-amd64
+$(ARTIFACTS)/tlsctl-darwin-amd64:
+	@$(MAKE) local-tlsctl-darwin-amd64 DEST=$(ARTIFACTS)
 
-.PHONY: omnictl-darwin-amd64
-omnictl-darwin-amd64: $(ARTIFACTS)/omnictl-darwin-amd64  ## Builds executable for omnictl-darwin-amd64.
+.PHONY: tlsctl-darwin-amd64
+tlsctl-darwin-amd64: $(ARTIFACTS)/tlsctl-darwin-amd64  ## Builds executable for tlsctl-darwin-amd64.
 
-.PHONY: $(ARTIFACTS)/omnictl-darwin-arm64
-$(ARTIFACTS)/omnictl-darwin-arm64:
-	@$(MAKE) local-omnictl-darwin-arm64 DEST=$(ARTIFACTS)
+.PHONY: $(ARTIFACTS)/tlsctl-darwin-arm64
+$(ARTIFACTS)/tlsctl-darwin-arm64:
+	@$(MAKE) local-tlsctl-darwin-arm64 DEST=$(ARTIFACTS)
 
-.PHONY: omnictl-darwin-arm64
-omnictl-darwin-arm64: $(ARTIFACTS)/omnictl-darwin-arm64  ## Builds executable for omnictl-darwin-arm64.
+.PHONY: tlsctl-darwin-arm64
+tlsctl-darwin-arm64: $(ARTIFACTS)/tlsctl-darwin-arm64  ## Builds executable for tlsctl-darwin-arm64.
 
-.PHONY: $(ARTIFACTS)/omnictl-linux-amd64
-$(ARTIFACTS)/omnictl-linux-amd64:
-	@$(MAKE) local-omnictl-linux-amd64 DEST=$(ARTIFACTS)
+.PHONY: $(ARTIFACTS)/tlsctl-linux-amd64
+$(ARTIFACTS)/tlsctl-linux-amd64:
+	@$(MAKE) local-tlsctl-linux-amd64 DEST=$(ARTIFACTS)
 
-.PHONY: omnictl-linux-amd64
-omnictl-linux-amd64: $(ARTIFACTS)/omnictl-linux-amd64  ## Builds executable for omnictl-linux-amd64.
+.PHONY: tlsctl-linux-amd64
+tlsctl-linux-amd64: $(ARTIFACTS)/tlsctl-linux-amd64  ## Builds executable for tlsctl-linux-amd64.
 
-.PHONY: $(ARTIFACTS)/omnictl-linux-arm64
-$(ARTIFACTS)/omnictl-linux-arm64:
-	@$(MAKE) local-omnictl-linux-arm64 DEST=$(ARTIFACTS)
+.PHONY: $(ARTIFACTS)/tlsctl-linux-arm64
+$(ARTIFACTS)/tlsctl-linux-arm64:
+	@$(MAKE) local-tlsctl-linux-arm64 DEST=$(ARTIFACTS)
 
-.PHONY: omnictl-linux-arm64
-omnictl-linux-arm64: $(ARTIFACTS)/omnictl-linux-arm64  ## Builds executable for omnictl-linux-arm64.
+.PHONY: tlsctl-linux-arm64
+tlsctl-linux-arm64: $(ARTIFACTS)/tlsctl-linux-arm64  ## Builds executable for tlsctl-linux-arm64.
 
-.PHONY: $(ARTIFACTS)/omnictl-windows-amd64.exe
-$(ARTIFACTS)/omnictl-windows-amd64.exe:
-	@$(MAKE) local-omnictl-windows-amd64.exe DEST=$(ARTIFACTS)
+.PHONY: $(ARTIFACTS)/tlsctl-windows-amd64.exe
+$(ARTIFACTS)/tlsctl-windows-amd64.exe:
+	@$(MAKE) local-tlsctl-windows-amd64.exe DEST=$(ARTIFACTS)
 
-.PHONY: omnictl-windows-amd64.exe
-omnictl-windows-amd64.exe: $(ARTIFACTS)/omnictl-windows-amd64.exe  ## Builds executable for omnictl-windows-amd64.exe.
+.PHONY: tlsctl-windows-amd64.exe
+tlsctl-windows-amd64.exe: $(ARTIFACTS)/tlsctl-windows-amd64.exe  ## Builds executable for tlsctl-windows-amd64.exe.
 
-.PHONY: omnictl
-omnictl: omnictl-darwin-amd64 omnictl-darwin-arm64 omnictl-linux-amd64 omnictl-linux-arm64 omnictl-windows-amd64.exe  ## Builds executables for omnictl.
+.PHONY: tlsctl
+tlsctl: tlsctl-darwin-amd64 tlsctl-darwin-arm64 tlsctl-linux-amd64 tlsctl-linux-arm64 tlsctl-windows-amd64.exe  ## Builds executables for tlsctl.
 
 .PHONY: helm
 helm: $(ARTIFACTS)  ## Package helm chart
@@ -529,7 +529,7 @@ mkcert-generate:
 mkcert-uninstall:
 	go run ./hack/generate-certs uninstall
 
-run-integration-test: integration-test-linux-amd64 omnictl-linux-amd64 omni-linux-amd64
+run-integration-test: integration-test-linux-amd64 tlsctl-linux-amd64 omni-linux-amd64
 	@hack/test/integration.sh
 
 .PHONY: rekres
